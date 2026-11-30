@@ -1,58 +1,72 @@
 # Sprint Status
 
-Only work on tasks under **Current Sprint**. Do not build anything under **Upcoming Sprints** yet. Each sprint follows this Agile loop (tracked in **Notion**: *Not Started → In Progress → Postponed / Done*):
-**Build → `php artisan test` + Postman API Check → Kristine's QA Review → Apply QA Fixes → Merge to `main`**.
+The published release covers **Sprints 1–4**. The current development branch, `feat/sprint-5-ui`, includes the integrated UI, dashboard, personal transaction history, Operational Reports, and Audit Trail. Team QA and acceptance are pending. Each sprint follows this Agile loop (tracked in **Notion**: *Not Started → In Progress → Postponed / Done*):
+**Build → `php artisan test` + Apidog/Postman API Check → Kristine's QA Review → Apply QA Fixes → Merge to `main`**.
 
 ---
 
-## Completed
+## Sprint 5 — Analytical Dashboard, Formal Reports, Audit Logs & Defense Polish
 
-### Sprint 0 — Project Setup
-- [x] **0.1:** Set up Laravel 13 (`Devaura-LMS`) and install `spatie/laravel-permission`, `spatie/laravel-activitylog`, `simplesoftwareio/simple-qrcode`, `barryvdh/laravel-dompdf`, and `maatwebsite/excel`.
+Development approved November 27, 2026. The Sprint 3–4 UI is integrated at `2e98696`. The combined baseline passed 94 tests with 1,051 assertions before Sprint 5 changes.
+- [x] **5.1 Dashboard (Shams):** Role-scoped KPIs and seven-day Manila attendance and circulation charts, with private member transaction history.
+- [x] **5.2 Reports and audit (Shams and Anthony):** Date-filtered PDF and Excel exports for attendance, circulation and individual inventory checks, and a chronological Audit Trail with filtered PDF and Excel export and current-page printing for Head Librarian and Admin.
+- [x] **5.3 Integrated QA (Anthony, Kristine, Kyle and Shams):** The recorded full suite before the final UI update passed 103 tests with 1,242 assertions. The earlier integrated browser walkthrough covered ports 8000 and 8001. The November 30 backend quality pass verified 108 tests with 1,272 assertions against `devaura_lms_test`. Hosted CI on `main` and team verification/sign-off remain pending.
+- [x] **5.4 Defense prototype (Anthony and Kyle):** Isolated synthetic fixtures and a repeatable Laragon walkthrough. Team rehearsal and defense readiness sign-off are pending.
+
+Inventory sessions and approval, repair scheduling, and repair completion remain deferred for the broader design. See the [Sprint 5 handoff](archive/SPRINT_5_HANDOFF.md) for verification and outstanding checks and the [defense walkthrough](SPRINT_5_DEMO.md) for demo prerequisites.
+
+## Sprint History
+
+### Sprint 0 setup
+
+- [x] **0.1:** Set up Laravel 13 (`Devaura-LMS`) and install `spatie/laravel-permission`, `spatie/laravel-activitylog`, `milon/barcode`, `barryvdh/laravel-dompdf`, and `maatwebsite/excel`.
 - [x] **0.2:** Publish Spatie migrations/config, link `public/storage`, configure `.env` for MySQL (`devaura_lms`), and run base migrations.
-- [x] **0.3:** Add offline frontend assets (`bootstrap.min.css`, `bootstrap.bundle.min.js`, `bootstrap-icons.min.css`, `html5-qrcode.min.js`) to `public/vendor/`.
-- [x] **0.4:** Add team docs (`docs/`), `AGENTS.md`, `GEMINI.md`, `CLAUDE.md`, and repo guidelines.
+- [x] **0.3:** Add offline Bootstrap CSS and Bootstrap Icons to `public/vendor/`.
+- [x] **0.4:** Add team documentation, the root `AGENTS.md` AI working agreement, and repository guidelines.
 
 ---
-
-## Current Sprint
 
 ### Sprint 1 — Auth, Email OTP, 7-Role RBAC & Member Management
-- [ ] **1.1 Normalized Database & Eloquent Models** *(DB: Kyle | Models: Anthony)*
-  - Finalize the normalized MySQL schema (`devaura_lms`) separating user credentials, members (`student`/`faculty`), personnel (`department`, roles, schedules), and visitors, plus Eloquent models with soft-delete archiving and `activity_log` tracking.
-- [ ] **1.2 Auth & Email OTP** *(Backend: Anthony | UI: Shaina)*
-  - Build login/logout, active account check, **5/min login rate limiting** (1-min cooldown), and **prevent-back-history middleware** on authenticated routes.
-  - Limit public sign-up to `student` and `faculty` with 6-digit Email OTP verification (auto-generating Member QR on verification per Use Case/DFD).
-- [ ] **1.3 7-Role RBAC, Role Permissions & Superadmin User Management** *(Backend: Anthony | UI: Shaina)*
-  - Configure 7 roles (`superadmin`, `admin`, `staff`, `student`, `faculty`, `visitor`, `maintenance`) with **granular Spatie permissions** (`books.*`, `members.*`, `departments.*`, `reports.*`, `admins.manage`, etc.) enforced in controllers, middleware, and Blade `@can`.
-  - Restrict `admin`, `staff`, and `maintenance` account management and **Manage Role Permissions** to `superadmin` only; add self-service **Update Personal Info** for authenticated users.
-- [ ] **1.4 Member CRUD, Archiving & QR Codes** *(Backend: Anthony | UI: Shaina)*
-  - Build member CRUD (with duplicate LRN/ID rejection), auto-generate `member_code` (`UBNHS-YYYY-XXXX`) and QR PNGs (`simple-qrcode`), soft-delete archiving, printable Member QR ID cards, **Laravel Factories**, and **PHPUnit + Postman** tests.
-- [ ] **1.5 QA Review & Fixes** *(QA: Kristine + Team)*
-  - Verify CSRF, XSS, SQLi, RBAC, rate limiting, `php artisan test`, and Postman endpoints; apply fixes before merging to `main`.
+- [x] **1.1 Auth & Email OTP** *(Backend: Anthony | UI: Shaina)*
+  - Login/logout, active account check, **3/min login rate limiting** (1-min cooldown), and **`PreventBackHistory` middleware** on authenticated routes.
+  - The Head Librarian creates Student and Faculty accounts through official imports. Existing pending accounts can still complete six-digit email OTP verification.
+- [x] **1.2 7-Role Predefined RBAC & Superadmin User Management** *(Backend: Anthony | UI: Shaina)*
+  - Predefined 7 Spatie roles (`superadmin`, `admin`, `staff`, `student`, `faculty`, `visitor`, `maintenance`) aligned with Use Case Diagrams.
+  - Head Librarian role management and Admin assignment or revocation of the Student Staff role, with password confirmation and **Single-Superadmin Transfer** (reverting old superadmin to `faculty`), plus self-service **Update Personal Info**.
+- [x] **1.3 Member CRUD, Archiving & QR Codes** *(Backend: Anthony | UI: Shaina)*
+  - Member CRUD (with duplicate `reference_number` rejection), `milon/barcode` QR PNG/SVG generation, 6-month Archive Bin + Restore, and **PHPUnit + Apidog/Postman** tests.
+- [ ] **1.4 QA Review & Fixes** *(QA: Kristine + Team)*
+  - Verify CSRF, XSS, SQLi, RBAC, rate limiting, `php artisan test`, and Apidog/Postman endpoints; merge to `main`.
 
 ---
 
-## Upcoming Sprints (Locked)
-
-### Sprint 2 — Book Inventory, Archiving, Audits & Bulk Import
-- [ ] **2.1:** Build book CRUD with stock counts and availability status (`available`, `borrowed`, `missing`, `damaged`).
-- [ ] **2.2:** Auto-generate `accession_number`, Book QR PNGs, and printable Book QR labels.
-- [ ] **2.3:** Build the Archive Bin (soft-delete and restore) for books and members.
-- [ ] **2.4:** Build Inventory Audit sessions with QR scan checks (`verified`, `missing`, `misplaced`) + Sprint 2 tests.
-- [ ] **2.5:** Add batched (**100-record**) CSV/Excel bulk user import via `maatwebsite/excel` (restricted to `superadmin`) with automated email error handling.
+### Sprint 2 — Book Inventory, Archiving, Audits & Personnel Schedules
+- [x] **2.1 Catalog:** Manage books, authors, genres, and publishers. Track copies and each copy's status.
+- [x] **2.2 QR labels:** Generate a unique QR per physical copy and print individual labels or selected batches.
+- [x] **2.3 Archive:** Restore books, members, personnel, and accounts. Preserve linked history during cleanup. Permanent removal of eligible archived members requires Head Librarian confirmation.
+- [x] **2.4 Audit and schedules:** The Head Librarian records individual inventory checks by entering a book code. Admins can assign and revoke the Staff role for Students and manage Staff schedules.
+- [x] **Bulk import:** Accept CSV and Excel files for members and books. Queue larger imports and send welcome emails through a separate worker.
+- [ ] **2.5 Final gate:** Confirm hosted CI, verify endpoints in Postman or Apidog, get Kristine's QA sign-off, and record the handoff before merging.
 
 ### Sprint 3 — Public Kiosk & Attendance Monitoring
-- [ ] **3.1:** Build the public `/kiosk` page (`kiosk.blade.php`) with webcam/USB QR scanning (`html5-qrcode.min.js`) for quick `time_in` / `time_out`.
-- [ ] **3.2:** Add manual attendance entry for all user types (Head Librarian, Assigned Teacher, Student Staff, Students, Faculty, and Visitors with **Full Name, Organization, and Email**).
-- [ ] **3.3:** Build staff attendance monitoring and filter views + Sprint 3 tests.
+- [x] **3.1:** Public kiosk with manual QR value or ID entry. It opens while the Head Librarian is timed in today or while assigned personnel are timed in during their shift. Camera scanning is deferred.
+- [x] **3.2:** Protected staff attendance and assisted entry. Walk-in purposes are stored per visit.
+- [x] **3.3:** Attendance monitoring, date and status filters, and audited Force Time Out for Superadmin and Admin.
+- [x] **3.4:** Separate public kiosk origin with isolated kiosk session, staff-route blocking, safe redirects, no staff navigation, and a staff availability check before public attendance.
+- [ ] **3.5:** QA Review & Fixes *(QA: Kristine + Team)*, endpoint verification, final handoff, and merge to `main`.
+
+Kiosk coverage uses Manila time. The initial defaults are 08:00–12:00 for Morning,
+12:00–17:00 for Afternoon, and 08:00–17:00 for Whole Day. Set
+`LIBRARY_OPENS_AT`, `LIBRARY_AFTERNOON_AT`, and `LIBRARY_CLOSES_AT` when official hours are confirmed.
+Local QA passed with 10 focused tests, 79 total tests, and HTTP checks on both origins.
+The dedicated kiosk device walkthrough and Kristine's QA decision are pending.
+The visit-purpose migration is additive. Run it before opening the Sprint 3 screens.
+See the [Sprint 3 record](archive/SPRINT_3_HANDOFF.md) for implementation and QA details.
 
 ### Sprint 4 — Book Circulation & Notifications
-- [ ] **4.1:** Build QR-assisted borrow and return flows (`TRX-YYYYMMDD-XXXX`) recording `borrower_id` and `processed_by` (`users.id`) for accountability, updating book status in real time.
-- [ ] **4.2:** Flag overdue books and block new borrows for members with overdue items (strictly no fines or payments).
-- [ ] **4.3:** Send automated notifications for account updates, pending items, and due/overdue alerts + Sprint 4 tests.
+- [x] **4.1:** Staff-assisted QR checkout and return with `TRX-YYYYMMDD-XXXX` references, borrower and processor accounts, coordinated copy updates, replay protection, and protected search and selection for members, available copies, and open loans.
+- [x] **4.2:** Manila-date overdue tracking and a new-borrow restriction until overdue loans are resolved. Staff can still process returns.
+- [x] **4.3:** In-app and queued email notifications for account updates, pending items, and due and overdue loans. The November 27 full suite passed 94 tests and 1,051 assertions. Live Gmail verification passed for the redesigned checkout notice.
+- [ ] **4.4:** Team QA, Postman or Apidog verification, and sign-off before merge.
 
-### Sprint 5 — Dashboard, Reports, Audit Logs & Defense Polish
-- [ ] **5.1:** Build the analytical dashboard with KPIs, attendance trends, and circulation charts.
-- [ ] **5.2:** Export formal PDF (`barryvdh/laravel-dompdf`) and Excel (`maatwebsite/excel`) reports for Attendance, Circulation, and Inventory.
-- [ ] **5.3:** Build the chronological Audit Trail viewer (`spatie/laravel-activitylog`) for `superadmin` + Sprint 5 tests, **mobile responsiveness check** (Chrome device emulator across grids/cards/inputs), and Dec 1 defense check.
+Sprint 4 is published on `feat/sprint-4-backend` at `af3eeba`. See the [Sprint 4 handoff](archive/SPRINT_4_HANDOFF.md) for exact results and remaining QA. The [diagram crosswalk](DIAGRAMS.md) records alignment and decisions for team review.

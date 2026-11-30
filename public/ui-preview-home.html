@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Home | UBNHS Library</title>
+
+    <link rel="icon" type="image/png" href="http://127.0.0.1:8000/images/devaura-logo.png">
+
+    <script>
+        try {
+            document.documentElement.dataset.theme =
+                localStorage.getItem('theme') === 'dark' ? 'dark' : 'light';
+        } catch {}
+    </script>
+
+    <link rel="stylesheet" href="http://127.0.0.1:8000/vendor/bootstrap-icons/bootstrap-icons.min.css">
+        <link rel="stylesheet" href="http://127.0.0.1:8000/css/public-site.css">
+    <link rel="stylesheet" href="http://127.0.0.1:8000/css/public-home.css?v=2">
+    <script src="http://127.0.0.1:8000/js/public-home.js?v=2" defer></script>
+    </head>
+</body>
+<body class="public-site">
+
+    <header class="public-header">
+        <div class="public-container public-header-inner">
+            <span class="public-brand">
+                <img src="http://127.0.0.1:8000/images/school-logo.png"
+                     alt="" width="36" height="36">
+                UPPER BICUTAN NATIONAL HIGHSCHOOL
+            </span>
+
+                <nav class="public-nav" aria-label="Main navigation">
+                                            <a href="/ui-preview-home.html"
+                         aria-current="page" >
+                            Home
+                        </a>
+                                            <a href="/ui-preview-about.html"
+                        >
+                            About
+                        </a>
+                                            <a href="/login"
+                        >
+                            Login
+                        </a>
+                                    </nav>
+            </nav>
+
+            <button class="public-theme" id="publicTheme" type="button"
+                    aria-label="Dark mode" aria-pressed="false">
+                <span aria-hidden="true">☾</span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+
+<section class="landing-hero" aria-labelledby="landing-title" data-carousel>
+    <div class="landing-slides" aria-hidden="true">
+                    <img
+                class="landing-slide is-active"
+                src="http://127.0.0.1:8000/images/imgcrsl-1.jpg"
+                alt=""
+                data-slide
+                 fetchpriority="high"             >
+                    <img
+                class="landing-slide"
+                src="http://127.0.0.1:8000/images/imgcrsl-2.jpg"
+                alt=""
+                data-slide
+                            >
+                    <img
+                class="landing-slide"
+                src="http://127.0.0.1:8000/images/imgcrsl-3.jpg"
+                alt=""
+                data-slide
+                            >
+            </div>
+
+    <div class="public-container landing-hero-inner">
+        <div>
+            <h1 id="landing-title">Find a book.<br><span>Find your space.</span></h1>
+            <p>A space for reading, study, and research.</p>
+        </div>
+    </div>
+
+    <div class="landing-carousel-controls" role="group"
+         aria-label="Campus photo controls" data-controls hidden>
+        <button type="button" class="landing-button" aria-label="Previous photo" data-prev>
+            <i class="bi bi-chevron-left" aria-hidden="true"></i>
+        </button>
+
+        <button type="button" class="landing-button" aria-label="Next photo" data-next>
+            <i class="bi bi-chevron-right" aria-hidden="true"></i>
+        </button>
+    </div>
+</section>
+
+    <div class="public-container landing-content">
+        <section class="landing-glass landing-panel" aria-labelledby="featured-title">
+            <div class="landing-section-header">
+                <div class="landing-heading">
+                    <span class="landing-icon" aria-hidden="true"><i class="bi bi-book"></i></span>
+                    <div>
+                        <h2 id="featured-title">Featured books</h2>
+                        <p>Discover new reads with Google Books.</p>
+                    </div>
+                </div>
+
+                <button type="button" class="landing-button" data-book-shuffle hidden>
+                    <i class="bi bi-shuffle" aria-hidden="true"></i> Shuffle books
+                </button>
+            </div>
+
+            <p role="status" class="landing-sr-only" data-book-status></p>
+
+            <div class="landing-book-grid" data-book-grid>
+                                    <a class="landing-book" href="https://books.google.com/books?vid=ISBN9780141439518"
+                       >
+                        <div class="landing-cover">
+                            <img src="https://books.google.com/books/content?id=obMP1xBBhh8C&amp;printsec=frontcover&amp;img=1&amp;zoom=1"
+                                 alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+                        </div>
+
+                        <h3>Pride and Prejudice</h3>
+                        <p>Jane Austen</p>
+                        <span class="landing-book-action">
+                            View book <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+                        </span>
+                    </a>
+                                    <a class="landing-book" href="https://books.google.com/books?vid=ISBN9780141321004"
+                       >
+                        <div class="landing-cover">
+                            <img src="https://books.google.com/books/content?id=HYuMEAAAQBAJ&amp;printsec=frontcover&amp;img=1&amp;zoom=1"
+                                 alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+                        </div>
+
+                        <h3>Treasure Island</h3>
+                        <p>Robert Louis Stevenson</p>
+                        <span class="landing-book-action">
+                            View book <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+                        </span>
+                    </a>
+                                    <a class="landing-book" href="https://books.google.com/books?vid=ISBN9780141439846"
+                       >
+                        <div class="landing-cover">
+                            <img src="https://books.google.com/books/content?id=AEBmKZ_UdK4C&amp;printsec=frontcover&amp;img=1&amp;zoom=1"
+                                 alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+                        </div>
+
+                        <h3>Dracula</h3>
+                        <p>Bram Stoker</p>
+                        <span class="landing-book-action">
+                            View book <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+                        </span>
+                    </a>
+                                    <a class="landing-book" href="https://books.google.com/books?vid=ISBN9780141321097"
+                       >
+                        <div class="landing-cover">
+                            <img src="https://books.google.com/books/content?id=o3VpirNYiywC&amp;printsec=frontcover&amp;img=1&amp;zoom=1"
+                                 alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+                        </div>
+
+                        <h3>The Adventures of Huckleberry Finn</h3>
+                        <p>Mark Twain</p>
+                        <span class="landing-book-action">
+                            View book <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+                        </span>
+                    </a>
+                                    <a class="landing-book" href="https://books.google.com/books?vid=ISBN9780141439600"
+                       >
+                        <div class="landing-cover">
+                            <img src="https://books.google.com/books/content?id=FcOsBmJCJXsC&amp;printsec=frontcover&amp;img=1&amp;zoom=1"
+                                 alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+                        </div>
+
+                        <h3>A Tale of Two Cities</h3>
+                        <p>Charles Dickens</p>
+                        <span class="landing-book-action">
+                            View book <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+                        </span>
+                    </a>
+                                    <a class="landing-book" href="https://books.google.com/books?vid=ISBN9780142407332"
+                        hidden >
+                        <div class="landing-cover">
+                            <img src="https://books.google.com/books/content?id=QBvcCwAAQBAJ&amp;printsec=frontcover&amp;img=1&amp;zoom=1"
+                                 alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+                        </div>
+
+                        <h3>The Outsiders</h3>
+                        <p>S. E. Hinton</p>
+                        <span class="landing-book-action">
+                            View book <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+                        </span>
+                    </a>
+                                    <a class="landing-book" href="https://books.google.com/books?vid=ISBN9780141439471"
+                        hidden >
+                        <div class="landing-cover">
+                            <img src="https://books.google.com/books/content?id=6W24a29p9GQC&amp;printsec=frontcover&amp;img=1&amp;zoom=1"
+                                 alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+                        </div>
+
+                        <h3>Frankenstein</h3>
+                        <p>Mary Shelley</p>
+                        <span class="landing-book-action">
+                            View book <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+                        </span>
+                    </a>
+                            </div>
+        </section>
+
+        <section class="landing-calendar-row" aria-labelledby="calendar-title">
+            <div class="landing-glass landing-panel landing-calendar-intro">
+                <div class="landing-heading">
+                    <span class="landing-icon" aria-hidden="true"><i class="bi bi-calendar3"></i></span>
+                    <div>
+                        <h2 id="calendar-title">Library calendar</h2>
+                        <p>No activities to display.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="landing-glass landing-panel" data-calendar hidden>
+                <div class="landing-month-controls">
+                    <button type="button" class="landing-button" aria-label="Previous month" data-month-step="-1">
+                        <i class="bi bi-chevron-left" aria-hidden="true"></i>
+                    </button>
+
+                    <h3 aria-live="polite" data-month></h3>
+
+                    <button type="button" class="landing-button" aria-label="Next month" data-month-step="1">
+                        <i class="bi bi-chevron-right" aria-hidden="true"></i>
+                    </button>
+                </div>
+
+                <table class="landing-calendar" aria-label="Library calendar month">
+                    <thead>
+                        <tr>
+                                                            <th scope="col">Sun</th>
+                                                            <th scope="col">Mon</th>
+                                                            <th scope="col">Tue</th>
+                                                            <th scope="col">Wed</th>
+                                                            <th scope="col">Thu</th>
+                                                            <th scope="col">Fri</th>
+                                                            <th scope="col">Sat</th>
+                                                    </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="landing-glass landing-panel landing-hours" aria-labelledby="hours-title">
+            <div class="landing-heading">
+                <span class="landing-icon" aria-hidden="true"><i class="bi bi-clock"></i></span>
+                <h2 id="hours-title">Library hours</h2>
+            </div>
+
+            <p><time datetime="08:00">8:00 AM</time>–<time datetime="17:00">5:00 PM</time></p>
+        </section>
+    </div>
+    </main>
+
+    <footer class="public-footer">
+        <div class="public-container public-footer-grid">
+            <div>
+                <div class="public-brand">
+                    <img src="http://127.0.0.1:8000/images/school-logo.png"
+                         alt="" width="36" height="36">
+                    UBNHS Library
+                </div>
+
+                <p>
+                    The library of Upper Bicutan National High School supports
+                    reading, research, and learning for the school community.
+                </p>
+            </div>
+
+            <div>
+                <h2>Explore</h2>
+<ul>
+            <li>
+            <a href="/ui-preview-home.html"
+                aria-current="page" >
+                Home
+            </a>
+        </li>
+            <li>
+            <a href="/ui-preview-about.html"
+               >
+                About
+            </a>
+        </li>
+            <li>
+            <a href="/login"
+               >
+                Login
+            </a>
+        </li>
+    </ul>
+            </div>
+
+            <div>
+                <h2>Connect</h2>
+                <ul>
+                    <li>
+                        <a href="https://www.facebook.com/Ubnhspageofficial/">
+                            UBNHS on Facebook
+                        </a>
+                    </li>
+                    <li>
+                        <a href="mailto:320605@deped.gov.ph">Email the school</a>
+                    </li>
+                </ul>
+            </div>
+
+            <div>
+                <h2>Visit</h2>
+                <p>Upper Bicutan, Taguig City</p>
+                <ul>
+                    <li>
+                        <a href="https://www.bing.com/maps?ty=18&amp;q=Upper%20Bicutan%20National%20High%20School&amp;ss=ypid.YN5C4ED8691404CF03&amp;ppois=14.490495681762695_121.05406188964844_Upper%20Bicutan%20National%20High%20School_YN5C4ED8691404CF03~&amp;cp=14.490496~121.054062&amp;v=2">
+                            View school location <span aria-hidden="true">↗</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://sites.google.com/deped.gov.ph/ubnhs-official/home">
+                            Official school website <span aria-hidden="true">↗</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const root = document.documentElement;
+        const button = document.getElementById('publicTheme');
+        const icon = button.querySelector('span');
+
+        function applyTheme(theme) {
+            root.dataset.theme = theme;
+            button.setAttribute('aria-pressed', String(theme === 'dark'));
+            icon.textContent = theme === 'dark' ? '☀' : '☾';
+        }
+
+        applyTheme(root.dataset.theme);
+
+        button.addEventListener('click', () => {
+            const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+            applyTheme(next);
+
+            try {
+                localStorage.setItem('theme', next);
+            } catch {}
+        });
+    </script>
+</body>
+</html>
