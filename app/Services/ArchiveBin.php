@@ -121,6 +121,7 @@ class ArchiveBin
                 $user->forceDelete();
             });
         } catch (QueryException $error) {
+            // Fall back to MySQL's FK violation code (1451) if a linked record appears concurrently.
             if ((int) ($error->errorInfo[1] ?? 0) !== 1451) {
                 throw $error;
             }

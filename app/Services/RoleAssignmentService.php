@@ -154,7 +154,7 @@ class RoleAssignmentService
 
     private function lockHeadLibrarianRole(): void
     {
-        // Check the current Head Librarian before another role change can run.
+        // Serialize role changes on the superadmin role row so two transfers cannot create two Head Librarians.
         Role::where('name', Rbac::SUPERADMIN)->where('guard_name', 'web')->lockForUpdate()->firstOrFail();
     }
 

@@ -63,12 +63,12 @@ class ImportLibraryChunk implements ShouldQueue, ShouldBeEncrypted
                             $counts['skipped']++;
                         }
                     }
-                    // Save the result with the records so a retry cannot add the same copies again.
+                    // Persist the chunk result alongside the imported records so a retry cannot duplicate book copies.
                     $cache->put($key, $counts, now()->addWeek());
                 });
             });
         } catch (\Throwable) {
-            // Import errors can contain member details.
+            // Hide raw import exceptions because they can expose member details in failed-job logs.
             throw new \RuntimeException('Some import rows could not be saved.');
         }
     }

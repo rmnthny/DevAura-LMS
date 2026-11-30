@@ -17,7 +17,7 @@ class MemberProfileService
         ];
         $member = $user->member()->updateOrCreate([], $names);
 
-        // Faculty departments are stored on the linked personnel profile.
+        // Store faculty subject departments on the linked personnel profile.
         $personnel = $user->personnel()->withTrashed()->first();
         if ($data['member_role'] === LibraryMember::ROLE_FACULTY) {
             $personnel ??= new LibraryPersonnel(['account_id' => $user->getKey()]);

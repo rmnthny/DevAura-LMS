@@ -223,7 +223,7 @@
                 try {
                     localStorage.setItem('theme', next);
                 } catch (e) {
-                    // Theme still works if storage is unavailable.
+                    // Ignore storage errors so the theme toggle still works on this page.
                 }
 
                 updateThemeButton();

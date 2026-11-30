@@ -584,3 +584,99 @@
         animation: none !important;
     }
 }
+
+/* DARK MODE */
+
+html[data-theme="dark"] .reporting-page {
+    --rp-navy: #e5eeff;
+    --rp-blue: #8dbdf9;
+    --rp-text: #e7edf8;
+    --rp-muted: #afbdd1;
+    --rp-border: #35465f;
+    --rp-surface: #19273c;
+}
+
+html[data-theme="dark"] .reporting-heading-icon,
+html[data-theme="dark"] .reporting-card-icon,
+html[data-theme="dark"] .reporting-empty i {
+    background: #294568;
+    color: #a6cfff;
+}
+
+html[data-theme="dark"] .reporting-period-label,
+html[data-theme="dark"] .reporting-type-link {
+    background: #19273c;
+    border-color: var(--rp-border);
+    color: var(--rp-navy);
+}
+
+html[data-theme="dark"] .reporting-type-link:hover {
+    background: #243957;
+    color: #a6cfff;
+}
+
+html[data-theme="dark"] .reporting-type-link.is-active,
+html[data-theme="dark"] .reporting-type-link.is-active:hover {
+    background: #2468b6;
+    border-color: #3b82d6;
+    color: #fff;
+}
+
+html[data-theme="dark"] .reporting-card {
+    box-shadow: 0 10px 28px rgba(0, 0, 0, .28);
+}
+
+html[data-theme="dark"] .reporting-page .form-control,
+html[data-theme="dark"] .reporting-page .form-select {
+    background-color: #20324c;
+    border-color: #3b5272;
+    color: #e7edf8;
+}
+
+html[data-theme="dark"] .reporting-page .form-control::placeholder {
+    color: #8fa2bc;
+}
+
+html[data-theme="dark"] .reporting-page .form-control:focus,
+html[data-theme="dark"] .reporting-page .form-select:focus {
+    background-color: #243957;
+    border-color: #8dbdf9;
+    color: #fff;
+}
+
+html[data-theme="dark"] .reporting-summary-item {
+    background: #20324c;
+}
+
+html[data-theme="dark"] .reporting-table-toolbar {
+    background: #1d2e47;
+}
+
+html[data-theme="dark"] .reporting-table thead {
+    background: #283d59;
+}
+
+html[data-theme="dark"] .reporting-table th {
+    color: #edf3ff;
+}
+
+html[data-theme="dark"] .reporting-table tbody tr:hover {
+    background: #21334d;
+}
+
+html[data-theme="dark"] .reporting-pagination .page-link {
+    background: #20324c;
+    border-color: var(--rp-border);
+    color: #a6cfff;
+}
+
+html[data-theme="dark"] .reporting-pagination .page-item.disabled .page-link {
+    background: #162235;
+    color: #6d7f99;
+}
+
+html[data-theme="dark"] .reporting-pagination .page-item.active .page-link {
+    background: #2468b6;
+    border-color: #3b82d6;
+    color: #fff;
+}

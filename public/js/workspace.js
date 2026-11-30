@@ -73,8 +73,7 @@
 
         } catch {
 
-            // Keep the interface functional
-            // when local storage is unavailable.
+            // Ignore storage errors so the sidebar still works in restricted browsers.
 
         }
 
@@ -297,8 +296,7 @@
 
             link.addEventListener("click", () => {
 
-                // Mobile overlay closes after navigation.
-                // Desktop sidebar state remains unchanged.
+                // Close the mobile drawer after navigation without changing the desktop sidebar state.
 
                 if (mobileQuery.matches) {
 
@@ -328,8 +326,7 @@
 
     }
 
-    // One breakpoint listener only.
-    // Resizing does not overwrite the user's preference.
+    // Listen only for breakpoint crossings so window resizes never overwrite the user's preference.
 
     mobileQuery.addEventListener(
 

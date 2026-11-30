@@ -106,7 +106,7 @@ class LibraryImportTemplate
 
         $names = Department::orderBy('department_name')->pluck('department_name');
         $departments = $names->implode(',');
-        // Excel limits inline lists to 255 characters.
+        // Skip the inline dropdown when the department list exceeds Excel's 255-character limit.
         if ($departments !== '' && mb_strlen($departments) <= 253
             && ! $names->contains(fn (string $name) => strpbrk($name, ',"') !== false)) {
             $this->validation($sheet, 'F', DataValidation::TYPE_LIST, 'Choose a subject department for Faculty. Leave this blank for Student.')

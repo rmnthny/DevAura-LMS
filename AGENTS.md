@@ -6,21 +6,18 @@ This file is the first source of repository-specific instructions for Codex, Ant
 
 Before proposing or changing code:
 
-1. Read `docs/ACTIVE_HANDOFF.md`, `docs/SPRINT_STATUS.md`, and `docs/PROJECT_RULES.md`.
+1. Read [Sprint Status](docs/SPRINT_STATUS.md) and [Project Rules](docs/PROJECT_RULES.md).
 2. Inspect the current Git branch and working tree. Preserve changes that already exist.
-3. For circulation or notifications, also read [the Sprint 4 handoff](docs/handoffs/SPRINT_4_HANDOFF.md).
-4. Inspect the relevant routes, controllers, services, models, migrations, views, and tests. The repository is the source of truth for implemented behavior.
-5. Compare the request with the confirmed decisions below. Ask only when a decision would materially change the system.
-6. Work only within the active sprint unless the user explicitly changes scope.
+3. Inspect the relevant routes, controllers, services, models, migrations, views, and tests. The repository is the source of truth for implemented behavior.
+4. Compare the request with the confirmed decisions below. Ask only when a decision would materially change the system.
+5. Work only within the active sprint unless the user explicitly changes scope.
+6. For layer-specific tasks, follow the [UI and frontend rules](docs/UI_RULES.md) or the [backend rules](docs/BACKEND_RULES.md).
 
 Do not reconstruct requirements from old chat messages, screenshots, or diagrams when a newer decision is recorded in these documents.
 
 ## Current work
 
-- Active local development branch: `feat/sprint-4-backend`
-- Current release scope: Sprints 1–4. Sprint 5 source is deferred and outside Laravel discovery.
-- Current state and resume instructions: `docs/ACTIVE_HANDOFF.md`
-- Sprint checklist: `docs/SPRINT_STATUS.md`
+See [Sprint Status](docs/SPRINT_STATUS.md) for the current development branch, release scope, and pending QA. The [documentation index](docs/README.md) links to setup, the demo, and archived handoffs.
 
 If the checked-out branch differs, report it before making branch-specific changes. Do not create, delete, merge, commit, or push a branch unless the user asks.
 
@@ -32,7 +29,7 @@ If the checked-out branch differs, report it before making branch-specific chang
 - `admin` is Faculty only. `staff` is Student only.
 - The Head Librarian creates Student and Faculty accounts manually or through bulk import.
 - The Head Librarian alone can access Archive and manage permanent deletion where allowed.
-- Admins may assign or revoke the Staff role for Students and manage Staff schedules. The Head Librarian alone conducts inventory checks. Reports and the audit-trail viewer are deferred until Sprint 5.
+- Admins may assign or revoke the Staff role for Students and manage Staff schedules. The Head Librarian alone conducts inventory checks. Sprint 5 provides Operational Reports and the Audit Trail to the Head Librarian and Admin within their assigned permissions.
 - Public attendance accepts Student and Faculty member identifiers. Visitors provide name, email, and purpose when timing in. Purpose is visitor-only.
 - Camera QR scanning is deferred. QR values or reference numbers are entered manually.
 - The public kiosk opens only while eligible library personnel coverage is active.
@@ -43,7 +40,6 @@ If the checked-out branch differs, report it before making branch-specific chang
 
 - Reuse Laravel validation, authorization, Eloquent models, services, and Spatie permissions already in the repository.
 - Enforce access in routes and backend code. Hiding a button is not authorization.
-- Keep Sprint 5 routes, controllers, views, migrations, and tests out of active discovery until the sprint is approved.
 - Keep public kiosk responses free of staff navigation and authenticated account information.
 - Preserve CSRF protection, rate limits, active-account checks, audit logging, transactions, and row or application locks where already used.
 - Keep offline frontend assets in `public/vendor`. Do not introduce external CDNs.
@@ -69,7 +65,6 @@ Never run the automated test suite against `devaura_lms`. The test bootstrap rej
 Before starting a new sprint:
 
 1. Complete the current sprint QA gate.
-2. Update `docs/SPRINT_STATUS.md` and `docs/ACTIVE_HANDOFF.md`.
-3. Create or update `docs/handoffs/SPRINT_<N>_HANDOFF.md`.
-4. Record the branch, migrations, services, environment variables, tests, deferred items, and known limitations.
-5. Start a fresh AI chat and instruct it to read `AGENTS.md` first.
+2. Update [Sprint Status](docs/SPRINT_STATUS.md) with the branch, scope, and remaining QA.
+3. Record the branch, migrations, services, environment variables, tests, deferred items, and known limitations in `docs/archive/SPRINT_<N>_HANDOFF.md`. Add it to the [archive index](docs/archive/README.md).
+4. Start a fresh AI chat and instruct it to read `AGENTS.md` first.

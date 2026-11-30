@@ -537,3 +537,114 @@
 #loan-search-heading {
     text-transform: capitalize;
 }
+
+/* DARK MODE */
+
+html[data-theme="dark"] .returns-page {
+    color: #e7edf8;
+}
+
+html[data-theme="dark"] .returns-heading-icon,
+html[data-theme="dark"] .returns-card-icon,
+html[data-theme="dark"] .returns-awaiting-icon,
+html[data-theme="dark"] .returns-result-icon,
+html[data-theme="dark"] .returns-guideline > span {
+    background: #294568;
+    color: #a6cfff;
+}
+
+html[data-theme="dark"] .returns-eyebrow {
+    color: #8dbdf9;
+}
+
+html[data-theme="dark"] .returns-heading h1,
+html[data-theme="dark"] .returns-card-heading h2,
+html[data-theme="dark"] .returns-book h3,
+html[data-theme="dark"] .returns-details dd,
+html[data-theme="dark"] .returns-awaiting h2,
+html[data-theme="dark"] .returns-results h3 {
+    color: #e5eeff;
+}
+
+html[data-theme="dark"] .returns-heading p,
+html[data-theme="dark"] .returns-card-heading p,
+html[data-theme="dark"] .returns-hint,
+html[data-theme="dark"] .returns-book small,
+html[data-theme="dark"] .returns-book span,
+html[data-theme="dark"] .returns-details dt,
+html[data-theme="dark"] .returns-awaiting p,
+html[data-theme="dark"] .returns-result-copy small,
+html[data-theme="dark"] .returns-empty-results {
+    color: #afbdd1;
+}
+
+html[data-theme="dark"] .returns-card {
+    background: #19273c;
+    border-color: #35465f;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, .28);
+}
+
+html[data-theme="dark"] .returns-page .form-label,
+html[data-theme="dark"] .returns-guideline p {
+    color: #e7edf8;
+}
+
+html[data-theme="dark"] .returns-page .form-control,
+html[data-theme="dark"] .returns-page .form-select {
+    background-color: #20324c;
+    border-color: #3b5272;
+    color: #e7edf8;
+}
+
+html[data-theme="dark"] .returns-page .form-control::placeholder {
+    color: #8fa2bc;
+}
+
+html[data-theme="dark"] .returns-page .form-control:focus,
+html[data-theme="dark"] .returns-page .form-select:focus {
+    background-color: #243957;
+    border-color: #8dbdf9;
+    color: #fff;
+}
+
+html[data-theme="dark"] .returns-book {
+    background: #223856;
+    border-color: #3b5578;
+}
+
+html[data-theme="dark"] .returns-book-icon {
+    background: #19273c;
+    color: #a6cfff;
+}
+
+html[data-theme="dark"] .returns-details > div,
+html[data-theme="dark"] .returns-condition,
+html[data-theme="dark"] .returns-awaiting {
+    background: #20324c;
+    border-color: #35465f;
+}
+
+html[data-theme="dark"] .returns-overdue {
+    background: #4c3828;
+    color: #ffd7a0;
+}
+
+html[data-theme="dark"] .returns-results,
+html[data-theme="dark"] .returns-guideline {
+    border-top-color: #35465f;
+}
+
+html[data-theme="dark"] .returns-results li a {
+    background: #20324c;
+    border-color: #35465f;
+    color: #e7edf8;
+}
+
+html[data-theme="dark"] .returns-results li a:hover {
+    background: #294163;
+    border-color: #5b82b5;
+}
+
+html[data-theme="dark"] .returns-empty-results {
+    border-color: #35465f;
+}

@@ -170,5 +170,6 @@ $currentPublicPage = request()->routeIs('login')
             } catch {}
         });
     </script>
+    @stack('scripts')
 </body>
 </html>

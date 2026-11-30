@@ -42,7 +42,7 @@ class ImportedMember
                     $member->fullName(), $account->email, $row['member_role'], $department,
                     $masked, $account->user_qr_value, $password,
                 );
-                // Save the email job with the account so a rollback removes both.
+                // Queue the welcome email inside the transaction so a rollback cancels both the account and the job.
                 Mail::mailer('smtp')->to($account->email)->queue($welcome->onConnection('member-mail')->beforeCommit());
 
                 return true;

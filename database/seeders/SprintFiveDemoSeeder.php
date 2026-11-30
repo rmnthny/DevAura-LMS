@@ -89,7 +89,7 @@ class SprintFiveDemoSeeder extends Seeder
             }
 
             $head = $accounts[Rbac::SUPERADMIN];
-            // The initial seed date keeps rehearsal history stable across subsequent runs.
+            // Anchor demo timestamps to the initial seed date so repeat rehearsals stay consistent.
             $day = $head->created_at->toImmutable()->setTimezone(config('attendance.timezone'))->startOfDay();
             $student = $accounts['student'];
             $visitor = WalkInVisitor::firstOrCreate(['email' => 'defense.history@example.com'], [

@@ -14,7 +14,7 @@ class LibraryMemberFactory extends Factory
     public function definition(): array
     {
         return [
-            // This creates one matching account (role assigned) and then this member profile.
+            // Create a matching role-assigned account before attaching this member profile.
             'account_id' => User::factory()->student(),
             'last_name' => fake()->lastName(),
             'first_name' => fake()->firstName(),

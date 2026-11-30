@@ -12,19 +12,19 @@ Aligned with the **Nov 18, 2026 Architecture & Security Review** and our **Lucid
 | **Kyle** | Document Analyst / Database Developer | Normalized MySQL (`devaura_lms`) schema, ERD/DFD/Flowchart/Use Case documentation, migrations |
 | **Kristine** | Project Manager / QA | Notion sprint tracking, QA checklist (RBAC, CSRF, XSS, SQLi, Postman, mobile responsiveness) |
 
-> **AI Tool Rule (Antigravity / Codex / Claude):** Read `AGENTS.md` and `docs/ACTIVE_HANDOFF.md` before working. Respect team ownership, inspect the current implementation, and change a teammate's area only when the requested feature requires it.
+> **AI Tool Rule (Antigravity / Codex / Claude):** Read [AGENTS.md](../AGENTS.md) and [Sprint Status](SPRINT_STATUS.md) before working. Follow the [UI rules](UI_RULES.md) or [backend rules](BACKEND_RULES.md) for the assigned task.
 
 ---
 
 ## 2. Sprint & Notion Workflow
 1. **Notion Board Statuses:** `Not Started` → `In Progress` → `Postponed` / `Done`.
-2. **Branch per Task:** Start from the branch containing the required sprint work. Use a dedicated Sprint 4 review branch for the existing changes and verify its base before opening a pull request.
+2. **Branch per Task:** Start from the branch containing the required sprint work. Verify the base branch before opening a pull request.
 3. **Pull Request & QA Gate:** Never merge directly to `main` until:
    - `php artisan test` passes (100% green).
    - **Postman or Apidog Verification** passes (`GET`, `POST`, `PUT/PATCH`, `DELETE`, CSRF token handling, expected `200`/`201`/`403`/`422` codes).
    - **Security Checks** pass (3/min login rate limit, `PreventBackHistory`, active check, no raw SQL, Blade escaping).
    - **Responsiveness Check** passes (Chrome DevTools / mobile screen viewer for grids, cards, and inputs).
-4. **Sprint Handoff:** Generate `docs/handoffs/SPRINT_<N>_HANDOFF.md`, update `docs/ACTIVE_HANDOFF.md` and `docs/SPRINT_STATUS.md`, merge to `main`, and start a fresh AI chat for the next sprint. The first prompt in that chat must tell the assistant to read `AGENTS.md` before changing code.
+4. **Sprint closeout** follows the [sprint handoff rule](../AGENTS.md#sprint-handoff-rule). Record historical QA in the [sprint archive](archive/README.md).
 
 ---
 

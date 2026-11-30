@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\BorrowTransaction;
 use App\Services\Circulation;
 use App\Services\CirculationLookup;
+use App\Support\LibraryClock;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
@@ -86,7 +87,7 @@ class CirculationController extends Controller
         return view('circulation.return', [
             'loan' => $loan,
             'lookupError' => $lookupError,
-            'overdue' => $loan?->isOverdueOn(now(config('attendance.timezone'))->toDateString()) ?? false,
+            'overdue' => $loan?->isOverdueOn(LibraryClock::date()) ?? false,
             'loanQuery' => $loanQuery,
             'loans' => $loanQuery !== '' ? $lookup->loans($loanQuery) : collect(),
             'bookQr' => $data['book_qr_value'] ?? '',

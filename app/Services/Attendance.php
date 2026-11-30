@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Models\AttendanceLog;
 use App\Models\User;
 use App\Models\WalkInVisitor;
+use App\Support\LibraryClock;
 use App\Support\MemberFieldRules;
 use App\Support\Rbac;
 use Closure;
@@ -19,10 +20,10 @@ class Attendance
 
     public function kioskOpen(?int $excludingAccount = null): bool
     {
-        $local = now(config('attendance.timezone'));
+        $local = LibraryClock::now();
         $period = $this->shiftFor($local->format('H:i'));
 
-        // A role change cannot turn an existing member visit into personnel coverage.
+        // Check the role recorded at time-in so a later role promotion cannot turn a member visit into personnel coverage.
         return AttendanceLog::whereNull('time_out_at')
             ->whereIn('user_role', self::OPERATORS)
             ->where('time_in_at', '>=', $local->copy()->startOfDay()->utc())
@@ -139,7 +140,7 @@ class Attendance
 
     private function locked(Closure $callback): mixed
     {
-        // Keep the coverage check and attendance update together across kiosk requests.
+        // Hold a shared database lock across kiosk requests so coverage checks and attendance writes stay atomic.
         try {
             return Cache::store('database')->lock('library-attendance', 30)->block(5, fn () => DB::transaction($callback));
         } catch (LockTimeoutException) {

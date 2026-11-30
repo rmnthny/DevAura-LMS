@@ -7,6 +7,7 @@ use App\Http\Resources\UserResource;
 use App\Models\User;
 use App\Services\LibraryAlerts;
 use App\Services\RoleAssignmentService;
+use App\Support\Like;
 use App\Support\Rbac;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -32,16 +33,12 @@ class UserRoleController extends Controller
             ->when(in_array($roleFilter, $filterableRoles, true), fn ($q) => $q->role($roleFilter))
             ->when($search !== '', function ($q) use ($search, $isHead) {
                 foreach (preg_split('/\s+/u', $search, -1, PREG_SPLIT_NO_EMPTY) as $term) {
+                    $pattern = Like::contains($term);
                     $q->where(fn ($w) => $w
-                        ->when($isHead, fn ($fields) => $fields->where('email', 'like', "%{$term}%")
-                            ->orWhere('reference_number', 'like', "%{$term}%")
-                            ->orWhere('user_qr_value', 'like', "%{$term}%"))
-                        ->orWhereHas('member', fn ($m) => $m
-                            ->where('last_name', 'like', "%{$term}%")
-                            ->orWhere('first_name', 'like', "%{$term}%"))
-                        ->orWhereHas('personnel', fn ($p) => $p
-                            ->where('last_name', 'like', "%{$term}%")
-                            ->orWhere('first_name', 'like', "%{$term}%")));
+                        ->when($isHead, fn ($fields) => $fields
+                            ->whereAny(['email', 'reference_number', 'user_qr_value'], 'like', $pattern))
+                        ->orWhereHas('member', fn ($m) => $m->whereAny(['last_name', 'first_name'], 'like', $pattern))
+                        ->orWhereHas('personnel', fn ($p) => $p->whereAny(['last_name', 'first_name'], 'like', $pattern)));
                 }
             })
             ->orderBy('email')

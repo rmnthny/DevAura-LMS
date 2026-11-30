@@ -8,6 +8,7 @@ use App\Models\Book;
 use App\Models\BorrowTransaction;
 use App\Models\Genre;
 use App\Models\User;
+use App\Support\LibraryClock;
 use App\Support\Rbac;
 use Carbon\CarbonImmutable;
 use DateTimeInterface;
@@ -44,7 +45,7 @@ class LibraryReports
 
     public function build(string $type, array $filters, string $today): array
     {
-        $timezone = config('attendance.timezone');
+        $timezone = LibraryClock::timezone();
         $start = CarbonImmutable::parse($filters['from'], $timezone)->startOfDay();
         $end = CarbonImmutable::parse($filters['through'], $timezone)->addDay()->startOfDay();
 
@@ -52,7 +53,7 @@ class LibraryReports
             'attendance' => [
                 AttendanceLog::query()->when($filters['role'] ?? null, fn ($query, $role) => $query->where('user_role', $role)),
                 'time_in_at',
-                ['Visit #', 'Role at time in', 'Time in (Manila)', 'Time out (Manila)'],
+                ['Visit #', 'Role at time in', 'Time in', 'Time out'],
                 fn (AttendanceLog $visit) => [
                     $visit->getKey(), self::ATTENDANCE_ROLES[$visit->user_role] ?? $visit->user_role,
                     $this->time($visit->time_in_at), $this->time($visit->time_out_at),
@@ -66,7 +67,7 @@ class LibraryReports
                         ->whereHasMorph('subject', Book::class, fn (Builder $books) => $this->filterBooks($books->withTrashed(), $filters)))
                     ->with(['subject' => fn (MorphTo $subject) => $subject->withTrashed()]),
                 'created_at',
-                ['Checked at (Manila)', 'Copy #', 'Book', 'Previous status', 'Observed status', 'Discrepancy'],
+                ['Checked at', 'Copy #', 'Book', 'Previous status', 'Observed status', 'Discrepancy'],
                 fn (Activity $entry) => [
                     $this->time($entry->created_at), $entry->subject_id, $entry->subject?->book_title,
                     data_get($entry->properties, 'previous_status'), data_get($entry->properties, 'condition'),
@@ -94,6 +95,7 @@ class LibraryReports
         };
 
         if ($type === 'circulation') {
+            // "Active" loans are a live snapshot, so skip the date range filter.
             if ($filters['circulation_activity'] !== 'active') {
                 $query->where($dateColumn, '>=', $start->toDateString())->where($dateColumn, '<', $end->toDateString());
             }
@@ -146,10 +148,10 @@ class LibraryReports
     public function summary(string $type, array $filters, int $total): array
     {
         $period = $type === 'circulation' && $filters['circulation_activity'] === 'active'
-            ? ['Snapshot (Manila)' => now(config('attendance.timezone'))->toDateString()]
+            ? ['Snapshot' => LibraryClock::date()]
             : [
-                ($type === 'activity' ? 'From' : 'From (Manila)') => $filters['from'],
-                ($type === 'activity' ? 'Through' : 'Through (Manila)') => $filters['through'],
+                'From' => $filters['from'],
+                'Through' => $filters['through'],
             ];
 
         return $period + ['Matching records' => $total] + match ($type) {
@@ -221,7 +223,7 @@ class LibraryReports
     private function time(?DateTimeInterface $value): ?string
     {
         return $value
-            ? CarbonImmutable::instance($value)->setTimezone(config('attendance.timezone'))->format('Y-m-d H:i:s')
+            ? CarbonImmutable::instance($value)->setTimezone(LibraryClock::timezone())->format('Y-m-d H:i:s')
             : null;
     }
 

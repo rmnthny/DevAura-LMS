@@ -33,7 +33,7 @@ We use **7 predefined roles** in `spatie/laravel-permission` (fixed privileges p
 - **Brute-Force & Session Protection:** Enforce **3 login attempts per minute** (1-minute cooldown), active account checks, `PreventBackHistory` middleware on authenticated routes, and database sessions.
 - **Web Security:** Always protect against **CSRF** (`@csrf` / token checks), **SQL Injection** (Eloquent/parameterized queries only — never raw concatenated SQL), and **XSS** (Blade `{{ }}` escaping).
 - **Inventory audits:** Only the Head Librarian conducts individual copy checks in the Sprint 1–4 release. Inventory audit sessions and approval are deferred.
-- **Archive and audit trail:** Only the Head Librarian can archive and restore records or open the Archive. A daily cleanup removes eligible records after six months. The Head Librarian may confirm permanent deletion for eligible archived members. Retain records linked to library history and log archive actions.
+- **Archive and audit trail:** Only the Head Librarian can archive and restore records or open the Archive. Sprint 5 grants Audit Trail access to the Head Librarian and Admin. A daily cleanup removes eligible records after six months. The Head Librarian may confirm permanent deletion for eligible archived members. Retain records linked to library history and log archive actions.
 - **Bulk User Import:** Restricted to `superadmin` via CSV/Excel (`maatwebsite/excel`), processed in **100-record batches** with automated email error handling.
 - **Public Kiosk:** Attendance-only terminal on a dedicated origin. It accepts a member reference number or QR value and visitor details. It opens only while eligible personnel coverage is active. Local default is `http://127.0.0.1:8001/kiosk`. Public catalog lookup and camera scanning are deferred.
 
@@ -53,8 +53,8 @@ We use **7 predefined roles** in `spatie/laravel-permission` (fixed privileges p
 
 ## 6. Git, Boundaries & Testing Workflow
 
-The active release is limited to Sprints 1–4. Dashboard, personal history, reporting, audit-trail viewing, inventory sessions, and repair scheduling are deferred. Audit events continue to be recorded.
-- **Respect Role Boundaries:** Do not overwrite Kyle's database schema/migrations or Shaina's Blade UI unless explicitly requested. Keep backend controllers/services modular so frontend and DB integrate cleanly.
+See [Sprint Status](SPRINT_STATUS.md) for the published release and Sprint 5 development scope. Inventory sessions, approvals, and repair scheduling remain deferred.
+- **Respect Role Boundaries:** Follow the [UI rules](UI_RULES.md) and [backend rules](BACKEND_RULES.md). Coordinate schema work with the database owner.
 - **Branching:** Keep `main` clean. Build each task on a short-lived branch (e.g., `feat/anthony-sprint-1-rbac`) and merge to `main` after QA.
 - **Secrets:** Never commit `.env`, database passwords, mail/SMTP credentials, or private keys — keep all sensitive files in `.gitignore`.
 - **Testing Gate:** Every sprint task must pass `php artisan test` (RBAC, core logic, edge cases) and **Postman** endpoint verification (`GET`, `POST`, `PUT/PATCH`, `DELETE`, status codes 200/201/403/422) before Kristine's QA sign-off.

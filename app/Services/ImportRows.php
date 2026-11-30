@@ -39,7 +39,7 @@ class ImportRows
             if ($error instanceof ValidationException) {
                 throw $error;
             }
-            // The reader can include spreadsheet contents in errors.
+            // Hide raw reader errors because they can leak spreadsheet row contents.
             $this->fail('The spreadsheet could not be read. Check that the file opens, then save a fresh copy and retry.');
         }
 

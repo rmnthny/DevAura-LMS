@@ -37,7 +37,7 @@ class SprintFiveReportsTest extends TestCase
         $filters = ['from' => '2026-11-26', 'through' => '2026-11-26', 'role' => 'student'];
 
         $preview = $this->actingAs($admin)->get(route('reports.index', $filters))
-            ->assertOk()->assertSee('Time in (Manila)')->assertSee('2026-11-26 00:00:00')
+            ->assertOk()->assertSee('Time in')->assertSee('2026-11-26 00:00:00')
             ->assertDontSee('2026-11-26 23:59:59');
         $this->assertSame(1, $preview->viewData('summary')['Matching records']);
         $this->assertSame([[$expected->getKey(), 'Student', '2026-11-26 00:00:00', null]], $preview->viewData('rows')->all());
@@ -113,7 +113,7 @@ class SprintFiveReportsTest extends TestCase
             ->assertOk()->assertSee('TRX-QA-OVERDUE')->assertDontSee('TRX-QA-RETURN');
         $this->assertSame('Overdue', $overdue->viewData('rows')->first()[6]);
         $this->get(route('reports.index', $filters + ['circulation_activity' => 'active']))->assertOk()
-            ->assertSee('Snapshot (Manila)')->assertSee('TRX-QA-OVERDUE')->assertDontSee('TRX-QA-RETURN');
+            ->assertSee('Snapshot')->assertSee('TRX-QA-OVERDUE')->assertDontSee('TRX-QA-RETURN');
         $this->assertDatabaseHas('borrow_transaction', [
             'transaction_code' => 'TRX-QA-OVERDUE', 'transaction_status' => BorrowTransaction::BORROWED,
         ]);

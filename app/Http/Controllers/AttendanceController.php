@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\AttendanceLog;
 use App\Services\Attendance;
+use App\Support\LibraryClock;
 use App\Support\MemberFieldRules;
 use App\Support\Rbac;
 use Carbon\Carbon;
@@ -84,10 +85,10 @@ class AttendanceController extends Controller
             'role' => ['nullable', Rule::in([...Rbac::MEMBER_ROLES, ...Rbac::PERSONNEL_ROLES, Rbac::VISITOR])],
             'status' => ['nullable', Rule::in(['open', 'closed'])],
         ]);
-        $timezone = config('attendance.timezone');
+        $timezone = LibraryClock::timezone();
         $date = $filters['date'] ?? null;
         if (! $request->has('date') && ! isset($filters['through']) && ($filters['status'] ?? '') !== 'open') {
-            $date = now($timezone)->toDateString();
+            $date = LibraryClock::date();
         }
         $start = $date ? Carbon::parse($date, $timezone)->startOfDay() : null;
         $end = isset($filters['through']) ? Carbon::parse($filters['through'], $timezone)->startOfDay()->addDay()

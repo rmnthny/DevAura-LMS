@@ -15,7 +15,7 @@
     function applyTheme(theme) {
         root.dataset.theme = theme;
 
-        // Keep Bootstrap components consistent.
+        // Sync Bootstrap's theme attribute so native components match our custom tokens.
         root.dataset.bsTheme = theme;
 
         const toggle =
@@ -72,7 +72,7 @@
                         nextTheme
                     );
                 } catch {
-                    // Theme still works for this page.
+                    // Ignore storage errors so the theme toggle still works on this page.
                 }
 
                 applyTheme(nextTheme);

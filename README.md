@@ -23,7 +23,7 @@ Built by **Group 1 — Devaura** (PUP Taguig):
 - **7-Role RBAC:** `superadmin` (Head Librarian), `admin` (Assigned Teacher), `staff` (Student Staff), `student`, `faculty`, `visitor`, and `maintenance`. The Head Librarian adds Student and Faculty accounts individually or by import and is the only role with Archive access. The Head Librarian and Admins can add books. Existing pending accounts can still verify their email.
 - **Book Inventory & Archiving:** Digital catalog with stock counts, real-time availability, unique QR codes, soft-delete archiving, and QR-verified inventory audits.
 - **Personnel schedules:** Assigned teachers and student staff can view their shifts. Schedule managers can add, edit, or remove shifts within their assigned permissions.
-- **Current release:** Sprints 1–4 cover accounts and RBAC, catalog and individual inventory checks, kiosk attendance, and circulation with notifications. See the [active handoff](docs/ACTIVE_HANDOFF.md) for local setup and QA. The development checkout includes the approved Sprint 5 dashboard, personal history, Operational Reports, and Audit Trail. See the [Sprint 5 handoff](docs/handoffs/SPRINT_5_HANDOFF.md) for scope and QA.
+- **Sprint 5 development** adds role-scoped dashboards, personal transaction history, Operational Reports, and Audit Trail. See [Sprint Status](docs/SPRINT_STATUS.md) for release scope and team QA.
 
 ---
 
@@ -64,10 +64,22 @@ Set `DB_PORT` to the port used by your MySQL instance. The example configuration
 
 ### Tests
 
-Create a separate MySQL database named `devaura_lms_test`. Run `php artisan test`
-with a MySQL user that can create and update tables in that database. The test suite
-checks the database name before running migrations. The GitHub workflow starts
-MySQL 8.4 and creates this database for each run.
+Create a separate MySQL database named `devaura_lms_test` on your local MySQL server (port `3307` on the team Laragon setup when a separate Windows `MySQL80` service occupies `3306`, or `3306` on a default MySQL install).
+
+1. Copy `.env.testing.example` to `.env.testing` (kept untracked in `.gitignore`) and generate a testing key:
+   ```bash
+   cp .env.testing.example .env.testing
+   php artisan key:generate --env=testing
+   ```
+   Set `DB_HOST`, `DB_PORT`, `DB_USERNAME`, and `DB_PASSWORD` in `.env.testing` to match the MySQL server that hosts `devaura_lms_test` (or omit `.env.testing` and supply those variables via `.env` or your shell environment).
+2. Run the suite:
+   ```bash
+   php artisan test --compact
+   ```
+
+`phpunit.xml` forces `DB_CONNECTION=mysql` and `DB_DATABASE=devaura_lms_test`, and `tests/TestCase.php` aborts immediately if the configured database is not `devaura_lms_test` or if MySQL is unreachable at the configured `DB_HOST:DB_PORT`.
+
+**CI differences:** [`.github/workflows/ci.yml`](.github/workflows/ci.yml) starts a MySQL 8.4 service container with `devaura_lms_test`, copies `.env.example` to `.env`, and injects `DB_HOST`, `DB_PORT`, `DB_USERNAME`, and `DB_PASSWORD` via job environment variables without creating `.env.testing`.
 
 ### Bulk imports
 
@@ -98,15 +110,8 @@ employee number with the matching value from that official record.
 
 Library personnel can check out a book by entering QR values or searching for the borrower and copy. Laravel assigns a due date three calendar days after checkout in Manila time. Open overdue loans prevent new checkout. Staff can record a normal return, damage, or loss.
 
-The member inbox records account and circulation notices. The mail worker sends the corresponding emails. The scheduler finds due and overdue loans. See the [Sprint 4 handoff](docs/handoffs/SPRINT_4_HANDOFF.md) for operational checks and QA evidence.
+The member inbox records account and circulation notices. The mail worker sends the corresponding emails. The scheduler finds due and overdue loans.
 
-## Project Docs
-- [Project documentation index](docs/README.md)
-- [AI Working Agreement](AGENTS.md)
-- [Active Development Handoff](docs/ACTIVE_HANDOFF.md)
-- [Project Rules](docs/PROJECT_RULES.md)
-- [Sprint Status](docs/SPRINT_STATUS.md)
-- [Requirements](docs/REQUIREMENTS.md)
-- [Diagram crosswalk](docs/DIAGRAMS.md)
-- [Team workflow and release checks](docs/TEAM_WORKFLOW.md)
-- [Sprint Handoffs](docs/handoffs/README.md)
+## Project Documentation
+
+See the [documentation index](docs/README.md) for contribution rules, the defense walkthrough, and the sprint archive.

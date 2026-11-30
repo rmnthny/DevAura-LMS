@@ -20,6 +20,7 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        // Enforce HTTPS before anything else runs, and isolate kiosk traffic at the outer edge.
         $middleware->prepend(RequireHttps::class);
         $middleware->append(KioskOnly::class);
         $middleware->redirectGuestsTo(fn () => route('login'));

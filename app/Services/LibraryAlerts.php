@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Jobs\SendLibraryAlert;
 use App\Models\BorrowTransaction;
 use App\Models\User;
+use App\Support\LibraryClock;
 use Illuminate\Notifications\DatabaseNotification;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
@@ -55,14 +56,14 @@ class LibraryAlerts
         ]);
 
         if ($notification->wasRecentlyCreated) {
-            // The database queue job commits or rolls back with the notification.
+            // Queue the email inside the same transaction so a rollback drops both the notification and the job.
             SendLibraryAlert::dispatch($notification->id)->onConnection('member-mail')->beforeCommit();
         }
     }
 
     public function remind(): void
     {
-        $today = now(config('attendance.timezone'))->toDateString();
+        $today = LibraryClock::date();
         BorrowTransaction::open()->where('due_date', '<=', $today)->chunkById(200, function (Collection $loans) use ($today): void {
             $noticeIds = $loans->mapWithKeys(fn (BorrowTransaction $loan) => [
                 $loan->getKey() => $this->loanNotificationId($loan, $this->reminderEvent($loan, $today)),

@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\SaveCatalogLookupRequest;
 use App\Services\CatalogLookups;
+use App\Support\Like;
 use Illuminate\Http\Request;
 
 class CatalogLookupController extends Controller
@@ -13,7 +14,7 @@ class CatalogLookupController extends Controller
         [$model, $fields] = CatalogLookups::TYPES[$lookup];
         $search = $request->validate(['q' => ['nullable', 'string', 'max:255']])['q'] ?? '';
         $records = $model::query()
-            ->when($search !== '', fn ($query) => $query->whereAny(array_keys($fields), 'like', "%{$search}%"))
+            ->when($search !== '', fn ($query) => $query->whereAny(array_keys($fields), 'like', Like::contains($search)))
             ->orderBy(array_key_first($fields))->paginate(20)->withQueryString();
 
         return $request->expectsJson() ? $records : view('books.lookups', compact('lookup', 'fields', 'records', 'search'));

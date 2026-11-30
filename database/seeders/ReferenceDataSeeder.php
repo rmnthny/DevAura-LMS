@@ -27,7 +27,7 @@ class ReferenceDataSeeder extends Seeder
             ]);
         }
 
-        // Day IDs are fixed so seeding does not change existing schedules.
+        // Keep day IDs fixed so re-seeding never breaks existing personnel schedules.
         $days = [
             1 => 'Monday',
             2 => 'Tuesday',
@@ -45,8 +45,8 @@ class ReferenceDataSeeder extends Seeder
             );
         }
 
-        // PROVISIONAL labels: confirm with library client before configuring schedules.
-        // No start/end hours exist in the current ERD, only period_name.
+        // Provisional shift labels; confirm with the librarian before finalizing schedules.
+        // The current schema stores period_name only, without start/end times.
         foreach (['Morning', 'Afternoon', 'Whole Day'] as $periodName) {
             DB::table('schedule_period')->insertOrIgnore([
                 'period_name' => $periodName,

@@ -15,7 +15,7 @@
     $reportOptions = $operationalFilterOptions ?? [];
     $auditOptions = $auditFilterOptions ?? [];
 
-    // The same applied filters must be used for exports.
+    // Reuse the active filters so exports match what is shown on screen.
     $exportParams = $filters;
 
     // Keep date range when switching report types.
@@ -167,7 +167,7 @@
 
             <div class="reporting-field">
                 <label for="report-from" class="form-label">
-                    From{{ $activity ? '' : ' (Manila)' }}
+                    From
                 </label>
 
                 <input id="report-from"
@@ -180,7 +180,7 @@
 
             <div class="reporting-field">
                 <label for="report-through" class="form-label">
-                    Through{{ $activity ? '' : ' (Manila)' }}
+                    Through
                 </label>
 
                 <input id="report-through"

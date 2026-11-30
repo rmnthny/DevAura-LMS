@@ -81,7 +81,7 @@ class Book extends Model
 
     public function prunable(): Builder
     {
-        // The circulation history still needs its original book record.
+        // Keep archived books that still appear in borrow history so past circulation records stay intact.
         return static::onlyTrashed()
             ->where('deleted_at', '<=', now()->subMonthsNoOverflow(6))
             ->whereNotIn('book_id', fn ($query) => $query->select('book_id')->from('borrow_transaction'))

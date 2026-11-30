@@ -1,6 +1,6 @@
-# Active Development Handoff
+# Development Handoff — November 27, 2026
 
-Updated November 27, 2026.
+This snapshot records the November 27 development checkout. See [Sprint Status](../SPRINT_STATUS.md) for the current branch and QA status.
 
 ## Sprint 5 development approval
 
@@ -13,10 +13,10 @@ Approved November 27, 2026. Sprint 5 development started from pushed Sprint 4 ba
 - Sprint 3 closeout: Kristine's sign-off and merge are still pending.
 - Integrated baseline: 94 tests passed with 1,051 assertions on the dedicated `devaura_lms_test` database on November 27, 2026.
 - Latest recorded Sprint 5 verification: 103 full-suite tests with 1,242 assertions passed on `devaura_lms_test`. Earlier isolated browser and export checks are in the Sprint 5 handoff. Dropdown wiring and team sign-off are pending.
-- [Sprint 5 handoff](handoffs/SPRINT_5_HANDOFF.md) records role access, KPI and report definitions, verification, and pending release checks.
-- [Sprint 5 defense walkthrough](SPRINT_5_DEMO.md) records the Laragon setup and synthetic demo commands.
-- [Sprint 4 handoff](handoffs/SPRINT_4_HANDOFF.md) records the circulation rules, migration, mail worker, scheduler, and verification.
-- [Diagram crosswalk](DIAGRAMS.md) maps the finalized flows, use cases, DFDs, and ERD to the local system.
+- [Sprint 5 handoff](SPRINT_5_HANDOFF.md) records role access, KPI and report definitions, verification, and pending release checks.
+- [Sprint 5 defense walkthrough](../SPRINT_5_DEMO.md) records the Laragon setup and synthetic demo commands.
+- [Sprint 4 handoff](SPRINT_4_HANDOFF.md) records the circulation rules, migration, mail worker, scheduler, and verification.
+- [Diagram crosswalk](../DIAGRAMS.md) maps the finalized flows, use cases, DFDs, and ERD to the local system.
 - Inventory-session, approval, and repair workflows remain deferred. Earlier source drafts are available in Git history at `2e98696`.
 
 Always verify the branch and rerun the tests because this document records the last known result and cannot guarantee that later local changes still pass.

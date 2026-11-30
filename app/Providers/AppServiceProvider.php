@@ -18,7 +18,7 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
-        // Count email case variants against one account's three attempts.
+        // Throttle by account ID (or lowercased email) so case changes cannot bypass the 3-attempt limit.
         RateLimiter::for('login', function (Request $request) {
             $input = $request->input('login');
             $login = is_string($input) ? trim($input) : '';

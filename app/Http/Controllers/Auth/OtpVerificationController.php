@@ -39,7 +39,7 @@ class OtpVerificationController extends Controller
                 Mail::to($user->email)->send(new MemberQrMail($user->user_qr_value, $png));
             }
         } catch (\Throwable $error) {
-            // The member can still sign in and retrieve their QR card after a mail failure.
+            // Let the member finish signing in if mail fails; they can still view their QR card in the app.
             report($error);
         }
 

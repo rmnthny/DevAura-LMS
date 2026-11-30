@@ -282,8 +282,7 @@
             if (updated.dataset.pending !== "true") return;
 
         } catch {
-            // Manual refresh remains available
-            // if the connection drops.
+            // Keep manual refresh working if the polling connection drops.
         }
 
         window.setTimeout(refreshStatus, 5000);

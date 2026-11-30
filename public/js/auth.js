@@ -63,7 +63,7 @@ document.addEventListener(
                 submit.textContent = 'Logging in…';
             });
 
-            // Restore after browser back navigation.
+            // Re-enable the submit button when the browser restores this page from back/forward cache.
             window.addEventListener('pageshow', () => {
                 submit.disabled = false;
                 submit.removeAttribute('aria-busy');

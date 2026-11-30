@@ -28,8 +28,7 @@ class BorrowTransactionFactory extends Factory
     public function definition(): array
     {
         return [
-            // Separate accounts, so the no-self-borrow CHECK passes.
-            // Both have actual member/personnel profiles created via callbacks.
+            // Use separate accounts with real profiles so the database no-self-borrow CHECK passes.
             'borrower_id' => UserAccount::factory()->withMemberProfile('student'),
             'borrow_processed_by' => UserAccount::factory()->withPersonnelProfile('staff'),
             'return_processed_by' => null,

@@ -13,7 +13,10 @@ class EnsureAccountIsActive
     {
         $user = $request->user();
 
+        // Log out inactive or locked accounts on their next request instead of waiting for session expiry.
+        // Drop the session immediately if an admin deactivated or locked the account mid-session.
         if ($user && ! $user->isActive()) {
+            // Revoke the session right away if an admin deactivates or locks the account mid-session.
             Auth::guard('web')->logout();
             $request->session()->invalidate();
             $request->session()->regenerateToken();

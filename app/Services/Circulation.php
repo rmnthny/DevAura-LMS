@@ -6,6 +6,7 @@ use App\Models\Book;
 use App\Models\BorrowTransaction;
 use App\Models\LibraryMember;
 use App\Models\User;
+use App\Support\LibraryClock;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Support\Facades\DB;
@@ -22,6 +23,7 @@ class Circulation
     {
         $borrowerField = isset($data['borrower_account_id']) ? 'borrower_account_id' : 'borrower_identifier';
 
+        // Retry on unique-key collisions in case a random transaction code collides or a duplicate checkout races.
         $result = retry(5, fn () => DB::transaction(function () use ($processor, $data, $borrowerField): ?BorrowTransaction {
             $book = $this->copies($data)->lockForUpdate()->first();
             if (! $book) {
@@ -47,10 +49,11 @@ class Circulation
                 $this->fail($this->copyField($data), 'This copy is unavailable for borrowing.');
             }
 
-            $today = now(config('attendance.timezone'));
+            $today = LibraryClock::now();
             $overdue = BorrowTransaction::where('borrower_id', $borrower->getKey())->overdueOn($today->toDateString())
                 ->orderBy('due_date')->orderBy('transaction_id')->lockForUpdate()->first();
             if ($overdue) {
+                // Return null instead of throwing so the overdue alert commits before we reject checkout.
                 $this->alerts->loan($borrower, $overdue, 'loan.overdue');
 
                 return null;
@@ -108,7 +111,7 @@ class Circulation
                 $this->fail('transaction_code', 'This loan is already closed.');
             }
 
-            $today = now(config('attendance.timezone'))->toDateString();
+            $today = LibraryClock::date();
             $wasOverdue = $loan->isOverdueOn($today);
             $lost = $data['condition'] === 'Lost';
             $loan->update($lost ? ['transaction_status' => BorrowTransaction::LOST] : [
@@ -153,7 +156,7 @@ class Circulation
             $accountId = $matches->first();
         }
 
-        // Use the same profile-before-account lock order as member archiving.
+        // Lock the member profile before the user account to match ArchiveBin and avoid deadlocks.
         $member = LibraryMember::where('account_id', $accountId)->lockForUpdate()->first();
         $user = User::lockForUpdate()->find($accountId);
         if (! $member || ! $user?->isActive() || ! $user->can('borrow.self')

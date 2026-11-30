@@ -6,6 +6,7 @@ use App\Mail\LibraryAlertMail;
 use App\Mail\PasswordChangedMail;
 use App\Models\BorrowTransaction;
 use App\Models\User;
+use App\Support\LibraryClock;
 use Carbon\CarbonImmutable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
@@ -32,7 +33,7 @@ class SendLibraryAlert implements ShouldQueue
             return;
         }
 
-        // A worker can lose its connection after SMTP accepts a message.
+        // Claim the notification before calling SMTP so a retry after a dropped connection cannot send a duplicate email.
         $claimed = DatabaseNotification::whereKey($notification->id)->whereNull('email_attempted_at')
             ->update(['email_attempted_at' => now()]);
         if (! $claimed) {
@@ -41,7 +42,7 @@ class SendLibraryAlert implements ShouldQueue
 
         $data = $notification->data;
         $memberName = $recipient->fullName();
-        $localTime = $notification->created_at->copy()->timezone(config('attendance.timezone'))
+        $localTime = $notification->created_at->copy()->timezone(LibraryClock::timezone())
             ->format('F j, Y \\a\\t g:i A').' (Manila time)';
         $fields = isset($data['book_title'], $data['transaction_code'], $data['due_date'], $data['borrow_date'])
             ? [
@@ -66,7 +67,7 @@ class SendLibraryAlert implements ShouldQueue
         }
 
         $loan = BorrowTransaction::open()->where('borrower_id', $recipient->getKey())->find($data['loan_id']);
-        $today = now(config('attendance.timezone'))->toDateString();
+        $today = LibraryClock::date();
 
         return $loan && match ($data['event']) {
             'loan.due' => $loan->due_date->toDateString() === $today && ! $loan->isOverdueOn($today),

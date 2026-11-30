@@ -243,7 +243,7 @@
         const loginForm = document.getElementById('loginForm');
         const loginButton = document.getElementById('loginButton');
 
-        // PASSWORD VISIBILITY
+        // Toggle password visibility.
         if (password && passwordToggle) {
             passwordToggle.addEventListener('click', () => {
                 const visible = password.type === 'password';
@@ -262,7 +262,7 @@
             });
         }
 
-        // PREVENT DUPLICATE FORM SUBMISSIONS
+        // Prevent duplicate form submissions.
         if (loginForm && loginButton) {
             loginForm.addEventListener('submit', () => {
                 loginButton.disabled = true;
@@ -270,7 +270,7 @@
                 loginButton.textContent = 'Signing in...';
             });
 
-            // RESTORE BUTTON ON BACK NAVIGATION
+            // Re-enable the submit button when restored from back/forward cache.
             window.addEventListener('pageshow', () => {
                 loginButton.disabled = false;
                 loginButton.removeAttribute('aria-busy');

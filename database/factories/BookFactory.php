@@ -16,7 +16,7 @@ class BookFactory extends Factory
     {
         return [
             'genre_id' => Genre::factory(),
-            // ISBN can repeat across physical copies, so no unique() constraint.
+            // Allow duplicate ISBNs because multiple physical copies share one ISBN.
             'isbn' => null,
             'book_title' => fake()->words(4, true),
             'book_status' => 'Available',

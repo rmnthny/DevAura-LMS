@@ -1,21 +1,30 @@
 # Sprint Status
 
-The published release covers **Sprints 1–4**. The separate Sprint 5 development checkout integrates the team's Sprint 3–4 UI and activates the approved dashboard, reports and audit viewer. Each sprint follows this Agile loop (tracked in **Notion**: *Not Started → In Progress → Postponed / Done*):
+The published release covers **Sprints 1–4**. The current development branch, `feat/sprint-5-ui`, includes the integrated UI, dashboard, personal transaction history, Operational Reports, and Audit Trail. Team QA and acceptance are pending. Each sprint follows this Agile loop (tracked in **Notion**: *Not Started → In Progress → Postponed / Done*):
 **Build → `php artisan test` + Apidog/Postman API Check → Kristine's QA Review → Apply QA Fixes → Merge to `main`**.
 
 ---
 
-## Completed
+## Sprint 5 — Analytical Dashboard, Formal Reports, Audit Logs & Defense Polish
 
-### Sprint 0 — Project Setup
+Development approved November 27, 2026. The Sprint 3–4 UI is integrated at `2e98696`. The combined baseline passed 94 tests with 1,051 assertions before Sprint 5 changes.
+- [x] **5.1 Dashboard (Shams):** Role-scoped KPIs and seven-day Manila attendance and circulation charts, with private member transaction history.
+- [x] **5.2 Reports and audit (Shams and Anthony):** Date-filtered PDF and Excel exports for attendance, circulation and individual inventory checks, and a chronological Audit Trail with filtered PDF and Excel export and current-page printing for Head Librarian and Admin.
+- [x] **5.3 Integrated QA (Anthony, Kristine, Kyle and Shams):** The recorded full suite before the final UI update passed 103 tests with 1,242 assertions. The earlier integrated browser walkthrough covered ports 8000 and 8001. The November 30 backend quality pass verified 108 tests with 1,272 assertions against `devaura_lms_test`. Hosted CI on `main` and team verification/sign-off remain pending.
+- [x] **5.4 Defense prototype (Anthony and Kyle):** Isolated synthetic fixtures and a repeatable Laragon walkthrough. Team rehearsal and defense readiness sign-off are pending.
+
+Inventory sessions and approval, repair scheduling, and repair completion remain deferred for the broader design. See the [Sprint 5 handoff](archive/SPRINT_5_HANDOFF.md) for verification and outstanding checks and the [defense walkthrough](SPRINT_5_DEMO.md) for demo prerequisites.
+
+## Sprint History
+
+### Sprint 0 setup
+
 - [x] **0.1:** Set up Laravel 13 (`Devaura-LMS`) and install `spatie/laravel-permission`, `spatie/laravel-activitylog`, `milon/barcode`, `barryvdh/laravel-dompdf`, and `maatwebsite/excel`.
 - [x] **0.2:** Publish Spatie migrations/config, link `public/storage`, configure `.env` for MySQL (`devaura_lms`), and run base migrations.
 - [x] **0.3:** Add offline Bootstrap CSS and Bootstrap Icons to `public/vendor/`.
 - [x] **0.4:** Add team documentation, the root `AGENTS.md` AI working agreement, and repository guidelines.
 
 ---
-
-## Sprint 1 Baseline
 
 ### Sprint 1 — Auth, Email OTP, 7-Role RBAC & Member Management
 - [x] **1.1 Auth & Email OTP** *(Backend: Anthony | UI: Shaina)*
@@ -31,8 +40,6 @@ The published release covers **Sprints 1–4**. The separate Sprint 5 developmen
 
 ---
 
-## Sprint 2 implementation
-
 ### Sprint 2 — Book Inventory, Archiving, Audits & Personnel Schedules
 - [x] **2.1 Catalog:** Manage books, authors, genres, and publishers. Track copies and each copy's status.
 - [x] **2.2 QR labels:** Generate a unique QR per physical copy and print individual labels or selected batches.
@@ -40,8 +47,6 @@ The published release covers **Sprints 1–4**. The separate Sprint 5 developmen
 - [x] **2.4 Audit and schedules:** The Head Librarian records individual inventory checks by entering a book code. Admins can assign and revoke the Staff role for Students and manage Staff schedules.
 - [x] **Bulk import:** Accept CSV and Excel files for members and books. Queue larger imports and send welcome emails through a separate worker.
 - [ ] **2.5 Final gate:** Confirm hosted CI, verify endpoints in Postman or Apidog, get Kristine's QA sign-off, and record the handoff before merging.
-
-## Sprint 3 closeout
 
 ### Sprint 3 — Public Kiosk & Attendance Monitoring
 - [x] **3.1:** Public kiosk with manual QR value or ID entry. It opens while the Head Librarian is timed in today or while assigned personnel are timed in during their shift. Camera scanning is deferred.
@@ -56,9 +61,7 @@ Kiosk coverage uses Manila time. The initial defaults are 08:00–12:00 for Morn
 Local QA passed with 10 focused tests, 79 total tests, and HTTP checks on both origins.
 The dedicated kiosk device walkthrough and Kristine's QA decision are pending.
 The visit-purpose migration is additive. Run it before opening the Sprint 3 screens.
-See `docs/ACTIVE_HANDOFF.md` for the exact behavior, local addresses, last known tests, and remaining QA.
-
-## Sprint 4 closeout
+See the [Sprint 3 record](archive/SPRINT_3_HANDOFF.md) for implementation and QA details.
 
 ### Sprint 4 — Book Circulation & Notifications
 - [x] **4.1:** Staff-assisted QR checkout and return with `TRX-YYYYMMDD-XXXX` references, borrower and processor accounts, coordinated copy updates, replay protection, and protected search and selection for members, available copies, and open loans.
@@ -66,16 +69,4 @@ See `docs/ACTIVE_HANDOFF.md` for the exact behavior, local addresses, last known
 - [x] **4.3:** In-app and queued email notifications for account updates, pending items, and due and overdue loans. The November 27 full suite passed 94 tests and 1,051 assertions. Live Gmail verification passed for the redesigned checkout notice.
 - [ ] **4.4:** Team QA, Postman or Apidog verification, and sign-off before merge.
 
-Sprint 4 is published on `feat/sprint-4-backend` at `af3eeba`. See the [Sprint 4 handoff](handoffs/SPRINT_4_HANDOFF.md) for exact results and remaining QA. The [diagram crosswalk](DIAGRAMS.md) records alignment and decisions for team review.
-
-## Current Sprint
-
-### Sprint 5 — Analytical Dashboard, Formal Reports, Audit Logs & Defense Polish
-
-Development approved November 27, 2026. The Sprint 3–4 UI is integrated at `2e98696`. The combined baseline passed 94 tests with 1,051 assertions before Sprint 5 changes.
-- [x] **5.1 Dashboard (Shams):** Role-scoped KPIs and seven-day Manila attendance and circulation charts, with private member transaction history.
-- [x] **5.2 Reports and audit (Shams and Anthony):** Date-filtered PDF and Excel exports for attendance, circulation and individual inventory checks, and a chronological Audit Trail with filtered PDF and Excel export and current-page printing for Head Librarian and Admin.
-- [x] **5.3 Integrated QA (Anthony, Kristine, Kyle and Shams):** Latest recorded full suite passed 103 tests with 1,242 assertions. The earlier integrated browser walkthrough covered ports 8000 and 8001. Team verification and sign-off are pending.
-- [x] **5.4 Defense prototype (Anthony and Kyle):** Isolated synthetic fixtures and a repeatable Laragon walkthrough. Team rehearsal and defense readiness sign-off are pending.
-
-Inventory sessions and approval, repair scheduling, and repair completion remain deferred for the broader design. See the [Sprint 5 handoff](handoffs/SPRINT_5_HANDOFF.md) for verification and outstanding checks and the [defense walkthrough](SPRINT_5_DEMO.md) for demo prerequisites.
+Sprint 4 is published on `feat/sprint-4-backend` at `af3eeba`. See the [Sprint 4 handoff](archive/SPRINT_4_HANDOFF.md) for exact results and remaining QA. The [diagram crosswalk](DIAGRAMS.md) records alignment and decisions for team review.

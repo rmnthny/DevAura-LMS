@@ -9,10 +9,11 @@ use App\Models\LibraryMember;
 use App\Models\User;
 use App\Services\ArchiveBin;
 use App\Services\ImportedMember;
-use App\Services\LibraryAlerts;
-use App\Services\QrCodeService;
+use App\Services\MemberDirectory;
 use App\Services\MemberProfileService;
+use App\Services\QrCodeService;
 use App\Support\Rbac;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
@@ -24,42 +25,18 @@ class MemberController extends Controller
         return new MemberResource($member);
     }
 
-    public function index(Request $request)
+    public function index(Request $request, MemberDirectory $directory)
     {
         $query = $request->query('q');
         $search = is_string($query) ? trim($query) : '';
         $roleFilter = $request->query('role');
         $statusFilter = $request->query('status');
-        $allowedStatuses = [User::STATUS_ACTIVE, User::STATUS_PENDING, User::STATUS_INACTIVE, User::STATUS_LOCKED];
-
-        $members = LibraryMember::with(['user.roles', 'user.personnel.department'])->whereHas('user')
-            ->when(in_array($roleFilter, [LibraryMember::ROLE_STUDENT, LibraryMember::ROLE_FACULTY], true),
-                fn ($q) => $q->whereHas('user', fn ($u) => $u->where('reference_number', 'like',
-                    str_repeat('_', $roleFilter === LibraryMember::ROLE_FACULTY ? 7 : 12))))
-            ->when(in_array($statusFilter, $allowedStatuses, true),
-                fn ($q) => $q->whereHas('user', fn ($u) => $u->where('account_status', $statusFilter)))
-            ->when($search !== '', function ($q) use ($search) {
-                foreach (preg_split('/\s+/u', $search, -1, PREG_SPLIT_NO_EMPTY) as $term) {
-                    $pattern = '%'.strtr($term, ['!' => '!!', '%' => '!%', '_' => '!_']).'%';
-                    $q->where(function ($member) use ($term, $pattern) {
-                        $member->whereRaw("last_name LIKE ? ESCAPE '!'", [$pattern])
-                            ->orWhereRaw("first_name LIKE ? ESCAPE '!'", [$pattern])
-                            ->orWhereHas('user', fn ($user) => $user
-                                ->whereRaw("username LIKE ? ESCAPE '!'", [$pattern])
-                                ->orWhereRaw("reference_number LIKE ? ESCAPE '!'", [$pattern])
-                                ->orWhereRaw("user_qr_value LIKE ? ESCAPE '!'", [$pattern])
-                                ->orWhereRaw("email LIKE ? ESCAPE '!'", [$pattern]));
-
-                        if (preg_match('/\A\p{L}\p{M}*\.?\z/u', $term)) {
-                            $initial = rtrim($term, '.');
-                            $member->orWhereIn('middle_initial', [$initial, $initial.'.']);
-                        }
-                    });
-                }
-            })
-            ->latest('member_id')
-            ->paginate(15)
-            ->withQueryString();
+        $allowedStatuses = MemberDirectory::FILTERABLE_STATUSES;
+        $members = $directory->search(
+            $search,
+            is_string($roleFilter) ? $roleFilter : null,
+            is_string($statusFilter) ? $statusFilter : null,
+        );
 
         return $request->expectsJson() ? MemberResource::collection($members)
             : view('members.index', compact('members', 'search', 'roleFilter', 'statusFilter', 'allowedStatuses'));
@@ -107,43 +84,12 @@ class MemberController extends Controller
             : to_route('members.index')->with('status', $message);
     }
 
-    public function update(SaveMemberRequest $request, LibraryMember $member, MemberProfileService $profiles, LibraryAlerts $alerts)
+    public function update(SaveMemberRequest $request, LibraryMember $member, MemberDirectory $directory)
     {
         $this->authorizeMemberEdit($request, $member);
-        $data = $request->validated();
-        if ($member->user->hasAnyRole(Rbac::PERSONNEL_ROLES) && $member->member_role !== $data['member_role']) {
-            throw ValidationException::withMessages([
-                'member_role' => 'Remove the personnel role before changing the membership type.',
-            ]);
-        }
+        $updated = $directory->update($member, $request->validated());
 
-        DB::transaction(function () use ($member, $data, $profiles, $alerts): void {
-            $member = LibraryMember::lockForUpdate()->findOrFail($member->getKey());
-            $user = $member->user()->lockForUpdate()->first();
-            if ($user) {
-                $user->email = $data['email'];
-                $user->reference_number = $data['reference_number'];
-                if (! empty($data['account_status']) && $user->account_status !== User::STATUS_PENDING
-                    && ! $user->hasRole(Rbac::SUPERADMIN)) {
-                    $user->account_status = $data['account_status'];
-                }
-                $previousDepartment = $user->personnel?->department_id;
-                $user->save();
-                $updatedMember = $profiles->save($user, $data);
-
-                // Updating membership must not remove a staff or admin assignment.
-                $currentRole = $user->getRoleNames()->first();
-                if (in_array($currentRole, Rbac::MEMBER_ROLES, true)) {
-                    $user->syncRoles([strtolower($data['member_role'])]);
-                }
-                if ($user->wasChanged(['email', 'reference_number', 'account_status']) || $updatedMember->wasChanged()
-                    || $previousDepartment !== $user->personnel()->first()?->department_id) {
-                    $alerts->accountUpdated($user, 'Your library membership information was updated.');
-                }
-            }
-        });
-
-        return $request->expectsJson() ? response()->json(['message' => "Updated member {$member->refresh()->fullName()}."])
+        return $request->expectsJson() ? response()->json(['message' => "Updated member {$updated->fullName()}."])
             : to_route('members.index')->with('status', 'Member updated.');
     }
 
@@ -156,23 +102,12 @@ class MemberController extends Controller
             : to_route('members.index')->with('status', 'Member archived.');
     }
 
-    public function archive(Request $request)
+    public function archive(Request $request, MemberDirectory $directory)
     {
-        $search = trim((string) $request->query('q'));
+        $query = $request->query('q');
+        $search = is_string($query) ? trim($query) : '';
 
-        $archived = LibraryMember::onlyTrashed()
-            ->with(['user' => fn ($q) => $q->withTrashed()])
-            ->when($search, fn ($q) => $q->where(fn ($w) => $w
-                ->where('last_name', 'like', "%{$search}%")
-                ->orWhere('first_name', 'like', "%{$search}%")
-                ->orWhereHas('user', fn ($u) => $u->withTrashed()
-                    ->where('reference_number', 'like', "%{$search}%")
-                    ->orWhere('user_qr_value', 'like', "%{$search}%"))))
-            ->latest('deleted_at')
-            ->paginate(15)
-            ->withQueryString();
-
-        return MemberResource::collection($archived);
+        return MemberResource::collection($directory->archived($search));
     }
 
     public function restore(Request $request, int $memberId, ArchiveBin $archive)
@@ -216,7 +151,7 @@ class MemberController extends Controller
             ];
         })->values()->all();
 
-        $response = \Barryvdh\DomPDF\Facade\Pdf::loadView('pdf.qr-sheet', [
+        $response = Pdf::loadView('pdf.qr-sheet', [
             'title' => 'Member QR Cards',
             'columns' => 2,
             'items' => $items,

@@ -43,7 +43,7 @@ final class MemberFieldRules
         return [
             'bail', 'string', 'max:64', Password::min(8)->mixedCase()->numbers(),
             function (string $attribute, string $password, Closure $fail): void {
-                // PHP's bcrypt accepts at most 72 bytes.
+                // Cap passwords at 72 bytes because PHP's bcrypt silently truncates anything longer.
                 if (strlen($password) > 72) {
                     $fail('The password is too long when encoded. Use fewer multibyte characters.');
                 }

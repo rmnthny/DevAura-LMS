@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\Book;
+use App\Support\Like;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Support\Arr;
@@ -15,9 +16,9 @@ class BookCatalog
     public function search(array $filters): LengthAwarePaginator
     {
         return Book::with(['genre', 'authors', 'publishers'])->withCount('copies')
-            ->when($filters['title'] ?? null, fn ($query, $title) => $query->where('book_title', 'like', "%{$title}%"))
-            ->when($filters['isbn'] ?? null, fn ($query, $isbn) => $query->where('isbn', 'like', "%{$isbn}%"))
-            ->when($filters['qr'] ?? null, fn ($query, $qr) => $query->where('book_qr_value', 'like', "%{$qr}%"))
+            ->when($filters['title'] ?? null, fn ($query, $title) => $query->where('book_title', 'like', Like::contains($title)))
+            ->when($filters['isbn'] ?? null, fn ($query, $isbn) => $query->where('isbn', 'like', Like::contains($isbn)))
+            ->when($filters['qr'] ?? null, fn ($query, $qr) => $query->where('book_qr_value', 'like', Like::contains($qr)))
             ->when($filters['genre_id'] ?? null, fn ($query, $id) => $query->where('genre_id', $id))
             ->when($filters['author_id'] ?? null, fn ($query, $id) => $query->whereHas('authors', fn ($authors) => $authors->whereKey($id)))
             ->when($filters['book_status'] ?? null, fn ($query, $status) => $query->where('book_status', $status))

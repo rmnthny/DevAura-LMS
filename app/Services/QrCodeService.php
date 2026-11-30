@@ -13,7 +13,7 @@ class QrCodeService
         $path = "qrcodes/members/{$value}.png";
 
         if ($pngBinary !== false && $pngBinary !== '') {
-            // Member cards stay outside the public storage link.
+            // Store member QR cards on the private local disk, outside the public storage symlink.
             Storage::disk('local')->put($path, $pngBinary);
         }
 

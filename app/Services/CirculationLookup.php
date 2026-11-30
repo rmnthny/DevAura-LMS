@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Models\Book;
 use App\Models\BorrowTransaction;
 use App\Models\User;
+use App\Support\Like;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
 use Illuminate\Validation\ValidationException;
@@ -61,7 +62,7 @@ class CirculationLookup
     {
         return $this->openLoans()
             ->where(fn (Builder $loans) => $loans
-                ->where('transaction_code', 'like', $this->contains($term))
+                ->where('transaction_code', 'like', Like::contains($term))
                 ->orWhereHas('book', fn (Builder $books) => $this->matchBook($books, $term))
                 ->orWhereHas('borrower', fn (Builder $accounts) => $this->matchMember($accounts, $term)))
             ->orderBy('due_date')->orderBy('transaction_id')->limit(12)->get();
@@ -91,7 +92,7 @@ class CirculationLookup
         return $query->where('reference_number', $term)
             ->orWhereHas('member', function (Builder $members) use ($term): void {
                 foreach (preg_split('/\s+/u', $term, -1, PREG_SPLIT_NO_EMPTY) as $word) {
-                    $pattern = $this->contains($word);
+                    $pattern = Like::contains($word);
                     $members->where(fn (Builder $name) => $name
                         ->where('first_name', 'like', $pattern)->orWhere('last_name', 'like', $pattern));
                 }
@@ -100,14 +101,9 @@ class CirculationLookup
 
     private function matchBook(Builder $query, string $term): Builder
     {
-        return $query->where('book_title', 'like', $this->contains($term))
+        return $query->where('book_title', 'like', Like::contains($term))
             ->orWhere('isbn', $term)
             ->orWhere('book_qr_value', $term)
             ->when(ctype_digit($term), fn (Builder $books) => $books->orWhere('book_id', $term));
-    }
-
-    private function contains(string $term): string
-    {
-        return '%'.addcslashes($term, '\\%_').'%';
     }
 }

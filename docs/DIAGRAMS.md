@@ -46,7 +46,7 @@ The prototype accepts typed QR values and keyboard-style scanners. QR sheet audi
 | Inventory audit | In Sprints 1–4 the Head Librarian conducts individual copy checks. Each check records the actor and outcome and preserves open loans. Session worklists, recounts, discrepancy review, and approval are deferred. |
 | Operational reports and activity | Authentication, approved management operations, attendance, circulation, and inventory checks produce activity records. Sprint 5 adds dashboards, private transaction history, and filtered operational reports and audit trails with PDF, Excel, and current-page printing. |
 
-Use the [Sprint 4 handoff](handoffs/SPRINT_4_HANDOFF.md) to verify which circulation branches were exercised in QA.
+Use the [Sprint 4 handoff](archive/SPRINT_4_HANDOFF.md) to verify which circulation branches were exercised in QA.
 
 ## DFD and ERD crosswalk
 
@@ -85,4 +85,4 @@ Use the [Sprint 4 handoff](handoffs/SPRINT_4_HANDOFF.md) to verify which circula
 - The Head Librarian alone conducts individual copy checks. Session workflows and approvals remain deferred.
 - Damaged returns remain out of circulation. Scheduled repairs and their completion screen remain deferred.
 - An overdue checkout rejection queues the same notice as the scheduler, which prevents duplicate alerts for the same loan.
-- The [active handoff](ACTIVE_HANDOFF.md) records the Sprint 1–4 release and QA. The [deferred Sprint 5 handoff](handoffs/SPRINT_5_HANDOFF.md) records the earlier draft and its prior QA.
+- [Sprint Status](SPRINT_STATUS.md) records the release boundary. The [Sprint 5 record](archive/SPRINT_5_HANDOFF.md) preserves the earlier integration and QA history.

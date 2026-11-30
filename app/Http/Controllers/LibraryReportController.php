@@ -3,15 +3,14 @@
 namespace App\Http\Controllers;
 
 use App\Models\Genre;
+use App\Services\LibraryReportExport;
 use App\Services\LibraryReports;
-use App\Services\LibraryReportWorkbook;
+use App\Support\LibraryClock;
 use App\Support\Rbac;
-use Barryvdh\DomPDF\Facade\Pdf;
 use Carbon\CarbonImmutable;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
-use Maatwebsite\Excel\Facades\Excel;
 
 class LibraryReportController extends Controller
 {
@@ -19,7 +18,7 @@ class LibraryReportController extends Controller
 
     public function index(Request $request, LibraryReports $reports)
     {
-        $today = now(config('attendance.timezone'))->toImmutable();
+        $today = LibraryClock::now()->toImmutable();
         $type = $request->input('type', 'attendance');
         $inventoryAllowed = $request->user()->hasRole(Rbac::SUPERADMIN) && $request->user()->can('inventory.audit');
         abort_if($type === 'inventory' && ! $inventoryAllowed, 403);
@@ -52,7 +51,7 @@ class LibraryReportController extends Controller
 
     public function audit(Request $request, LibraryReports $reports)
     {
-        $today = now(config('attendance.timezone'))->toImmutable();
+        $today = LibraryClock::now()->toImmutable();
         $filters = $this->filters($request, $today, [
             'area' => ['nullable', 'string', 'max:80'],
             'event' => ['nullable', 'string', 'max:80'],
@@ -91,34 +90,9 @@ class LibraryReportController extends Controller
             }
 
             $rows = $records->map($map)->all();
-            $summary = $reports->summary($type, $filters, count($rows));
-            $filename = $type === 'activity' ? 'audit-trail' : $type;
-            $title = $type === 'activity' ? 'Audit Trail' : $title.' Report';
-            $headings = array_map(fn (string $label) => str_replace(' (Manila)', '', $label), $headings);
-            $summary = array_combine(
-                array_map(fn (string $label) => str_replace(' (Manila)', '', $label), array_keys($summary)),
-                array_values($summary),
-            );
-            if ($format === 'pdf') {
-                $pdf = Pdf::loadView('pdf.library-report', compact('title', 'type', 'headings', 'rows', 'summary'))
-                    ->setOption('isFontSubsettingEnabled', true)
-                    ->setPaper('a4', count($headings) > 4 ? 'landscape' : 'portrait');
-                $pdf->render();
-                $renderer = $pdf->getDomPDF();
-                $canvas = $renderer->getCanvas();
-                $canvas->page_text(
-                    40,
-                    $canvas->get_height() - 28,
-                    'UBNHS Library Services  |  Page {PAGE_NUM} of {PAGE_COUNT}',
-                    $renderer->getFontMetrics()->getFont('DejaVu Sans', 'normal'),
-                    8,
-                    [0.28, 0.34, 0.40],
-                );
 
-                return $pdf->download($filename.'.pdf');
-            }
-
-            return Excel::download(new LibraryReportWorkbook(LibraryReports::TYPES[$type], $summary, $headings, $rows), $filename.'.xlsx');
+            return resolve(LibraryReportExport::class)
+                ->download($type, $format, $headings, $rows, $reports->summary($type, $filters, count($rows)));
         }
 
         $page = $query->paginate(25)->appends($filters);

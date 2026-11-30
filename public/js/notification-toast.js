@@ -26,7 +26,7 @@ document.addEventListener("DOMContentLoaded", () => {
     try {
         alreadyShown = sessionStorage.getItem(storageKey) === "1";
     } catch (error) {
-        // Storage can be unavailable in restricted browsers.
+        // Ignore storage errors in restricted browsers and fall back to showing the toast.
     }
 
     if (alreadyShown) return;
@@ -34,7 +34,7 @@ document.addEventListener("DOMContentLoaded", () => {
     try {
         sessionStorage.setItem(storageKey, "1");
     } catch (error) {
-        // Toast can still appear when storage is restricted.
+        // Ignore storage errors so the toast still renders on this page.
     }
 
     toast.hidden = false;

@@ -12,6 +12,8 @@ class EnsureStaffAppIsAvailable
 {
     public function handle(Request $request, Closure $next): Response
     {
+        // Confirm the main staff server is up before letting visitors log attendance on the kiosk.
+        // Pause public attendance if the main staff app is unreachable.
         $healthUrl = rtrim(config('app.url'), '/').'/up';
 
         try {

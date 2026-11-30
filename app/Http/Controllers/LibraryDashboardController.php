@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\AttendanceLog;
 use App\Models\Book;
 use App\Models\BorrowTransaction;
+use App\Support\LibraryClock;
 use Carbon\CarbonImmutable;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -14,7 +15,7 @@ class LibraryDashboardController extends Controller
     public function index(Request $request): View
     {
         $user = $request->user();
-        $today = now(config('attendance.timezone'))->toImmutable()->startOfDay();
+        $today = LibraryClock::now()->toImmutable()->startOfDay();
         $date = $today->toDateString();
         $loans = BorrowTransaction::where('borrower_id', $user->getKey());
         $personal = [
@@ -41,7 +42,7 @@ class LibraryDashboardController extends Controller
     {
         $loans = BorrowTransaction::with('book')->where('borrower_id', $request->user()->getKey())
             ->latest('borrow_date')->orderByDesc('transaction_id')->paginate(20);
-        $today = now(config('attendance.timezone'))->toDateString();
+        $today = LibraryClock::date();
 
         return view('reports.history', compact('loans', 'today'));
     }
@@ -49,6 +50,7 @@ class LibraryDashboardController extends Controller
     private function trends(CarbonImmutable $today): array
     {
         $first = $today->subDays(6);
+        // Shift UTC timestamps by Manila's offset before grouping so daily visit totals match Manila calendar days.
         $visits = AttendanceLog::where('time_in_at', '>=', $first->utc())
             ->where('time_in_at', '<', $today->addDay()->utc())
             ->selectRaw('DATE(DATE_ADD(time_in_at, INTERVAL ? MINUTE)) as library_date, count(*) as total', [$today->offsetMinutes])

@@ -19,6 +19,14 @@ abstract class TestCase extends BaseTestCase
             throw new \RuntimeException('The feature suite must use the dedicated devaura_lms_test database.');
         }
 
+        try {
+            $database->getPdo();
+        } catch (\PDOException $error) {
+            $target = $database->getConfig('host').':'.$database->getConfig('port');
+            throw new \RuntimeException("Cannot connect to MySQL at {$target} for devaura_lms_test. "
+                .'Start MySQL or set DB_HOST and DB_PORT in .env.testing (see .env.testing.example).', 0, $error);
+        }
+
         return $app;
     }
 
