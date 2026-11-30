@@ -1,0 +1,430 @@
+.library-about {
+    --about-surface: linear-gradient(145deg, #ffffff, #edf5ff);
+    --about-card: rgb(255 255 255 / 78%);
+    --about-border: #d2e0f1;
+    --about-accent: #174e93;
+    --about-chip: #dbeafe;
+    --about-shadow: 0 10px 26px rgb(19 55 103 / 12%);
+    --about-highlight: rgb(255 255 255 / 84%);
+}
+
+html[data-theme="dark"] .library-about {
+    --about-surface: linear-gradient(145deg, #1b3653, #11243a);
+    --about-card: #142a42;
+    --about-border: #365676;
+    --about-accent: #b0dcff;
+    --about-chip: #244667;
+    --about-shadow: 0 10px 26px rgb(0 0 0 / 28%);
+    --about-highlight: rgb(255 255 255 / 9%);
+}
+
+/* About banner */
+.library-about .about-hero {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    align-items: center;
+    min-height: clamp(32rem, 58vw, 46rem);
+    overflow: hidden;
+    border-radius: 0 0 1.5rem 1.5rem;
+    background: #10294b;
+    color: #fff;
+}
+
+.about-hero-photo,
+.about-hero::after {
+    position: absolute;
+    inset: 0;
+}
+
+.about-hero-photo {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 48%;
+}
+
+.about-hero::after {
+    background: linear-gradient(
+        90deg,
+        rgb(7 25 49 / 94%) 0%,
+        rgb(7 25 49 / 76%) 30%,
+        rgb(7 25 49 / 28%) 62%,
+        transparent 100%
+    );
+    pointer-events: none;
+    content: "";
+}
+
+.about-hero-inner {
+    position: relative;
+    z-index: 1;
+    padding-block: clamp(2rem, 5vw, 4rem);
+}
+
+.about-hero h1 {
+    margin: 0;
+    font-family: "Plus Jakarta Sans", Inter, "Segoe UI", sans-serif;
+    font-size: clamp(2.35rem, 6vw, 5rem);
+    line-height: 1.03;
+    letter-spacing: -0.045em;
+}
+
+.about-hero h1 span {
+    color: #c3e7ff;
+}
+
+.about-hero p {
+    max-width: 36ch;
+    margin: 0.85rem 0 0;
+    line-height: 1.6;
+}
+
+/* Glass sections */
+.about-content {
+    display: grid;
+    gap: clamp(1rem, 2.5vw, 1.5rem);
+    padding-block: clamp(1.5rem, 4vw, 3rem);
+}
+
+.about-glass {
+    min-width: 0;
+    padding: clamp(1rem, 3vw, 2rem);
+    border: 1px solid var(--about-border);
+    border-radius: 1.35rem;
+    background: var(--about-surface);
+    box-shadow: var(--about-shadow), inset 0 1px 0 var(--about-highlight);
+}
+
+.about-glass h2,
+.about-glass h3 {
+    margin: 0;
+    line-height: 1.2;
+}
+
+.about-glass h2 {
+    font-size: clamp(1.35rem, 3vw, 2rem);
+    letter-spacing: -0.035em;
+}
+
+.about-glass h3 {
+    font-size: 1.05rem;
+}
+
+.about-glass p {
+    margin: 0.45rem 0 0;
+    line-height: 1.6;
+}
+
+/* Overview */
+.about-overview {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+.about-services {
+    display: grid;
+    gap: 0.3rem;
+    margin: 0.85rem 0 0;
+    padding-inline-start: 1.2rem;
+    line-height: 1.5;
+}
+
+.about-services li::marker {
+    color: var(--about-accent);
+}
+
+.about-overview-photo {
+    margin: 0;
+}
+
+.about-overview-photo img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 1rem;
+}
+
+.about-overview-photo figcaption {
+    margin-top: 0.4rem;
+    font-size: 0.85rem;
+}
+
+/* History */
+.about-timeline {
+    display: grid;
+    gap: 1.25rem;
+    margin: 1.25rem 0 0;
+    padding: 0 0 0 1.2rem;
+    border-inline-start: 2px solid var(--about-border);
+    list-style: none;
+}
+
+.about-timeline li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 7rem minmax(0, 1fr);
+    align-items: start;
+    gap: 0.85rem;
+}
+
+.about-timeline li::before {
+    position: absolute;
+    top: 0.65rem;
+    inset-inline-start: calc(-1.2rem - 5px);
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--about-accent);
+    content: "";
+}
+
+.about-date {
+    padding: 0.35rem 0.65rem;
+    border-radius: 0.5rem;
+    background: var(--about-chip);
+    color: var(--about-accent);
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-align: center;
+}
+
+/* Achievements */
+.about-achievement-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.85rem;
+    margin-top: 1rem;
+}
+
+.about-achievement,
+.about-faq-list details {
+    min-width: 0;
+    padding: 1rem;
+    border: 1px solid var(--about-border);
+    border-radius: 0.85rem;
+    background: var(--about-card);
+    box-shadow: 0 3px 10px rgb(19 55 103 / 6%);
+}
+
+/* FAQs */
+.about-faq {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.4fr);
+    align-items: start;
+    gap: 1rem;
+}
+
+.about-faq-list {
+    display: grid;
+    gap: 0.6rem;
+}
+
+.about-faq-list details {
+    padding: 0 0.9rem;
+    transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.about-faq-list summary {
+    display: flex;
+    min-height: 44px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    list-style: none;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.about-faq-list summary::-webkit-details-marker {
+    display: none;
+}
+
+.about-faq-list summary::after {
+    width: 0.5rem;
+    height: 0.5rem;
+    flex: 0 0 auto;
+    margin-inline-end: 0.2rem;
+    border-right: 2px solid var(--about-accent);
+    border-bottom: 2px solid var(--about-accent);
+    transform: rotate(45deg);
+    content: "";
+}
+
+.about-faq-list details[open] summary::after {
+    transform: rotate(225deg);
+}
+
+.about-faq-list details p {
+    margin: 0 0 0.85rem;
+    overflow-wrap: anywhere;
+}
+
+.about-faq-list a {
+    color: var(--about-accent);
+    text-underline-offset: 0.18em;
+}
+
+.library-about :focus-visible {
+    outline: 3px solid #4e9fe2;
+    outline-offset: 3px;
+}
+
+@media (hover: hover) {
+    .about-faq-list details:hover {
+        border-color: var(--about-accent);
+        box-shadow: 0 5px 14px rgb(19 55 103 / 14%);
+    }
+}
+
+@media (max-width: 850px) {
+    .about-achievement-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 640px) {
+    .library-about .about-hero {
+        min-height: clamp(24rem, 85vw, 31rem);
+    }
+
+    .about-hero-photo {
+        object-position: 60% center;
+    }
+
+    .about-hero::after {
+        background: linear-gradient(
+            90deg,
+            rgb(7 25 49 / 92%),
+            rgb(7 25 49 / 36%)
+        );
+    }
+
+    .about-overview,
+    .about-faq {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .about-achievement-grid,
+    .about-timeline li {
+        grid-template-columns: 1fr;
+    }
+
+    .about-timeline li {
+        gap: 0.45rem;
+    }
+
+    .about-date {
+        justify-self: start;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .about-faq-list details {
+        transition: none;
+    }
+}
+
+/* School achievements */
+.about-achievements-layout {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(1rem, 4vw, 2.5rem);
+    row-gap: 0.85rem;
+    margin-top: 1.15rem;
+}
+
+.about-achievement-feature {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.3fr);
+    align-items: center;
+    gap: clamp(0.75rem, 3vw, 2rem);
+    padding: clamp(1.1rem, 3vw, 1.75rem);
+    border-radius: 1rem;
+    background: linear-gradient(115deg, #102b51, #164478);
+    color: #fff;
+    box-shadow: 0 8px 20px rgb(17 48 90 / 18%);
+}
+
+.about-achievement-feature h3 {
+    max-width: 20ch;
+    font-size: clamp(1.35rem, 3vw, 1.9rem);
+    letter-spacing: -0.025em;
+}
+
+.about-achievement-feature p {
+    max-width: 62ch;
+    margin: 0;
+    color: #eef6ff;
+}
+
+.about-achievement-entry {
+    min-width: 0;
+    padding-block: 0.9rem 0.35rem;
+    border-top: 1px solid var(--about-border, #d2e0f1);
+}
+
+.about-achievement-entry h3 {
+    color: var(--about-accent, #174e93);
+    font-size: 1.075rem;
+}
+
+.about-achievement-entry p {
+    max-width: 56ch;
+}
+
+@media (max-width: 640px) {
+    .about-achievement-feature {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 520px) {
+    .about-achievements-layout {
+        grid-template-columns: 1fr;
+    }
+}
+/* School achievements hover effects */
+.about-achievement-feature {
+    transition: transform 200ms ease, box-shadow 200ms ease;
+}
+
+.about-achievement-entry {
+    border-radius: 0 0 0.75rem 0.75rem;
+    padding-inline: 0.75rem;
+    transition:
+        background-color 200ms ease,
+        border-color 200ms ease,
+        box-shadow 200ms ease;
+}
+
+@media (hover: hover) {
+    .about-achievement-feature:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 14px 30px rgb(17 48 90 / 28%);
+    }
+
+    .about-achievement-entry:hover {
+        border-top-color: var(--about-accent);
+        background-color: var(--about-card);
+        box-shadow: 0 5px 14px rgb(19 55 103 / 10%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .about-achievement-feature,
+    .about-achievement-entry {
+        transition: none;
+    }
+
+    .about-achievement-feature:hover {
+        transform: none;
+    }
+}

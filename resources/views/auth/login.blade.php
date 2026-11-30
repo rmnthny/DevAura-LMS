@@ -1,9 +1,9 @@
 
-@extends('layouts.auth')
+@extends('layouts.public-login')
 
 @section('title', 'Sign In')
 
-@section('content')
+@section('login-form')
 
 <section class="auth-card" aria-label="Library sign in">
 
