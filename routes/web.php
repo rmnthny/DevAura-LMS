@@ -15,7 +15,8 @@ require __DIR__.'/circulation.php';
 require __DIR__.'/reporting.php';
 
 Route::get('/', fn () => request()->user()?->cannot('books.view')
-    ? to_route('profile.edit') : to_route('books.index'));
+    ? to_route('profile.edit') : to_route('books.index'));Route::view('/home', 'public.home')->name('public.home');
+    Route::view('/about', 'public.about')->name('public.about');
 Route::middleware('guest')->group(function () {
     Route::view('/login', 'auth.login')->name('login');
     Route::view('/verify-email', 'auth.verify')->name('otp.form');

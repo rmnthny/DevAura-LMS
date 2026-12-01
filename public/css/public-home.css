@@ -559,7 +559,7 @@ html[data-theme="dark"] .landing-calendar-intro.landing-glass {
     background:
         radial-gradient(
             ellipse at 95% 0%,
-            rgb(55 113 176 / 45%),
+            rgba(6, 34, 65, 0.45),
             transparent 60%
         ),
         linear-gradient(135deg, #142a44 0%, #173855 60%, #1c4468 100%);

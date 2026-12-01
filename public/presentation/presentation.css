@@ -1,0 +1,1752 @@
+/* Homepage cards */
+.presentation-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.presentation-link {
+    display: grid;
+    grid-template-columns: clamp(5rem, 9vw, 7rem) minmax(0, 1fr);
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    border-radius: 1rem;
+    color: inherit;
+    text-decoration: none;
+    transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.presentation-link > img {
+    width: 100%;
+    height: 7rem;
+    object-fit: cover;
+    border-radius: 0.65rem;
+}
+
+.presentation-link > .presentation-link-cover {
+    object-fit: contain;
+    background: #fff;
+}
+
+.presentation-link h2 { margin: 0; font-size: 1.25rem; }
+.presentation-link p { margin: 0.35rem 0 0.8rem; }
+.presentation-link .landing-button { display: inline-flex; }
+
+.presentation-link:focus-visible,
+.presentation-site :is(a, button, summary):focus-visible {
+    outline: 3px solid #408ce6;
+    outline-offset: 4px;
+}
+
+/* Presentation pages */
+.presentation-site {
+    --canvas: #f3f6fb;
+    --surface: #fff;
+    --ink: #142f55;
+    --muted: #485e78;
+    --line: #cad9eb;
+    --tint: #edf4ff;
+    --action: #174f94;
+    --action-text: #fff;
+    --shadow: 0 8px 26px rgb(17 46 81 / 9%);
+
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--canvas);
+    color: var(--ink);
+    font: 1rem/1.6 "Segoe UI", Arial, sans-serif;
+}
+
+[data-theme="dark"] .presentation-site {
+    color-scheme: dark;
+    --canvas: #09192b;
+    --surface: #142940;
+    --ink: #eff6ff;
+    --muted: #c2d2e4;
+    --line: #395470;
+    --tint: #203b57;
+    --action: #a2d5ff;
+    --action-text: #0a2540;
+    --shadow: 0 8px 26px rgb(0 0 0 / 22%);
+}
+
+.presentation-site * { box-sizing: border-box; }
+.presentation-site img { display: block; max-width: 100%; }
+.presentation-site a { color: inherit; }
+.presentation-site figure { margin: 0; }
+
+.presentation-site h1,
+.presentation-site h2,
+.presentation-site h3 {
+    line-height: 1.16;
+    text-wrap: balance;
+}
+
+.presentation-site h1 {
+    font-size: clamp(2rem, 4vw, 3.4rem);
+    margin: 0.4rem 0 1rem;
+}
+
+.presentation-site h2 {
+    margin: 0 0 1rem;
+    font-size: clamp(1.4rem, 3vw, 2rem);
+}
+
+.presentation-site h3 { margin: 0.4rem 0; }
+.presentation-site p { margin: 0.5rem 0 1rem; }
+
+.presentation-site .page-width {
+    width: min(68rem, 92%);
+    margin-inline: auto;
+}
+
+.presentation-site .page-main {
+    flex: 1;
+    padding-block: 2rem 4rem;
+}
+
+.presentation-site .page-main > * + * { margin-top: 1.5rem; }
+.presentation-site .site-bar { background: #142e53; color: white; }
+
+.presentation-site .bar-inner,
+.presentation-site nav,
+.presentation-site .brand,
+.presentation-site .actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.presentation-site .bar-inner {
+    min-height: 4rem;
+    justify-content: space-between;
+    padding-block: 0.65rem;
+}
+
+.presentation-site .brand { font-weight: 700; text-decoration: none; }
+.presentation-site nav a { text-decoration: none; }
+
+.presentation-site nav [aria-current] {
+    text-decoration: underline;
+    text-underline-offset: 0.45em;
+}
+
+.presentation-site .skip-link {
+    position: absolute;
+    left: 0.5rem;
+    top: -6rem;
+}
+
+.presentation-site .skip-link:focus {
+    top: 0.5rem;
+    z-index: 2;
+    padding: 0.6rem;
+    background: var(--surface);
+}
+
+.presentation-site .panel,
+.presentation-site .chapter-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    box-shadow: var(--shadow);
+    padding: clamp(1rem, 2.5vw, 2rem);
+}
+
+.presentation-site .hero,
+.presentation-site .pair,
+.presentation-site .chapters,
+.presentation-site .people,
+.presentation-site .flow {
+    display: grid;
+    gap: 1rem;
+}
+
+.presentation-site .hero {
+    grid-template-columns: 3fr 2fr;
+    align-items: center;
+}
+
+.presentation-site .pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+.presentation-site .chapters,
+.presentation-site .flow { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+.presentation-site .people { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+.presentation-site .photo {
+    width: 100%;
+    aspect-ratio: 4/3;
+    object-fit: cover;
+    border-radius: 0.75rem;
+}
+
+.presentation-site .person img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    object-position: top;
+    border-radius: 0.75rem;
+}
+
+.presentation-site figcaption {
+    margin-top: 0.45rem;
+    color: var(--muted);
+}
+
+.presentation-site .chapter-card {
+    display: grid;
+    align-content: start;
+    gap: 0.5rem;
+    text-decoration: none;
+}
+
+.presentation-site .chapter-card img {
+    width: 100%;
+    height: 10rem;
+    object-fit: contain;
+    background: #fff;
+}
+
+.presentation-site .eyebrow {
+    color: var(--muted);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.presentation-site .btn,
+.presentation-site #theme-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    padding: 0.45rem 0.9rem;
+    font: inherit;
+    font-weight: 600;
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 0.7rem;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.presentation-site .btn.primary {
+    background: var(--action);
+    color: var(--action-text);
+}
+
+.presentation-site .reader {
+    display: grid;
+    grid-template-columns: 14rem minmax(0, 1fr);
+    align-items: start;
+    gap: 1.25rem;
+}
+
+.presentation-site .toc {
+    position: sticky;
+    top: 1rem;
+    padding: 1rem;
+}
+
+.presentation-site .toc summary {
+    cursor: pointer;
+    font-weight: 700;
+}
+
+.presentation-site .toc a {
+    display: block;
+    padding: 0.4rem 0.6rem;
+    border-left: 3px solid transparent;
+    text-decoration: none;
+}
+
+.presentation-site .toc a[aria-current] {
+    background: var(--tint);
+    border-color: var(--action);
+}
+
+.presentation-site .reading section { scroll-margin-top: 1rem; }
+.presentation-site .reading section + section { margin-top: 2rem; }
+.presentation-site .reading p { max-width: 68ch; }
+
+.presentation-site .flow > div {
+    background: var(--tint);
+    padding: 1rem;
+    border-radius: 0.7rem;
+}
+
+.presentation-site .table-wrap { overflow-x: auto; }
+.presentation-site table { width: 100%; border-collapse: collapse; }
+
+.presentation-site th,
+.presentation-site td {
+    text-align: left;
+    padding: 0.65rem;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+}
+
+.presentation-site thead { background: var(--tint); }
+
+.presentation-site .milestone {
+    border-bottom: 1px solid var(--line);
+    padding-block: 0.65rem;
+}
+
+.presentation-site .milestone summary { cursor: pointer; font-weight: 600; }
+
+@media (hover: hover) {
+    .presentation-link:hover,
+    .presentation-site .chapter-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 28px rgb(30 73 125 / 18%);
+    }
+
+    .presentation-site .btn:hover,
+    .presentation-site #theme-button:hover {
+        box-shadow: 0 3px 12px rgb(30 73 125 / 20%);
+        border-color: var(--action);
+    }
+}
+
+.presentation-link:active,
+.presentation-site .btn:active { transform: translateY(1px); }
+
+.presentation-site .chapter-card,
+.presentation-site .btn { transition: transform 180ms ease, box-shadow 180ms ease; }
+
+@media (max-width: 720px) {
+    .presentation-links,
+    .presentation-site .hero,
+    .presentation-site .reader,
+    .presentation-site .chapters,
+    .presentation-site .pair,
+    .presentation-site .flow { grid-template-columns: 1fr; }
+
+    .presentation-site .people { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .presentation-site .toc { position: static; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .presentation-link,
+    .presentation-site .chapter-card,
+    .presentation-site .btn { transition: none; transform: none; }
+
+    .presentation-link:hover,
+    .presentation-site .chapter-card:hover { transform: none; }
+}
+
+.presentation-links .presentation-link > img {
+    clip-path: polygon(0 0, 100% 0, 88% 100%, 0 100%);
+}
+
+.presentation-links .landing-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 44px;
+    box-sizing: border-box;
+    padding: 0.6rem 1rem;
+    border: 1px solid transparent;
+    border-radius: 0.65rem;
+    background: #1555a2;
+    color: #fff;
+    font-weight: 600;
+    line-height: 1.2;
+    transition: background-color 160ms ease, transform 120ms ease,
+                box-shadow 160ms ease;
+}
+
+.presentation-links .campus-button-arrow {
+    display: inline-block;
+    font-family: system-ui, sans-serif;
+    font-size: 1.1em;
+    line-height: 1;
+    transition: transform 160ms ease;
+}
+
+@media (hover: hover) {
+    .presentation-links .presentation-link:hover .landing-button {
+        background: #104482;
+        box-shadow: 0 3px 8px rgb(15 57 110 / 20%);
+    }
+
+    .presentation-links .presentation-link:hover .campus-button-arrow {
+        transform: translate(2px, -2px);
+    }
+}
+
+.presentation-links .presentation-link:focus-visible {
+    outline: 3px solid #2563c5;
+    outline-offset: 3px;
+}
+
+.presentation-links .presentation-link:active .landing-button {
+    background: #0c3568;
+    transform: translateY(2px);
+    box-shadow: inset 0 2px 3px rgb(0 0 0 / 20%);
+    transition-duration: 0s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .presentation-links .presentation-link .landing-button,
+    .presentation-links .presentation-link .campus-button-arrow {
+        transition: none;
+        transform: none;
+    }
+}
+
+/* Chapter reader */
+.presentation-site .chapter-banner {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    overflow: hidden;
+    border-radius: 1rem;
+    background: linear-gradient(115deg, var(--surface), var(--tint) 65%, var(--line));
+}
+
+.chapter-banner .chapter-heading {
+    padding: clamp(1.25rem, 4vw, 3rem);
+    align-self: center;
+}
+
+.chapter-banner .chapter-image {
+    position: relative;
+    min-height: 12rem;
+    clip-path: polygon(22% 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.chapter-image img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.presentation-site .chapter-index {
+    max-height: calc(100vh - 2rem);
+    overflow-y: auto;
+    background: linear-gradient(155deg, var(--surface) 40%, var(--tint));
+}
+
+.chapter-index summary {
+    font: 700 1.2rem/1.35 Georgia, serif;
+    padding-block: 0.35rem;
+}
+
+.chapter-index .chapter-cover {
+    width: 64%;
+    margin: 1.25rem auto 0.5rem;
+    transform: rotate(3deg);
+    box-shadow: var(--shadow);
+}
+
+.presentation-site .chapter-index a {
+    padding-block: 0.5rem;
+    font-size: 0.92rem;
+    border-radius: 0.25rem;
+}
+
+.presentation-site .chapter-index a:hover {
+    background: var(--tint);
+}
+
+.presentation-site .chapter-text {
+    min-width: 0;
+    display: grid;
+    gap: 1rem;
+}
+
+.presentation-site .chapter-text section + section {
+    margin-top: 0;
+}
+
+.chapter-text h2 {
+    font-family: Georgia, serif;
+}
+
+.chapter-text .table-wrap {
+    border: 1px solid var(--line);
+    border-radius: 0.6rem;
+}
+
+.chapter-text .flow > div {
+    border-top: 3px solid var(--action);
+}
+
+.presentation-site .chapter-actions {
+    justify-content: space-between;
+}
+
+@media (max-width: 720px) {
+    .presentation-site .chapter-banner {
+        grid-template-columns: 1fr;
+    }
+
+    .chapter-banner .chapter-image {
+        min-height: 9rem;
+        clip-path: polygon(0 15%, 100% 0, 100% 100%, 0 100%);
+    }
+
+    .presentation-site .chapter-index { max-height: none; }
+    .chapter-index .chapter-cover { display: none; }
+}
+/* Research overview */
+.research-overview {
+    display: grid;
+    gap: clamp(1.75rem, 4vw, 3rem);
+    color: var(--ink);
+}
+
+/* Campus hero */
+.research-overview .overview-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    overflow: hidden;
+    border-radius: 1.1rem;
+    background: linear-gradient(115deg, var(--surface) 8%, var(--tint) 68%, var(--line));
+    box-shadow: var(--shadow);
+}
+
+.research-overview .overview-hero-copy {
+    padding: clamp(1.25rem, 3vw, 2.5rem);
+    align-self: center;
+}
+
+.research-overview .overview-meta {
+    margin: 0 0 1rem;
+    color: var(--muted);
+    font-size: 0.88rem;
+    font-weight: 600;
+}
+
+.research-overview .overview-hero h1 {
+    margin: 0;
+    font-size: clamp(1.75rem, 3.25vw, 2.8rem);
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+}
+
+.research-overview .overview-intro {
+    max-width: 54ch;
+    margin: 1rem 0 1.25rem;
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.research-overview .overview-hero .btn {
+    border-color: transparent;
+    background: #1555a2;
+    color: #fff;
+}
+
+.research-overview .overview-hero-photo {
+    position: relative;
+    min-height: 15rem;
+    background: var(--line);
+    clip-path: polygon(18% 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.research-overview .overview-hero-photo img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 55% center;
+}
+
+/* Blue editorial chapter cards */
+.research-overview .overview-chapters {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.research-overview .overview-chapter {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 0.95rem;
+    background: var(--surface);
+    color: var(--ink);
+    text-decoration: none;
+    box-shadow: var(--shadow);
+    transition: transform 160ms ease, border-color 160ms ease;
+}
+
+.research-overview .overview-chapter-art {
+    position: relative;
+    isolation: isolate;
+    height: clamp(7rem, 13vw, 9.5rem);
+    overflow: hidden;
+    background: linear-gradient(120deg, #eaf4fb, #b8d6ea);
+}
+
+.research-overview .overview-chapter:nth-child(2) .overview-chapter-art {
+    background: linear-gradient(120deg, #e7eefb, #b3c6e5);
+}
+
+.research-overview .overview-chapter:nth-child(3) .overview-chapter-art {
+    background: linear-gradient(120deg, #e1ecf3, #a7c2d4);
+}
+
+.research-overview .overview-number {
+    position: absolute;
+    left: 1.1rem;
+    bottom: 0.45rem;
+    color: #224e74;
+    font: italic 400 clamp(2.8rem, 5vw, 4.75rem)/1 Georgia, serif;
+}
+
+.research-overview .overview-chapter-art img {
+    position: absolute;
+    top: 14%;
+    right: 9%;
+    width: 43%;
+    height: auto;
+    transform: rotate(8deg);
+    box-shadow: 0 4px 14px rgb(15 45 76 / 22%);
+}
+
+.research-overview .overview-chapter-copy {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: clamp(1rem, 2vw, 1.4rem);
+}
+
+.research-overview .overview-chapter-copy h3 {
+    margin: 0;
+    font: 700 clamp(1.35rem, 2.2vw, 1.8rem)/1.12 Georgia, serif;
+    letter-spacing: -0.025em;
+}
+
+.research-overview .overview-chapter-label {
+    display: block;
+    margin-bottom: 0.55rem;
+    color: var(--action);
+    font: 700 0.74rem/1.3 "Segoe UI", Arial, sans-serif;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+}
+
+.research-overview .overview-chapter-copy p {
+    margin: 0.85rem 0 1.2rem;
+    color: var(--muted);
+}
+
+.research-overview .overview-read {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-top: auto;
+    color: var(--action);
+    font-weight: 700;
+}
+
+.research-overview .overview-read span {
+    transition: transform 160ms ease;
+}
+
+/* Researchers */
+.research-overview .overview-team {
+    padding: clamp(1rem, 2.5vw, 1.75rem);
+    border-radius: 1rem;
+    background: linear-gradient(135deg, var(--surface), var(--tint));
+}
+
+.research-overview .overview-people {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(0.75rem, 2vw, 1.4rem);
+}
+
+.research-overview .overview-person img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: 0.65rem;
+}
+
+.research-overview .overview-person figcaption {
+    display: grid;
+    gap: 0.15rem;
+    margin-top: 0.65rem;
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+.research-overview .overview-person strong {
+    color: var(--ink);
+}
+
+@media (hover: hover) {
+    .research-overview .overview-chapter:hover {
+        transform: translateY(-3px);
+        border-color: var(--action);
+    }
+
+    .research-overview .overview-chapter:hover .overview-read span {
+        transform: translateX(3px);
+    }
+
+    .research-overview .overview-hero .btn:hover {
+        background: #104482;
+    }
+}
+
+.research-overview .overview-chapter:active {
+    transform: translateY(1px);
+}
+
+@media (max-width: 720px) {
+    .research-overview .overview-hero,
+    .research-overview .overview-chapters {
+        grid-template-columns: 1fr;
+    }
+
+    .research-overview .overview-hero-photo {
+        min-height: 0;
+        aspect-ratio: 2.5 / 1;
+        clip-path: polygon(0 12%, 100% 0, 100% 100%, 0 100%);
+    }
+
+    .research-overview .overview-chapter-art {
+        height: 7rem;
+    }
+
+    .research-overview .overview-chapter-art img {
+        width: min(38%, 8rem);
+    }
+
+    .research-overview .overview-people {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .research-overview .overview-chapter,
+    .research-overview .overview-read span,
+    .research-overview .overview-hero .btn {
+        transition: none;
+    }
+
+    .research-overview .overview-chapter:is(:hover, :active),
+    .research-overview .overview-chapter:hover .overview-read span,
+    .research-overview .overview-hero .btn:active {
+        transform: none;
+    }
+}
+/* Chapter reader */
+.presentation-site .chapter-banner {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    overflow: hidden;
+    border-radius: 1rem;
+    background: linear-gradient(
+        115deg,
+        var(--surface) 8%,
+        var(--tint) 65%,
+        var(--line)
+    );
+    box-shadow: var(--shadow);
+}
+
+.chapter-banner .chapter-heading {
+    align-self: center;
+    padding: clamp(1.25rem, 4vw, 3rem);
+}
+
+.chapter-heading h1 {
+    margin-block: 0.45rem 0.8rem;
+}
+
+.chapter-heading p {
+    max-width: 52ch;
+    color: var(--muted);
+}
+
+.chapter-banner .chapter-image {
+    position: relative;
+    min-height: 13rem;
+    clip-path: polygon(20% 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.chapter-image img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.presentation-site .chapter-index {
+    max-height: calc(100vh - 2rem);
+    overflow-y: auto;
+    background: linear-gradient(155deg, var(--surface) 40%, var(--tint));
+}
+
+.presentation-site .chapter-index summary {
+    padding-block: 0.35rem;
+    font: 700 1.2rem/1.35 Georgia, serif;
+}
+
+.presentation-site .chapter-index a {
+    padding-block: 0.5rem;
+    border-radius: 0.25rem;
+    font-size: 0.92rem;
+}
+
+.presentation-site .chapter-index a:hover {
+    background: var(--tint);
+}
+
+.chapter-index .chapter-cover {
+    width: 64%;
+    margin: 1.25rem auto 0.5rem;
+    transform: rotate(3deg);
+    box-shadow: var(--shadow);
+}
+
+.presentation-site .chapter-text {
+    display: grid;
+    min-width: 0;
+    gap: 1rem;
+}
+
+.presentation-site .chapter-text section + section {
+    margin-top: 0;
+}
+
+.chapter-text h2 {
+    font-family: Georgia, serif;
+}
+
+.chapter-text .table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: 0.6rem;
+}
+
+.chapter-text .flow > div {
+    border-top: 3px solid var(--action);
+}
+
+.presentation-site .chapter-actions {
+    justify-content: flex-end;
+    gap: 0.5rem;
+}
+
+.presentation-site .chapter-actions > a:first-child {
+    margin-inline-end: auto;
+}
+
+@media (max-width: 720px) {
+    .presentation-site .chapter-banner {
+        grid-template-columns: 1fr;
+    }
+
+    .chapter-banner .chapter-image {
+        min-height: 9rem;
+        clip-path: polygon(0 15%, 100% 0, 100% 100%, 0 100%);
+    }
+
+    .presentation-site .chapter-index {
+        max-height: none;
+    }
+
+    .chapter-index .chapter-cover {
+        display: none;
+    }
+}
+/* Research overview — card and image shadows */
+.research-overview {
+    --overview-shadow: 0 3px 10px rgb(18 47 78 / 14%);
+    --overview-shadow-hover: 0 10px 22px rgb(18 47 78 / 24%);
+}
+
+[data-theme="dark"] .research-overview {
+    --overview-shadow: 0 3px 10px rgb(0 0 0 / 32%);
+    --overview-shadow-hover: 0 10px 22px rgb(0 0 0 / 48%);
+}
+
+.research-overview .overview-chapter,
+.research-overview .overview-person img,
+.research-overview .overview-chapter-art img {
+    box-shadow: var(--overview-shadow);
+    transition: transform 180ms ease, box-shadow 180ms ease,
+                border-color 180ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .research-overview .overview-chapter:hover {
+        transform: translateY(-4px);
+        border-color: var(--action);
+        box-shadow: var(--overview-shadow-hover);
+    }
+
+    .research-overview .overview-chapter:hover .overview-chapter-art img {
+        transform: translateY(-3px) rotate(5deg);
+        box-shadow: var(--overview-shadow-hover);
+    }
+
+    .research-overview .overview-person:hover img {
+        transform: translateY(-3px);
+        box-shadow: var(--overview-shadow-hover);
+    }
+}
+
+.research-overview .overview-chapter:focus-visible {
+    outline: 3px solid var(--action);
+    outline-offset: 3px;
+    box-shadow: var(--overview-shadow-hover);
+}
+
+.research-overview .overview-chapter:active {
+    transform: translateY(1px);
+    box-shadow: var(--overview-shadow);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .research-overview .overview-chapter,
+    .research-overview .overview-person img,
+    .research-overview .overview-chapter-art img {
+        transition: none;
+    }
+
+    .research-overview .overview-chapter:is(:hover, :active),
+    .research-overview .overview-person:hover img {
+        transform: none;
+    }
+
+    .research-overview .overview-chapter:hover .overview-chapter-art img {
+        transform: rotate(8deg);
+    }
+}
+
+/* Meet the researchers */
+.research-overview .overview-team {
+    --team-paper: #fffcf5;
+    --team-blue: #c6ddf2;
+    --team-dot: rgb(36 75 114 / 13%);
+    --team-glow: rgb(255 255 255 / 85%);
+    --team-card: #fff;
+    --team-card-end: #f2f7fc;
+
+    padding: clamp(1.1rem, 3vw, 2rem);
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    background-color: var(--team-paper);
+    background-image:
+        radial-gradient(circle, var(--team-dot) 0.75px, transparent 1px),
+        radial-gradient(ellipse at top left, var(--team-glow), transparent 65%),
+        linear-gradient(115deg, var(--team-paper) 12%, var(--team-blue) 100%);
+    background-size: 5px 5px, 100% 100%, 100% 100%;
+}
+
+.research-overview .overview-team h2 {
+    margin: 0 0 1.15rem;
+    font-family: Georgia, serif;
+    letter-spacing: -0.025em;
+}
+
+.research-overview .overview-team .overview-person {
+    margin: 0;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 0.8rem;
+    background: linear-gradient(150deg, var(--team-card) 60%, var(--team-card-end));
+    box-shadow: var(--overview-shadow, 0 3px 10px rgb(18 47 78 / 14%));
+    transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.research-overview .overview-team .overview-person img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: 0;
+    box-shadow: none;
+    transform: none;
+}
+
+.research-overview .overview-team .overview-person figcaption {
+    display: grid;
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0.8rem 0.9rem 1rem;
+    color: var(--muted);
+    line-height: 1.4;
+}
+
+.research-overview .overview-team .overview-person strong {
+    color: var(--ink);
+    font-size: 1rem;
+}
+
+[data-theme="dark"] .research-overview .overview-team {
+    --team-paper: #12263c;
+    --team-blue: #294b68;
+    --team-dot: rgb(197 225 250 / 11%);
+    --team-glow: rgb(101 149 185 / 15%);
+    --team-card: #172d44;
+    --team-card-end: #203b54;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .research-overview .overview-team .overview-person:hover {
+        transform: translateY(-3px);
+        box-shadow: var(--overview-shadow-hover, 0 9px 20px rgb(18 47 78 / 22%));
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .research-overview .overview-team .overview-person,
+    .research-overview .overview-team .overview-person:hover {
+        transition: none;
+        transform: none;
+    }
+}
+
+/* Client Institution */
+.institution-page {
+    --institution-shadow: 0 4px 14px rgb(18 47 78 / 12%);
+    --institution-hover-shadow: 0 10px 24px rgb(18 47 78 / 19%);
+    --institution-dot: rgb(40 81 120 / 11%);
+
+    display: grid;
+    gap: clamp(1.5rem, 3.5vw, 2.5rem);
+    color: var(--ink);
+}
+
+[data-theme="dark"] .institution-page {
+    --institution-shadow: 0 4px 14px rgb(0 0 0 / 25%);
+    --institution-hover-shadow: 0 10px 24px rgb(0 0 0 / 35%);
+    --institution-dot: rgb(191 220 246 / 12%);
+}
+
+.institution-page h2 {
+    margin: 0 0 0.8rem;
+    font-size: clamp(1.4rem, 2.8vw, 2rem);
+    letter-spacing: -0.025em;
+}
+
+/* Campus banner */
+.institution-page .institution-banner {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    align-items: end;
+    min-height: clamp(16rem, 30vw, 22rem);
+    overflow: hidden;
+    border-radius: 1rem;
+    background: #102c4a;
+    color: #fff;
+    box-shadow: var(--institution-shadow);
+}
+
+.institution-page .institution-banner > img,
+.institution-page .institution-banner::before {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.institution-page .institution-banner > img {
+    z-index: -2;
+    object-fit: cover;
+    object-position: center 52%;
+}
+
+.institution-page .institution-banner::before {
+    content: "";
+    z-index: -1;
+    background: linear-gradient(
+        95deg,
+        rgb(7 25 47 / 95%) 0%,
+        rgb(9 34 59 / 84%) 34%,
+        rgb(12 40 64 / 26%) 70%,
+        transparent 100%
+    );
+}
+
+.institution-page .institution-banner-copy {
+    padding: clamp(1.4rem, 4vw, 3rem);
+}
+
+.institution-page .institution-location {
+    margin: 0 0 0.6rem;
+    color: #d4eaff;
+    font-size: 0.88rem;
+    font-weight: 600;
+}
+
+.institution-page .institution-banner h1 {
+    max-width: 12ch;
+    margin: 0;
+    color: #fff;
+    font-size: clamp(2.6rem, 6vw, 4.6rem);
+    line-height: 0.99;
+    letter-spacing: -0.045em;
+}
+
+.institution-page .institution-school-name {
+    margin: 0.85rem 0 0;
+    color: #fff;
+    font-size: clamp(1rem, 1.7vw, 1.2rem);
+}
+
+/* School profile */
+.institution-page .institution-profile {
+    display: grid;
+    grid-template-columns: clamp(5rem, 12vw, 8rem) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(1rem, 3vw, 2rem);
+    padding: clamp(1.2rem, 3vw, 2rem);
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    background: linear-gradient(115deg, var(--surface) 35%, var(--tint));
+    box-shadow: var(--institution-shadow);
+}
+
+.institution-page .institution-seal {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+.institution-page .institution-profile p,
+.institution-page .institution-section-intro {
+    max-width: 75ch;
+    color: var(--muted);
+}
+
+.institution-page .institution-links {
+    gap: 0.6rem;
+    margin-top: 1rem;
+}
+
+/* One expandable timeline */
+.institution-page .institution-history {
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 0.8rem;
+    background: var(--surface);
+}
+
+.institution-page .institution-history summary {
+    padding: 0.85rem 1.1rem;
+    background: linear-gradient(105deg, var(--surface), var(--tint));
+    color: var(--ink);
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.institution-page .institution-history summary:focus-visible {
+    outline-offset: -4px;
+}
+
+.institution-page .institution-timeline {
+    margin: 1.15rem 1.25rem 1.4rem 1.65rem;
+    padding: 0;
+    list-style: none;
+}
+
+.institution-page .institution-timeline li {
+    position: relative;
+    padding: 0 0 1.1rem 1.2rem;
+    border-left: 2px solid var(--line);
+}
+
+.institution-page .institution-timeline li:last-child {
+    padding-bottom: 0;
+    border-color: transparent;
+}
+
+.institution-page .institution-timeline li::before {
+    content: "";
+    position: absolute;
+    top: 0.45em;
+    left: -0.32rem;
+    width: 0.52rem;
+    height: 0.52rem;
+    border-radius: 50%;
+    background: var(--action);
+}
+
+.institution-page .institution-timeline p {
+    margin: 0.2rem 0 0;
+    color: var(--muted);
+}
+
+/* Library photo strip */
+.institution-page .institution-gallery {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.3rem;
+    overflow: hidden;
+    border-radius: 0.9rem;
+    background: var(--surface);
+    box-shadow: var(--institution-shadow);
+}
+
+.institution-page .institution-gallery-photo {
+    min-width: 0;
+    overflow: hidden;
+}
+
+.institution-page .institution-gallery-photo img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    transition: transform 220ms ease;
+}
+
+/* Fieldwork photos and captions */
+.institution-page .institution-fieldwork {
+    padding: clamp(1.1rem, 3vw, 1.75rem);
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    background-color: var(--tint);
+    background-image:
+        radial-gradient(circle, var(--institution-dot) 0.7px, transparent 1px),
+        linear-gradient(120deg, var(--surface), var(--tint));
+    background-size: 5px 5px, 100% 100%;
+}
+
+.institution-page .institution-fieldwork-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.institution-page .institution-fieldwork-card {
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 0.8rem;
+    background: var(--surface);
+    box-shadow: var(--institution-shadow);
+    transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.institution-page .institution-fieldwork-card img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: center 45%;
+}
+
+.institution-page .institution-fieldwork-card figcaption {
+    margin: 0;
+    padding: 0.8rem 1rem;
+    color: var(--ink);
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .institution-page .institution-gallery-photo:hover img {
+        transform: scale(1.035);
+    }
+
+    .institution-page .institution-fieldwork-card:hover {
+        transform: translateY(-3px);
+        box-shadow: var(--institution-hover-shadow);
+    }
+
+    .institution-page .institution-history summary:hover {
+        background: var(--tint);
+    }
+}
+
+@media (max-width: 640px) {
+    .institution-page .institution-banner::before {
+        background: linear-gradient(
+            0deg,
+            rgb(7 25 47 / 95%) 0%,
+            rgb(9 34 59 / 70%) 50%,
+            rgb(9 34 59 / 12%) 100%
+        );
+    }
+
+    .institution-page .institution-profile {
+        grid-template-columns: 1fr;
+    }
+
+    .institution-page .institution-seal {
+        width: 4.5rem;
+    }
+
+    .institution-page .institution-fieldwork-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .institution-page .institution-gallery-photo img {
+        aspect-ratio: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .institution-page .institution-gallery-photo img,
+    .institution-page .institution-fieldwork-card {
+        transition: none;
+    }
+
+    .institution-page .institution-gallery-photo:hover img,
+    .institution-page .institution-fieldwork-card:hover {
+        transform: none;
+    }
+}
+/* Institution — card-on-card */
+.institution-page {
+    --inst-panel: linear-gradient(135deg, var(--surface), var(--tint));
+    --inst-card-shadow: 0 3px 10px rgb(18 47 78 / 10%);
+    --inst-card-radius: 0.75rem;
+
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(1rem, 2vw, 1.5rem);
+}
+
+[data-theme="dark"] .institution-page {
+    --inst-card-shadow: 0 3px 12px rgb(0 0 0 / 25%);
+}
+
+/* Each section gets one outer panel. The campus banner stays above them. */
+.institution-page > section {
+    min-width: 0;
+    padding: clamp(1rem, 2.4vw, 1.65rem);
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    background: var(--inst-panel);
+}
+
+/* School profile: the seal sits on its own small card. */
+.institution-page .institution-seal {
+    box-sizing: border-box;
+    padding: 0.6rem;
+    border: 1px solid var(--line);
+    border-radius: var(--inst-card-radius);
+    background: #fff;
+    box-shadow: var(--inst-card-shadow);
+}
+
+/* History: one expandable card across the width of the section. */
+.institution-page .institution-history {
+    margin-top: 0.75rem;
+    border: 1px solid var(--line);
+    border-radius: var(--inst-card-radius);
+    background: var(--surface);
+    box-shadow: var(--inst-card-shadow);
+}
+
+.institution-page .institution-history summary {
+    background: var(--surface);
+}
+
+.institution-page .institution-history[open] summary {
+    border-bottom: 1px solid var(--line);
+}
+
+.institution-page .institution-timeline p {
+    max-width: 72ch;
+}
+
+/* Library: two individually framed photos inside the outer panel. */
+.institution-page .institution-gallery {
+    gap: 0.85rem;
+    overflow: visible;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.institution-page .institution-gallery-photo {
+    padding: 0.35rem;
+    border: 1px solid var(--line);
+    border-radius: var(--inst-card-radius);
+    background: var(--surface);
+    box-shadow: var(--inst-card-shadow);
+}
+
+.institution-page .institution-gallery-photo img {
+    aspect-ratio: 16 / 10;
+    border-radius: 0.45rem;
+}
+
+/* Fieldwork: the photo and its caption share one inner card. */
+.institution-page .institution-fieldwork-card {
+    border: 1px solid var(--line);
+    border-radius: var(--inst-card-radius);
+    background: var(--surface);
+    box-shadow: var(--inst-card-shadow);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .institution-page .institution-history summary:hover {
+        background: var(--tint);
+    }
+
+    .institution-page .institution-gallery-photo:hover img {
+        transform: none;
+    }
+
+    .institution-page .institution-gallery-photo:hover,
+    .institution-page .institution-fieldwork-card:hover {
+        box-shadow: var(--institution-hover-shadow);
+    }
+}
+
+@media (max-width: 640px) {
+    .institution-page .institution-gallery {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+.research-overview .overview-hero {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background: #102b48;
+    color: #fff;
+}
+
+.research-overview .overview-hero-photo {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    min-height: 0;
+    aspect-ratio: auto;
+    clip-path: none;
+    pointer-events: none;
+}
+
+.research-overview .overview-hero-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 52%;
+}
+
+.research-overview .overview-hero-photo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgb(7 25 47 / 98%) 0%,
+        rgb(9 32 57 / 94%) 38%,
+        rgb(9 32 57 / 79%) 60%,
+        rgb(9 32 57 / 12%) 100%
+    );
+}
+
+.research-overview .overview-hero-copy {
+    position: relative;
+    z-index: 1;
+    width: 62%;
+    padding: clamp(1.4rem, 3.5vw, 2.75rem);
+}
+
+.research-overview .overview-hero h1 {
+    color: #fff;
+}
+
+.research-overview .overview-hero .overview-meta {
+    color: #cce5ff;
+}
+
+.research-overview .overview-hero .overview-intro {
+    color: #edf5ff;
+}
+
+@media (max-width: 720px) {
+    .research-overview .overview-hero-copy {
+        width: 100%;
+    }
+
+    .research-overview .overview-hero-photo::after {
+        background: linear-gradient(
+            90deg,
+            rgb(7 25 47 / 96%),
+            rgb(7 25 47 / 83%)
+        );
+    }
+}
+/* Meet the researchers — blue yearbook layout */
+.research-overview .overview-team {
+    --portrait-border: #91b4d5;
+    --nameplate-top: #eff8ff;
+    --nameplate-bottom: #cde4f8;
+    --name-ink: #102e50;
+    --role-ink: #245780;
+
+    padding: clamp(1.15rem, 3vw, 2.25rem);
+    border: 1px solid #355c82;
+    border-radius: 1rem;
+
+    /* Layers: fine dots, navy overlay, original campus photo. */
+    background-color: #102a46;
+        background-image:
+            radial-gradient(circle, rgb(211 234 255 / 12%) 0.7px, transparent 1px),
+            linear-gradient(
+                105deg,
+                rgb(8 28 51 / 96%) 0%,
+                rgb(18 51 84 / 93%) 36%,
+                rgb(66 118 161 / 85%) 65%,
+                rgb(184 220 247 / 84%) 100%
+            ),
+            url("../images/imgcrsl-2.jpg");
+    background-size: 5px 5px, cover, cover;
+    background-position: top left, center, center 48%;
+    background-repeat: repeat, no-repeat, no-repeat;
+    box-shadow: 0 6px 20px rgb(8 28 49 / 16%);
+}
+
+.research-overview .overview-team h2 {
+    margin: 0 0 clamp(1rem, 2vw, 1.5rem);
+    color: #f3f9ff;
+    font: 700 clamp(1.65rem, 3vw, 2.4rem)/1.12 Georgia, serif;
+    letter-spacing: -0.025em;
+}
+
+.research-overview .overview-team .overview-people {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(0.75rem, 1.6vw, 1.25rem);
+    align-items: stretch;
+}
+
+/* Move the portrait and caption together on hover. */
+.research-overview .overview-team .overview-person {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    margin: 0;
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    transition: transform 180ms ease;
+}
+
+.research-overview .overview-team .overview-person img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 4.3;
+    object-fit: cover;
+    object-position: center top;
+    border: 1px solid var(--portrait-border);
+    border-radius: 0.75rem;
+    background: #fff;
+    box-shadow: 0 4px 12px rgb(3 18 34 / 23%);
+    transform: none;
+}
+
+/* The inset nameplate overlaps the bottom of the portrait. */
+.research-overview .overview-team .overview-person figcaption {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+    margin: -1rem 0.35rem 0;
+    padding: 0.75rem 0.45rem;
+    border: 1px solid var(--portrait-border);
+    border-radius: 0.6rem;
+    background: linear-gradient(
+        155deg,
+        var(--nameplate-top),
+        var(--nameplate-bottom)
+    );
+    text-align: center;
+    box-shadow: 0 4px 10px rgb(3 18 34 / 20%);
+    transition: box-shadow 180ms ease;
+}
+
+.research-overview .overview-team .overview-person strong {
+    margin-block: auto;
+    color: var(--name-ink);
+    font: 700 clamp(1rem, 1.5vw, 1.22rem)/1.16 Georgia, serif;
+    text-wrap: balance;
+}
+
+.research-overview .overview-team .overview-person figcaption span {
+    color: var(--role-ink);
+    font-size: 0.88rem;
+    line-height: 1.35;
+    text-wrap: balance;
+}
+
+[data-theme="dark"] .research-overview .overview-team {
+    --portrait-border: #6385a5;
+    --nameplate-top: #274865;
+    --nameplate-bottom: #19344f;
+    --name-ink: #f1f7ff;
+    --role-ink: #c7e2fa;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .research-overview .overview-team .overview-person:hover {
+        transform: translateY(-4px);
+        box-shadow: none;
+    }
+
+    .research-overview .overview-team .overview-person:hover figcaption {
+        box-shadow: 0 8px 18px rgb(3 18 34 / 32%);
+    }
+}
+
+@media (max-width: 760px) {
+    .research-overview .overview-team .overview-people {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        row-gap: 1.25rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .research-overview .overview-team .overview-person,
+    .research-overview .overview-team .overview-person figcaption {
+        transition: none;
+    }
+
+    .research-overview .overview-team .overview-person:hover {
+        transform: none;
+    }
+}
+/* School profile — campus photo fading into light blue */
+.institution-page .institution-profile {
+    --profile-tint: 231 244 255;
+    --profile-direction: 90deg;
+
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.65fr);
+    align-items: center;
+    gap: clamp(1rem, 3vw, 2.5rem);
+    overflow: hidden;
+    padding: clamp(1.25rem, 3vw, 2.25rem);
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    box-shadow: 0 5px 18px rgb(16 45 75 / 14%);
+
+    background-color: rgb(var(--profile-tint));
+    background-image:
+        linear-gradient(
+            var(--profile-direction),
+            rgb(var(--profile-tint) / 5%) 0%,
+            rgb(var(--profile-tint) / 20%) 18%,
+            rgb(var(--profile-tint) / 88%) 36%,
+            rgb(var(--profile-tint) / 96%) 56%,
+            rgb(var(--profile-tint) / 91%) 100%
+        ),
+        url("../images/imgcrsl-2.jpg");
+    background-size: cover;
+    background-position: center, center 52%;
+    background-repeat: no-repeat;
+}
+
+.institution-page .institution-profile .institution-seal {
+    justify-self: start;
+    width: clamp(5.5rem, 10vw, 8rem);
+    height: auto;
+    padding: 0.65rem;
+    border: 1px solid #cedeed;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 4px 14px rgb(9 34 60 / 20%);
+}
+
+.institution-page .institution-profile h2 {
+    margin: 0 0 0.75rem;
+    color: var(--ink);
+    font: 700 clamp(1.75rem, 3vw, 2.5rem)/1.1 Georgia, serif;
+    letter-spacing: -0.03em;
+}
+
+.institution-page .institution-profile p {
+    max-width: 65ch;
+    margin: 0 0 0.75rem;
+    color: var(--ink);
+    line-height: 1.6;
+}
+
+.institution-page .institution-profile .institution-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 1rem;
+}
+
+.institution-page .institution-profile .btn {
+    min-height: 44px;
+    padding: 0.5rem 1rem;
+    border: 1px solid transparent;
+    border-radius: 0.6rem;
+    background: #1555a2;
+    color: #fff;
+    transition: background-color 160ms ease, box-shadow 160ms ease;
+}
+
+@media (hover: hover) {
+    .institution-page .institution-profile .btn:hover {
+        background: #104482;
+        box-shadow: 0 3px 10px rgb(16 57 99 / 22%);
+    }
+}
+
+[data-theme="dark"] .institution-page .institution-profile {
+    --profile-tint: 17 38 61;
+}
+
+/* On phones, the photo fades downward behind the profile text. */
+@media (max-width: 640px) {
+    .institution-page .institution-profile {
+        --profile-direction: 180deg;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1rem;
+        background-position: center, center top;
+    }
+
+    .institution-page .institution-profile .institution-seal {
+        width: 4.75rem;
+    }
+
+    .institution-page .institution-profile > div {
+        padding: 1rem;
+        border-radius: 0.75rem;
+        background: rgb(var(--profile-tint) / 88%);
+    }
+}
+.institution-page .institution-profile .institution-seal {
+    width: clamp(8rem, 14vw, 11rem);
+    aspect-ratio: 1;
+    height: auto;
+    padding: 0.4rem;
+    border-radius: 50%;
+    object-fit: contain;
+}
+
+@media (max-width: 640px) {
+    .institution-page .institution-profile .institution-seal {
+        width: 6.5rem;
+    }
+}

@@ -246,3 +246,32 @@ html[data-theme="dark"] .public-about {
         grid-template-columns: 1fr;
     }
 }
+/* Shared banner dimensions for the public Home and About pages */
+body.public-site {
+    --public-banner-height: clamp(28rem, 52vw, 40rem);
+    --public-banner-radius: 1.5rem;
+    --public-banner-gutter: clamp(3.5rem, 7vw, 5rem);
+}
+
+body.public-site .landing-hero,
+body.public-site .library-about .about-hero {
+    min-height: var(--public-banner-height);
+    border-radius: 0 0 var(--public-banner-radius) var(--public-banner-radius);
+    overflow: hidden;
+}
+
+body.public-site .public-container.landing-hero-inner,
+body.public-site .public-container.about-hero-inner {
+    width: min(
+        1200px,
+        calc(100% - var(--public-banner-gutter) - var(--public-banner-gutter))
+    );
+    margin-inline: auto;
+}
+
+@media (max-width: 640px) {
+    body.public-site {
+        --public-banner-height: clamp(22rem, 80vw, 28rem);
+        --public-banner-radius: 1rem;
+    }
+}

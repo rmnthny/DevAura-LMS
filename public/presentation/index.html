@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Research Paper | UBNHS Library</title>
+    <link rel="icon" href="../images/school-logo.png">
+
+    <script>
+        try {
+            const savedTheme = localStorage.getItem('theme');
+            document.documentElement.dataset.theme =
+                savedTheme === 'dark' ? 'dark' : 'light';
+        } catch {
+            // Keep the default light theme when storage is unavailable.
+        }
+    </script>
+
+    <link rel="stylesheet" href="presentation.css">
+    <script src="presentation.js" defer></script>
+</head>
+
+<body class="presentation-site">
+    <a class="skip-link" href="#page-content">Skip to content</a>
+
+    <header class="site-bar">
+        <div class="page-width bar-inner">
+            <a class="brand" href="/home">
+                <img
+                    src="../images/school-logo.png"
+                    width="36"
+                    height="36"
+                    alt=""
+                >
+                UBNHS Library
+            </a>
+
+            <nav aria-label="Presentation navigation">
+                <a href="#research" data-nav="research">Research</a>
+                <a href="#institution" data-nav="institution">Institution</a>
+
+                <button
+                    id="theme-button"
+                    type="button"
+                    aria-label="Dark mode"
+                    aria-pressed="false"
+                >☾</button>
+            </nav>
+        </div>
+    </header>
+
+    <main id="page-content" class="page-width page-main" tabindex="-1"></main>
+
+    <footer class="site-bar">
+        <div class="page-width bar-inner">
+            <span>DEVAURA · PUP Taguig Campus</span>
+            <a href="/home">Library home</a>
+        </div>
+    </footer>
+</body>
+</html>
