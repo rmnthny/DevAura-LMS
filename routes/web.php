@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\RolePermissionController;
 use App\Http\Controllers\Admin\UserRoleController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\OtpVerificationController;
@@ -32,6 +33,13 @@ Route::middleware('secure')->group(function () {
     Route::get('/members/{member}/edit', [MemberController::class, 'edit'])->middleware('permission:members.manage')->name('members.edit');
     Route::get('/my-qr-card', [MemberController::class, 'myQrCard'])->middleware('permission:qr.own')->name('members.my-qr-card');
     Route::get('/accounts', [UserRoleController::class, 'index'])->middleware('role:superadmin|admin')->name('accounts.index');
+    Route::middleware('role:superadmin')->prefix('roles/permissions')->name('roles.permissions.')->group(function () {
+        Route::get('/', [RolePermissionController::class, 'index'])->name('index');
+        Route::put('/matrix', [RolePermissionController::class, 'updateMatrix'])->name('matrix');
+        Route::post('/matrix/reset', [RolePermissionController::class, 'resetMatrix'])->name('matrix.reset');
+        Route::put('/{role}', [RolePermissionController::class, 'update'])->name('update');
+        Route::post('/{role}/reset', [RolePermissionController::class, 'reset'])->name('reset');
+    });
 });
 
 Route::get('/api-csrf', fn () => response()

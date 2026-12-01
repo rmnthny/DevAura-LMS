@@ -263,6 +263,26 @@
 
                 @endcanany
 
+                <!-- ROLE PERMISSIONS -->
+
+                @role('superadmin')
+
+                    <a href="{{ route('roles.permissions.index') }}"
+                       title="Role Permissions"
+                       aria-label="Role Permissions"
+                       class="sidebar-link {{ request()->routeIs('roles.permissions.*') ? 'is-active' : '' }}">
+
+                        <i class="bi bi-shield-lock"
+                           aria-hidden="true"></i>
+
+                        <span class="sidebar-link-text">
+                            Role Permissions
+                        </span>
+
+                    </a>
+
+                @endrole
+
                 <!-- INVENTORY AUDITS -->
 
                 @can('inventory.audit')
