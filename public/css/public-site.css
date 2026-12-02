@@ -275,3 +275,183 @@ body.public-site .public-container.about-hero-inner {
         --public-banner-radius: 1rem;
     }
 }
+
+/* Public About page — library overview and services */
+.about-library {
+    --library-ink: #102c4c;
+    --library-copy: #344e69;
+    --library-line: #b9cfe6;
+    --library-card: #fff;
+    --library-tint: #eaf3fc;
+    --library-icon: #d7eafb;
+
+    display: grid;
+    gap: 1.25rem;
+    margin-block: clamp(1.25rem, 3vw, 2.5rem);
+    color: var(--library-ink);
+}
+
+[data-theme="dark"] .about-library {
+    --library-ink: #eef6ff;
+    --library-copy: #c6d7e9;
+    --library-line: #425f7c;
+    --library-card: #172c43;
+    --library-tint: #203b56;
+    --library-icon: #2e4b68;
+}
+
+.about-library .about-library-panel {
+    min-width: 0;
+    padding: clamp(1rem, 2.2vw, 1.5rem);
+    border: 1px solid var(--library-line);
+    border-radius: 1rem;
+    background: linear-gradient(120deg, var(--library-card), var(--library-tint));
+    box-shadow: 0 5px 16px rgb(16 43 73 / 9%);
+}
+
+.about-library .about-library-heading {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin: 0 0 0.7rem;
+    color: var(--library-ink);
+    font-size: clamp(1.35rem, 2.4vw, 1.8rem);
+    line-height: 1.2;
+}
+
+.about-library-heading::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--library-line);
+}
+
+.about-library .about-library-intro {
+    margin: 0 0 0.8rem;
+    color: var(--library-copy);
+}
+
+.about-library-overview,
+.about-library-services,
+.about-library-operations {
+    display: grid;
+    gap: 0.75rem;
+}
+
+.about-library-overview {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    align-items: center;
+    gap: clamp(0.85rem, 2vw, 1.4rem);
+}
+
+.about-library .about-library-photo {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 2.2 / 1;
+    object-fit: cover;
+    border: 1px solid var(--library-line);
+    border-radius: 0.75rem;
+    box-shadow: 0 3px 10px rgb(16 43 73 / 12%);
+}
+
+.about-library-services {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.about-library-operations {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 0.75rem;
+}
+
+.about-library .about-library-card {
+    min-width: 0;
+    padding: clamp(0.8rem, 1.4vw, 1.1rem);
+    border: 1px solid var(--library-line);
+    border-radius: 0.75rem;
+    background: var(--library-card);
+    box-shadow: 0 3px 9px rgb(16 43 73 / 9%);
+}
+
+.about-library-card h3 {
+    margin: 0 0 0.4rem;
+    color: var(--library-ink);
+    font-size: 1.05rem;
+    line-height: 1.25;
+}
+
+.about-library-card p {
+    margin: 0;
+    color: var(--library-copy);
+    font-size: 0.92rem;
+    line-height: 1.5;
+}
+
+.about-library-card p + p {
+    margin-top: 0.45rem;
+}
+
+.about-library-icon {
+    display: inline-grid;
+    place-items: center;
+    width: 2.3rem;
+    height: 2.3rem;
+    margin-bottom: 0.55rem;
+    border-radius: 0.6rem;
+    background: var(--library-icon);
+    color: var(--library-ink);
+    font-size: 1.1rem;
+}
+
+.about-library-hours {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 0.75rem;
+    padding: 0.45rem 0.7rem;
+    border-radius: 0.6rem;
+    background: var(--library-tint);
+    color: var(--library-ink);
+    font-size: 0.85rem;
+}
+
+.about-library-hours strong,
+.about-library-hours span {
+    display: block;
+}
+
+.about-library-operations h3 {
+    display: flex;
+    align-items: baseline;
+    gap: 0.55rem;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .about-library-card,
+    .about-library-photo {
+        transition: transform 180ms ease, box-shadow 180ms ease;
+    }
+
+    .about-library .about-library-card:hover,
+    .about-library .about-library-photo:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 7px 16px rgb(16 43 73 / 15%);
+    }
+}
+
+@media (max-width: 760px) {
+    .about-library-services {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .about-library-overview,
+    .about-library-operations {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 440px) {
+    .about-library-services {
+        grid-template-columns: 1fr;
+    }
+}

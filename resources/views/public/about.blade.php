@@ -92,6 +92,132 @@
             </div>
         </section>
 
+        @php
+    $libraryServices = [
+        [
+            'icon' => 'bi-book',
+            'title' => 'Book Borrowing and Returning',
+            'description' => 'Provides access to physical books and educational materials through library circulation services.',
+        ],
+        [
+            'icon' => 'bi-people',
+            'title' => 'Reading and Study Spaces',
+            'description' => 'Offers a learning environment where students can read, study, and participate in academic activities.',
+        ],
+        [
+            'icon' => 'bi-layers',
+            'title' => 'Educational Resources',
+            'description' => 'Provides printed books, reference materials, and other learning resources that support classroom instruction.',
+        ],
+        [
+            'icon' => 'bi-search',
+            'title' => 'Research and Information Support',
+            'description' => 'Assists library users in accessing relevant information and educational references for their academic needs.',
+        ],
+    ];
+@endphp
+
+<div class="public-container about-library">
+    <section class="about-library-panel" aria-labelledby="about-library-title">
+        <h2 class="about-library-heading" id="about-library-title">
+            About the UBNHS Library
+        </h2>
+
+        <p class="about-library-intro">
+            <em>Supporting academic growth through accessible learning resources and library services.</em>
+        </p>
+
+        <div class="about-library-overview">
+            <img
+                class="about-library-photo"
+                src="{{ asset('presentation/images/library-use-2.png') }}"
+                alt="Students working together at a table inside the UBNHS library"
+                loading="lazy"
+                decoding="async"
+            >
+
+            <div class="about-library-card">
+                <h3>Library Overview</h3>
+                <p>
+                    The Upper Bicutan National High School Library serves as an academic
+                    support facility that provides students, teachers, and school personnel
+                    with access to educational resources, reading materials, and spaces for
+                    learning and research.
+                </p>
+                <p>
+                    The library plays an essential role in promoting literacy, independent
+                    learning, and academic development within the school community.
+                    Its daily operations include managing library attendance, book
+                    circulation, and physical library resources.
+                </p>
+
+                <div class="about-library-hours">
+                    <i class="bi bi-clock" aria-hidden="true"></i>
+                    <div>
+                        <strong>Library Operating Hours</strong>
+                        <span>
+                            <time datetime="08:00">8:00 AM</time> –
+                            <time datetime="17:00">5:00 PM</time>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="about-library-panel" aria-labelledby="about-library-services-title">
+        <h2 class="about-library-heading" id="about-library-services-title">
+            Library Services
+        </h2>
+
+        <div class="about-library-services">
+            @foreach ($libraryServices as $service)
+                <article class="about-library-card">
+                    <span class="about-library-icon" aria-hidden="true">
+                        <i class="bi {{ $service['icon'] }}"></i>
+                    </span>
+                    <h3>{{ $service['title'] }}</h3>
+                    <p>{{ $service['description'] }}</p>
+                </article>
+            @endforeach
+        </div>
+
+        <div class="about-library-operations">
+            <article class="about-library-card">
+                <h3>
+                    <i class="bi bi-journal-text" aria-hidden="true"></i>
+                    Current Library Operations
+                </h3>
+                <p>
+                    The UBNHS Library primarily relies on manual processes for recording
+                    library attendance, verifying library users, and managing book
+                    borrowing and returning transactions. These practices involve physical
+                    logbooks and paper-based records, which present challenges in record
+                    retrieval, monitoring, inventory management, and report preparation.
+                </p>
+            </article>
+
+            <article class="about-library-card">
+                <h3>
+                    <i class="bi bi-laptop" aria-hidden="true"></i>
+                    Digital Transformation Initiative
+                </h3>
+                <p>
+                    In response to the identified operational challenges, DEVAURA is
+                    developing a <strong>QR Code-Integrated Library Management System</strong>
+                    designed to streamline library operations through centralized record
+                    management, QR code-based identification, and automated processes.
+                </p>
+                <p>
+                    The proposed system aims to improve operational efficiency, record
+                    accuracy, accessibility of information, and the overall library
+                    management experience.
+                </p>
+            </article>
+        </div>
+    </section>
+</div>
+
         <div class="public-container about-content">
             <section class="about-glass about-overview" aria-labelledby="overview-title">
                 <div>

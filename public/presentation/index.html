@@ -4,59 +4,76 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <title>Research Paper | UBNHS Library</title>
+    <title>Presentation Home | UBNHS Library</title>
     <link rel="icon" href="../images/school-logo.png">
 
     <script>
         try {
-            const savedTheme = localStorage.getItem('theme');
             document.documentElement.dataset.theme =
-                savedTheme === 'dark' ? 'dark' : 'light';
+                localStorage.getItem('theme') === 'dark' ? 'dark' : 'light';
         } catch {
-            // Keep the default light theme when storage is unavailable.
+            // Use the default light theme when storage is unavailable.
         }
     </script>
 
     <link rel="stylesheet" href="presentation.css">
     <script src="presentation.js" defer></script>
+
+    <style>
+        @media (max-width: 720px) {
+            .presentation-site header.site-bar .bar-inner {
+                flex-wrap: wrap;
+                gap: 0.5rem;
+                padding-block: 0.65rem;
+            }
+
+            .presentation-site .presentation-nav {
+                display: flex;
+                flex: 1 0 100%;
+                flex-wrap: wrap;
+                align-items: center;
+                gap: 0.5rem 0.85rem;
+            }
+
+            .presentation-site .presentation-nav a {
+                white-space: nowrap;
+            }
+        }
+    </style>
 </head>
 
 <body class="presentation-site">
     <a class="skip-link" href="#page-content">Skip to content</a>
 
-    <header class="site-bar">
-        <div class="page-width bar-inner">
-            <a class="brand" href="/home">
-                <img
-                    src="../images/school-logo.png"
-                    width="36"
-                    height="36"
-                    alt=""
-                >
-                UBNHS Library
-            </a>
+ <header class="site-bar">
+    <div class="page-width bar-inner project-bar">
+        <a class="brand" href="#home" aria-label="DEVAURA presentation home">
+            <img src="images/DA_logo.png" width="40" height="36" alt="">
+            <span>DEVAURA</span>
+        </a>
 
-            <nav aria-label="Presentation navigation">
-                <a href="#research" data-nav="research">Research</a>
-                <a href="#institution" data-nav="institution">Institution</a>
+        <nav class="presentation-nav" aria-label="Presentation navigation">
+            <a href="#home" data-nav="home">Home</a>
+            <a href="#research" data-nav="research">Research</a>
+            <a href="#institution" data-nav="institution">Client Institution</a>
+            <a href="/home" target="_blank" rel="noopener noreferrer"
+               aria-label="System Prototype (opens in a new tab)">System Prototype ↗</a>
+           
 
-                <button
-                    id="theme-button"
-                    type="button"
-                    aria-label="Dark mode"
-                    aria-pressed="false"
-                >☾</button>
-            </nav>
-        </div>
-    </header>
+            <button id="theme-button" type="button"
+                    aria-label="Dark mode" aria-pressed="false">☾</button>
+        </nav>
+    </div>
+</header>
 
-    <main id="page-content" class="page-width page-main" tabindex="-1"></main>
+    <main class="page-width page-main" id="page-content" tabindex="-1"></main>
 
-    <footer class="site-bar">
-        <div class="page-width bar-inner">
-            <span>DEVAURA · PUP Taguig Campus</span>
-            <a href="/home">Library home</a>
-        </div>
-    </footer>
+<footer class="site-bar">
+    <div class="page-width bar-inner project-footer">
+        <a class="brand" href="#home">DEVAURA</a>
+        <span>QR Code-Integrated Library Management System<br>
+            for Upper Bicutan National High School</span>
+    </div>
+</footer>
 </body>
 </html>

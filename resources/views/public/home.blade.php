@@ -4,139 +4,6 @@
 
 @push('public-page-styles')
     <link rel="stylesheet" href="{{ asset('presentation/presentation.css') }}">
-
-    <style>
-        .editorial-links {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 1rem;
-        }
-
-        .editorial-links .editorial-card {
-            position: relative;
-            isolation: isolate;
-            display: flex;
-            overflow: hidden;
-            min-width: 0;
-            border-radius: 1rem;
-            background: linear-gradient(110deg, #fff9ef 8%, #f1f2ec 55%, #b8d6ed);
-            color: #112a48;
-            text-decoration: none;
-            box-shadow: 0 4px 18px rgb(18 47 76 / 9%);
-        }
-
-        .editorial-card > img {
-            position: absolute;
-            z-index: -1;
-            pointer-events: none;
-        }
-
-        .editorial-paper > img {
-            top: 50%;
-            right: 5%;
-            width: 26%;
-            height: auto;
-            max-height: 85%;
-            object-fit: contain;
-            transform: translateY(-50%) rotate(8deg);
-            filter: drop-shadow(2px 5px 4px rgb(25 40 60 / 20%));
-        }
-
-        .editorial-school > img {
-            inset: 0 0 0 auto;
-            width: 57%;
-            height: 100%;
-            object-fit: cover;
-            object-position: 65% center;
-            mask-image: linear-gradient(to right, transparent 0%, #000 62%);
-        }
-
-        .editorial-copy {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-            box-sizing: border-box;
-            width: 68%;
-            padding: clamp(1rem, 2vw, 1.65rem);
-            padding-right: 0.5rem;
-        }
-
-        .editorial-copy h2 {
-            margin: 0;
-            color: inherit;
-            font: 700 clamp(1.45rem, 2.5vw, 2.25rem)/1.06 Georgia, serif;
-            letter-spacing: -0.025em;
-        }
-
-        .editorial-copy p {
-            margin: 0.65rem 0 1rem;
-            color: inherit;
-            font-size: 0.95rem;
-            line-height: 1.45;
-        }
-
-        .editorial-action {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.55em;
-            box-sizing: border-box;
-            min-height: 44px;
-            margin-top: auto;
-            padding: 0.45rem 0.9rem;
-            border-radius: 0.55rem;
-            background: #1555a2;
-            color: #fff;
-            font-size: 0.875rem;
-            font-weight: 700;
-            transition: background-color 160ms ease, transform 120ms ease;
-        }
-
-        .editorial-arrow {
-            transition: transform 160ms ease;
-        }
-
-        @media (hover: hover) {
-            .editorial-card:hover .editorial-action {
-                background: #104482;
-            }
-
-            .editorial-card:hover .editorial-arrow {
-                transform: translate(2px, -2px);
-            }
-        }
-
-        .editorial-card:focus-visible {
-            outline: 3px solid #2475c8;
-            outline-offset: 3px;
-        }
-
-        .editorial-card:active .editorial-action {
-            background: #0c3568;
-            transform: translateY(2px);
-            transition-duration: 0s;
-        }
-
-        [data-theme="dark"] .editorial-card {
-            background: linear-gradient(110deg, #15263b 25%, #203751 60%, #35577a);
-            color: #f4f7fb;
-        }
-
-        @media (max-width: 48rem) {
-            .editorial-links {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            .editorial-card .editorial-action,
-            .editorial-card .editorial-arrow,
-            .editorial-card:hover .editorial-arrow,
-            .editorial-card:active .editorial-action {
-                transition: none;
-                transform: none;
-            }
-        }
-    </style>
 @endpush
 
 @section('content')
@@ -174,83 +41,38 @@
             </div>
         </div>
 
-<div class="landing-carousel-controls"
-     role="group"
-     aria-label="Campus photo controls"
-     data-controls
-     hidden>
+        <div class="landing-carousel-controls"
+             role="group"
+             aria-label="Campus photo controls"
+             data-controls
+             hidden>
+            <button type="button"
+                    class="landing-button"
+                    aria-label="Previous photo"
+                    data-prev>
+                <svg width="20" height="20" viewBox="0 0 24 24"
+                     fill="none" stroke="currentColor" stroke-width="2.5"
+                     stroke-linecap="round" stroke-linejoin="round"
+                     aria-hidden="true" focusable="false">
+                    <path d="M15 5l-7 7 7 7"/>
+                </svg>
+            </button>
 
-    <button type="button"
-            class="landing-button"
-            aria-label="Previous photo"
-            data-prev>
-        <svg width="20" height="20" viewBox="0 0 24 24"
-             fill="none" stroke="currentColor" stroke-width="2.5"
-             stroke-linecap="round" stroke-linejoin="round"
-             aria-hidden="true" focusable="false">
-            <path d="M15 5l-7 7 7 7"/>
-        </svg>
-    </button>
-
-    <button type="button"
-            class="landing-button"
-            aria-label="Next photo"
-            data-next>
-        <svg width="20" height="20" viewBox="0 0 24 24"
-             fill="none" stroke="currentColor" stroke-width="2.5"
-             stroke-linecap="round" stroke-linejoin="round"
-             aria-hidden="true" focusable="false">
-            <path d="M9 5l7 7-7 7"/>
-        </svg>
-    </button>
-</div>
-        </section>
+            <button type="button"
+                    class="landing-button"
+                    aria-label="Next photo"
+                    data-next>
+                <svg width="20" height="20" viewBox="0 0 24 24"
+                     fill="none" stroke="currentColor" stroke-width="2.5"
+                     stroke-linecap="round" stroke-linejoin="round"
+                     aria-hidden="true" focusable="false">
+                    <path d="M9 5l7 7-7 7"/>
+                </svg>
+            </button>
+        </div>
+    </section>
 
     <div class="public-container landing-content">
-        <nav class="editorial-links" aria-label="Web development presentation">
-            <a class="editorial-card editorial-paper"
-               href="{{ asset('presentation/index.html') }}#research"
-               target="_blank"
-               rel="noopener noreferrer">
-                <img src="{{ asset('presentation/images/chapter-1.jpg') }}"
-                     alt=""
-                     width="100"
-                     height="110">
-
-                <div class="editorial-copy">
-                    <h2>Research Paper</h2>
-                    <p>Read the study behind the UBNHS library system.</p>
-
-                    <span class="editorial-action">
-                        Explore research
-                        <span class="editorial-arrow" aria-hidden="true">↗</span>
-                    </span>
-                    <span class="landing-sr-only"> (opens in a new tab)</span>
-                </div>
-            </a>
-
-            <a class="editorial-card editorial-school"
-               href="{{ asset('presentation/index.html') }}#institution"
-               target="_blank"
-               rel="noopener noreferrer">
-                <img src="{{ asset('images/imgcrsl-2.jpg') }}"
-                     alt=""
-                     width="100"
-                     height="110">
-
-                <div class="editorial-copy">
-                    <h2>Client Institution</h2>
-                    <p>Explore Upper Bicutan National High School and its library.</p>
-
-                    <span class="editorial-action">
-                        Explore institution
-                        <span class="editorial-arrow" aria-hidden="true">↗</span>
-                    </span>
-                    <span class="landing-sr-only"> (opens in a new tab)</span>
-                </div>
-            </a>
-        </nav>
-
         <section class="landing-glass landing-panel" aria-labelledby="featured-title">
             <div class="landing-section-header">
                 <div class="landing-heading">
