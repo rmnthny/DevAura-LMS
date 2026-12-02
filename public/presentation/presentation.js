@@ -515,46 +515,115 @@ function landingPage() {
                 ${cards}
             </nav>
 
-            <section aria-labelledby="acknowledgement">
-                <h2 class="project-section-title" id="acknowledgement" tabindex="-1">
-                    Acknowledgement
-                </h2>
+<section class="group-feature" aria-labelledby="acknowledgement">
+    <header class="group-feature-banner">
+        <h2 id="acknowledgement" tabindex="-1">Acknowledgement</h2>
+    </header>
 
-                <div class="project-group">
-                    <div class="project-group-logo">
-                        <img src="images/DA_logo.png" alt="DEVAURA" loading="lazy">
-                    </div>
+    <div class="group-feature-body">
+        <div class="group-feature-intro">
+            <h3 class="group-feature-heading" id="about-group" tabindex="-1">
+                About Our Group
+            </h3>
 
-                    <div class="project-group-copy">
-                        <h3 id="about-group" tabindex="-1">About Our Group</h3>
-                        <p>
-                            DEVAURA is a team of Information Technology students working
-                            with Upper Bicutan National High School on a QR code-integrated
-                            library management system.
-                        </p>
-                        <p>
-                            We thank the school library personnel who shared their daily
-                            recordkeeping practices and gave feedback on the prototype.
-                        </p>
-                    </div>
+            <p>
+                <strong>DEVAURA</strong> is a team of Information Technology students
+                dedicated to developing innovative, reliable, and user-centered
+                technological solutions. Our group combines research, system development,
+                and collaborative problem-solving to address real-world challenges
+                through technology.
+            </p>
 
-                    <div class="project-purpose">
-                        <div>
-                            <h3>Our Mission</h3>
-                            <p>Develop practical tools that help library personnel manage visits, borrowing, returns, and inventory.</p>
-                        </div>
-                        <div>
-                            <h3>Our Vision</h3>
-                            <p>Make school library services easier to use and library records easier to find and verify.</p>
-                        </div>
-                    </div>
+            <p>
+                Through our <strong>QR Code-Integrated Library Management System
+                for Upper Bicutan National High School (UBNHS)</strong>, we aim to
+                modernize traditional library operations, improve operational efficiency,
+                and provide a more organized and accessible library management experience.
+            </p>
+        </div>
+
+        <div class="group-feature-purpose">
+            <article class="group-purpose-card group-mission">
+                <svg class="group-purpose-icon" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="1.7"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="13" r="8"/>
+                    <circle cx="11" cy="13" r="4"/>
+                    <path d="m11 13 8-8m-1-3v4h4"/>
+                </svg>
+                <div>
+                    <h4>Our Mission</h4>
+                    <p>
+                        To develop practical, innovative, and reliable technological
+                        solutions that address institutional needs and enhance operational
+                        efficiency through research, collaboration, and continuous improvement.
+                    </p>
                 </div>
-            </section>
+            </article>
 
-            <section aria-labelledby="team">
-                <h2 class="project-section-title" id="team" tabindex="-1">Meet the Team</h2>
-                <div class="project-team">${portraits}</div>
-            </section>
+            <article class="group-purpose-card group-vision">
+                <svg class="group-purpose-icon" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="1.7"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/>
+                    <circle cx="12" cy="12" r="3"/>
+                </svg>
+                <div>
+                    <h4>Our Vision</h4>
+                    <p>
+                        To become a competent and innovative team of technology professionals
+                        committed to creating meaningful digital solutions that contribute
+                        to institutional development and technological advancement.
+                    </p>
+                </div>
+            </article>
+        </div>
+
+        <section class="group-feature-values" aria-labelledby="group-values-title">
+            <h3 class="group-feature-heading" id="group-values-title">Our Core Values</h3>
+
+            <ul class="group-values-list">
+                <li>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M9 18h6m-5 3h4M8 14a6 6 0 1 1 8 0c-1 .8-1.5 1.8-1.5 3h-5c0-1.2-.5-2.2-1.5-3Z"/>
+                    </svg>
+                    Innovation
+                </li>
+                <li>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="9" cy="8" r="3"/>
+                        <path d="M3 20v-2a6 6 0 0 1 12 0v2m1-15a3 3 0 0 1 0 6m1 3a5 5 0 0 1 4 5"/>
+                    </svg>
+                    Collaboration
+                </li>
+                <li>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 3v18m-5 0h10M3 7l9-2 9 2M5 7l-3 7h6L5 7Zm14 0-3 7h6l-3-7Z"/>
+                    </svg>
+                    Integrity
+                </li>
+                <li>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z"/>
+                    </svg>
+                    Excellence
+                </li>
+                <li>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="8" r="3.5"/>
+                        <path d="M5 21v-2a7 7 0 0 1 14 0v2"/>
+                    </svg>
+                    User-Centeredness
+                </li>
+            </ul>
+        </section>
+    </div>
+
+    <section class="group-feature-team" aria-labelledby="team">
+        <h3 class="group-feature-heading" id="team" tabindex="-1">The Team</h3>
+        <div class="project-team">${portraits}</div>
+    </section>
+</section>
         </div>`;
 }
 

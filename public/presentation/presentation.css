@@ -3404,3 +3404,394 @@
 .project-home .project-team .project-person figcaption {
     margin: 0.25rem 0.25rem 0.15rem;
 }
+/* Unified Acknowledgement, About Our Group, and Team section */
+.project-home > section.group-feature {
+    --group-ink: #211b43;
+    --group-copy: #45415d;
+    --group-paper: #fcfbff;
+    --group-lavender: #efebfc;
+    --group-blue: #eaf2fe;
+    --group-edge: #dcd6ee;
+    --group-accent: #6046a2;
+
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid var(--group-edge);
+    border-radius: 1.1rem;
+    background: var(--group-paper);
+    color: var(--group-ink);
+    box-shadow: 0 6px 20px rgb(39 30 74 / 10%);
+}
+
+[data-theme="dark"] .project-home > section.group-feature {
+    --group-ink: #f3efff;
+    --group-copy: #d3cde3;
+    --group-paper: #211e32;
+    --group-lavender: #312944;
+    --group-blue: #26344b;
+    --group-edge: #4c4564;
+    --group-accent: #c0adff;
+}
+
+/* Violet photo banner with a curved lower edge */
+.group-feature .group-feature-banner {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: clamp(6rem, 13vw, 8rem);
+    padding: 1.4rem 1rem 2rem;
+    background:
+        linear-gradient(100deg, rgb(37 27 77 / 92%), rgb(71 52 127 / 81%)),
+        url("images/library-use-2.png") center 45% / cover;
+    text-align: center;
+}
+
+.group-feature-banner::after {
+    content: "";
+    position: absolute;
+    inset: auto -5% -1px;
+    height: 1rem;
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+    background: var(--group-paper);
+}
+
+.project-home .group-feature-banner h2 {
+    margin: 0;
+    color: #fff;
+    font-size: clamp(1.55rem, 3vw, 2.15rem);
+    line-height: 1.15;
+}
+
+.group-feature-body {
+    display: grid;
+    gap: clamp(1.1rem, 2.5vw, 1.65rem);
+    padding: clamp(1rem, 3vw, 2rem);
+}
+
+.group-feature .group-feature-heading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    margin: 0 0 0.75rem;
+    color: var(--group-ink);
+    font-size: clamp(1.2rem, 2.3vw, 1.6rem);
+    line-height: 1.2;
+    text-align: center;
+}
+
+.group-feature-heading::before,
+.group-feature-heading::after {
+    content: "";
+    width: clamp(1.75rem, 6vw, 4.5rem);
+    height: 1px;
+    background: currentColor;
+    opacity: 0.28;
+}
+
+.group-feature-intro {
+    width: min(100%, 68ch);
+    margin-inline: auto;
+    text-align: center;
+}
+
+.group-feature .group-feature-body p {
+    margin: 0;
+    color: var(--group-copy);
+    font-size: 0.94rem;
+    line-height: 1.6;
+}
+
+.group-feature .group-feature-intro p + p {
+    margin-top: 0.65rem;
+}
+
+/* Mission and vision */
+.group-feature-purpose {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+}
+
+.group-purpose-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    min-width: 0;
+    padding: clamp(0.9rem, 2vw, 1.25rem);
+    border: 1px solid var(--group-edge);
+    border-radius: 0.8rem;
+    background: var(--group-lavender);
+}
+
+.group-purpose-card.group-vision {
+    background: var(--group-blue);
+}
+
+.group-purpose-icon {
+    flex: none;
+    width: 1.8rem;
+    height: 1.8rem;
+    color: var(--group-accent);
+}
+
+.group-purpose-card h4 {
+    margin: 0 0 0.35rem;
+    color: var(--group-ink);
+    font-size: 1.08rem;
+}
+
+/* Five values from the reference */
+.group-values-list {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.6rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.group-values-list li {
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: 0.4rem;
+    min-width: 0;
+    padding: 0.7rem 0.3rem;
+    border: 1px solid var(--group-edge);
+    border-radius: 0.65rem;
+    background: var(--group-lavender);
+    color: var(--group-ink);
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.group-values-list svg {
+    width: 1.45rem;
+    height: 1.45rem;
+    fill: none;
+    stroke: var(--group-accent);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Team band inside the same outer panel */
+.group-feature-team {
+    padding: 1.15rem clamp(0.8rem, 2.5vw, 1.6rem) 1.4rem;
+    background: linear-gradient(115deg, #282149, #433777 65%, #59478c);
+}
+
+.group-feature .group-feature-team .group-feature-heading {
+    color: #fff;
+}
+
+.group-feature-team .project-team {
+    gap: clamp(0.5rem, 1.4vw, 0.85rem);
+}
+
+.project-home .group-feature-team .project-person {
+    margin: 0;
+    border-color: var(--group-edge);
+    background: var(--group-paper);
+}
+
+.project-home .group-feature-team .project-person img {
+    box-sizing: border-box;
+    width: 100%;
+    height: clamp(7.5rem, 14vw, 9rem);
+    padding: 0.3rem 0.3rem 0;
+    object-fit: contain;
+    object-position: center bottom;
+    background: #fff;
+}
+
+.project-home .group-feature-team .project-person figcaption {
+    margin: 0.25rem;
+    border-color: var(--group-edge);
+    background: var(--group-lavender);
+}
+
+.project-home .group-feature-team .project-person strong {
+    color: var(--group-ink);
+}
+
+.project-home .group-feature-team .project-person figcaption span {
+    color: var(--group-copy);
+}
+
+/* Subtle lift on desktop */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .group-purpose-card,
+    .group-values-list li,
+    .group-feature-team .project-person {
+        transition: transform 180ms ease, box-shadow 180ms ease;
+    }
+
+    .group-purpose-card:hover,
+    .group-values-list li:hover,
+    .group-feature-team .project-person:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 14px rgb(27 18 53 / 16%);
+    }
+}
+
+@media (max-width: 700px) {
+    .group-feature-purpose {
+        grid-template-columns: 1fr;
+    }
+
+    .group-values-list {
+        grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
+    }
+
+    .group-feature-team .project-team {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
+    .group-feature-intro p {
+        text-align: left;
+    }
+}
+/* ABOUT OUR GROUP — school blue theme */
+.project-home > section.group-feature {
+    --group-ink: #102d50;
+    --group-copy: #344f6d;
+    --group-paper: #fbfdff;
+    --group-lavender: #e7f1fc;
+    --group-blue: #dcecfb;
+    --group-edge: #bfd5eb;
+    --group-accent: #1964ad;
+    box-shadow: 0 6px 20px rgb(17 59 100 / 10%);
+}
+
+[data-theme="dark"] .project-home > section.group-feature {
+    --group-ink: #eff7ff;
+    --group-copy: #c8daeb;
+    --group-paper: #142a40;
+    --group-lavender: #1b3854;
+    --group-blue: #204361;
+    --group-edge: #41617e;
+    --group-accent: #8bcaff;
+}
+
+.project-home .group-feature .group-feature-banner {
+    background:
+        linear-gradient(100deg, rgb(7 28 54 / 96%), rgb(16 72 122 / 78%)),
+        url("images/library-use-2.png") center 45% / cover;
+}
+
+.project-home .group-feature-team {
+    background: linear-gradient(115deg, #0c2645, #163e68 60%, #205b8b);
+}
+
+/* PRESENTATION CARDS — compact row with larger image previews */
+#page-content .project-home .project-card .project-card-image {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: clamp(9rem, 16vw, 11rem);
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--project-border);
+    border-radius: 0.65rem;
+    background-color: var(--project-tint);
+}
+
+/* Keep the small icon above the image frame. */
+#page-content .project-card .project-card-icon {
+    position: relative;
+    z-index: 1;
+}
+
+/* Research — show the complete paper on a blue background. */
+#page-content .project-card .project-paper {
+    padding: 0.6rem 0 0.4rem;
+    background:
+        radial-gradient(ellipse at 30% 10%, #edf8ff, transparent 65%),
+        linear-gradient(125deg, #c8e1f4, #91b7d8);
+}
+
+#page-content .project-card .project-paper img {
+    width: auto;
+    height: 100%;
+    max-width: 82%;
+    min-height: 0;
+    object-fit: contain;
+    transform: rotate(-3deg);
+    box-shadow: 2px 4px 10px rgb(12 43 73 / 22%);
+}
+
+/* Institution — let the school facade fill the frame. */
+#page-content .project-card .project-campus img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 52%;
+}
+
+#page-content .project-card .project-campus::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(0deg, rgb(8 37 66 / 18%), transparent 45%);
+}
+
+/* Prototype — a slim browser bar above the full login screenshot. */
+#page-content .project-card .project-screen {
+    grid-template-rows: 0.95rem minmax(0, 1fr);
+    background: linear-gradient(125deg, #d6e8f7, #a4c5e0);
+}
+
+#page-content .project-card .project-screen::before {
+    content: "";
+    width: 100%;
+    height: 100%;
+    background:
+        radial-gradient(circle at 0.6rem 50%, #bfe4ff 2px, transparent 2.5px),
+        radial-gradient(circle at 1.1rem 50%, #81bcec 2px, transparent 2.5px),
+        radial-gradient(circle at 1.6rem 50%, #538fbf 2px, transparent 2.5px),
+        #173b60;
+}
+
+#page-content .project-card .project-screen img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    object-fit: contain;
+    object-position: center;
+}
+
+/* Subtle image movement on desktop. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    #page-content .project-card .project-paper img,
+    #page-content .project-card .project-campus img {
+        transition: transform 200ms ease;
+    }
+
+    #page-content .project-card:hover .project-paper img {
+        transform: rotate(0deg);
+    }
+
+    #page-content .project-card:hover .project-campus img {
+        transform: scale(1.035);
+    }
+}
+
+/* Preserve the compact photo-left layout on phones. */
+@media (max-width: 640px) {
+    #page-content .project-home .project-card .project-card-image {
+        height: 6.25rem;
+    }
+
+    #page-content .project-card .project-screen {
+        grid-template-rows: 0.65rem minmax(0, 1fr);
+    }
+}
