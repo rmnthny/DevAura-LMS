@@ -4,7 +4,7 @@ Run the walkthrough in the separate `devaura_lms_demo` schema. The sample identi
 
 ## Start the prototype in Laragon
 
-In Laragon, start MySQL and create an empty `devaura_lms_demo` schema. Use PHP 8.4 or newer with PDO MySQL, GD, and Zip enabled. From a Laragon terminal in the Sprint 5 checkout, run `composer install` and create a local `.env` from `.env.example` if needed. Set the following values and enter the local MySQL account credentials for this schema. Port 3307 is the team's Laragon default.
+Confirm the intended demo checkout and branch in VS Code before starting the server. In Laragon, start MySQL and create an empty `devaura_lms_demo` schema. Use PHP 8.4 or newer with PDO MySQL, GD, and Zip enabled. From a Laragon terminal in the Sprint 5 checkout, run `composer install` and create a local `.env` from `.env.example` if needed. Set the following values and enter the local MySQL account credentials for this schema. Port 3307 is the team's Laragon default.
 
 ```dotenv
 APP_ENV=local

@@ -14,7 +14,9 @@ class Publisher extends Model
     use HasFactory, LogsCatalogActivity;
 
     protected $table = 'publisher';
+
     protected $primaryKey = 'publisher_id';
+
     public $timestamps = false;
 
     public function books(): BelongsToMany

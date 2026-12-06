@@ -24,13 +24,19 @@ class User extends Authenticatable
     use HasFactory, HasRoles, LogsActivity, Notifiable, Prunable, SoftDeletes;
 
     public const STATUS_ACTIVE = 'Active';
+
     public const STATUS_INACTIVE = 'Inactive';
+
     public const STATUS_LOCKED = 'Locked';
+
     public const STATUS_PENDING = 'Pending';
 
     protected $table = 'user_account';
+
     protected $primaryKey = 'account_id';
+
     protected $authPasswordName = 'password_hash';
+
     protected $rememberTokenName = null;
 
     public static function findForLogin(string $login): ?self

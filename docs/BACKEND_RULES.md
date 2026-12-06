@@ -1,11 +1,13 @@
 # Backend Rules
 
-Read [AGENTS.md](../AGENTS.md) before starting. Apply these rules to backend-only tasks. You may inspect UI files to understand what the browser sends and what the views expect.
+Read [AGENTS.md](../AGENTS.md) in the repository open in VS Code before starting.
+
+**Ramon Anthony V. Dela Fuente is the only backend editor.** AI assistants may make backend changes only at his direction. The team can inspect backend code, run verification, and report issues. Shaina Cuevas implements any UI work identified during backend QA.
 
 ## Files you may edit
 
-- Use `app/` and `routes/` for controllers, requests, middleware, models, policies, services, jobs, and endpoints. Use `config/` and `bootstrap/` only when the task needs server configuration changes.
-- Use `database/` for in-scope migrations, factories, and seeders. Coordinate schema changes with the database owner under [Project Rules](PROJECT_RULES.md). Use `tests/` for backend regression coverage when needed.
+- Ramon Anthony owns `app/` and `routes/` for controllers, requests, middleware, models, policies, services, jobs, and endpoints. Server configuration in `config/`, `bootstrap/`, and `public/index.php` also belongs to the backend.
+- Ramon Anthony implements in-scope database migrations, factories, seeders, and backend tests. Coordinate schema design with Kyle E. Mata under [Project Rules](PROJECT_RULES.md).
 - Keep all Blade views and templates in `resources/views/` read-only, including email and PDF templates. Leave browser assets in `public/css/`, `public/js/`, `public/images/`, and `public/vendor/` outside backend-only edits. Keep HTML, CSS, and browser scripts in the frontend files.
 
 ## Preserve what the frontend depends on
@@ -17,4 +19,4 @@ Read [AGENTS.md](../AGENTS.md) before starting. Apply these rules to backend-onl
 ## Verify and hand off
 
 - Inspect your diff for out-of-scope files. Follow the verification gate in [AGENTS.md](../AGENTS.md), including focused tests and the full suite on `devaura_lms_test`.
-- If a backend change requires different markup, a new form input, or other browser changes, record the affected screen and the old and new interface. Hand it off to the UI owner and preserve compatibility until both changes can ship together. For example, improve the report query while preserving the filters and view data the report screen uses.
+- Hand markup, browser input restrictions, and other UI changes to Shaina. Record the affected screen, the expected input or output, and the current contract so the two changes can ship together.

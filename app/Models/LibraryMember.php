@@ -25,9 +25,11 @@ class LibraryMember extends Model
     use HasFactory, LogsActivity, Prunable, SoftDeletes;
 
     protected $table = 'library_member';
+
     protected $primaryKey = 'member_id';
 
     public const ROLE_STUDENT = 'Student';
+
     public const ROLE_FACULTY = 'Faculty';
 
     public function getActivitylogOptions(): LogOptions
@@ -83,5 +85,4 @@ class LibraryMember extends Model
 
         return trim("{$this->first_name}{$mi} {$this->last_name}");
     }
-
 }

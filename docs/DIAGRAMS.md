@@ -2,6 +2,8 @@
 
 Reviewed November 26, 2026 against the proposed v10 process flow, v3 ERD, role use cases, and DFDs 1.0–1.8. The workflow diagrams are the design reference. The current release covers Sprints 1–4. The current development checkout includes the approved Sprint 5 workflows. The current-process flowcharts describe the paper logbooks and staff handoffs the system replaces. Use the proposed flows as the QA reference, with the confirmed policies in [Project Rules](PROJECT_RULES.md) and the rollout recorded in [Sprint Status](SPRINT_STATUS.md).
 
+The tables record the Sprint 5 design baseline. See [Project Rules](PROJECT_RULES.md#3-roles-permissions--security-standards) for the later PostOral Role Permissions Matrix and its restrictions.
+
 ## Finalized process flowcharts and Sprint 5 comparison
 
 | Flowchart | Current app and scope |

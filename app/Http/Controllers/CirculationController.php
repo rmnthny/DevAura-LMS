@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Book;
 use App\Models\BorrowTransaction;
+use App\Models\User;
 use App\Services\Circulation;
 use App\Services\CirculationLookup;
 use App\Support\LibraryClock;
@@ -26,6 +28,22 @@ class CirculationController extends Controller
         $member = isset($filters['member']) ? $lookup->member($request->user(), (int) $filters['member']) : null;
         $copy = isset($filters['copy']) ? $lookup->book((int) $filters['copy']) : null;
 
+        $members = $memberQuery !== '' ? $lookup->members($request->user(), $memberQuery) : collect();
+        $books = $bookQuery !== '' ? $lookup->books($bookQuery) : collect();
+
+        if ($request->expectsJson()) {
+            return response()->json([
+                'members' => $members->map(fn (User $candidate) => [
+                    'account_id' => $candidate->getKey(),
+                    'name' => $candidate->fullName(),
+                    'reference_number' => $candidate->reference_number,
+                ]),
+                'books' => $books->map(fn (Book $candidate) => $candidate->only([
+                    'book_id', 'book_title', 'isbn', 'book_qr_value',
+                ])),
+            ]);
+        }
+
         return view('circulation.borrow', [
             'checkoutId' => (string) Str::uuid(),
             'loanDays' => Circulation::LOAN_DAYS,
@@ -35,8 +53,8 @@ class CirculationController extends Controller
             'copyUnavailable' => isset($filters['copy']) && $copy === null,
             'memberQuery' => $memberQuery,
             'bookQuery' => $bookQuery,
-            'members' => $memberQuery !== '' ? $lookup->members($request->user(), $memberQuery) : collect(),
-            'books' => $bookQuery !== '' ? $lookup->books($bookQuery) : collect(),
+            'members' => $members,
+            'books' => $books,
         ]);
     }
 

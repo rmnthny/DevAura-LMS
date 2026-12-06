@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Resources\UserResource;
 use App\Models\User;
 use App\Services\OtpService;
+use App\Support\Rbac;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
@@ -52,7 +53,9 @@ class LoginController extends Controller
             return new UserResource($user);
         }
 
-        return $user->can('books.view') ? redirect()->intended(route('books.index')) : to_route('profile.edit');
+        $landing = Rbac::landingRoute($user);
+
+        return $landing === 'books.index' ? redirect()->intended(route($landing)) : to_route($landing);
     }
 
     public function logout(Request $request)

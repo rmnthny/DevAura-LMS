@@ -8,9 +8,13 @@ use Illuminate\Validation\Rules\Password;
 final class MemberFieldRules
 {
     public const NAME_PATTERN = '(?:\p{L}\p{M}*)+(?: +(?:\p{L}\p{M}*)+)*';
+
     public const INITIAL_PATTERN = '\p{L}\p{M}*\.?';
+
     public const EMAIL_PATTERN = '[^@\s]+@[^@\s]+\.[^@\s]+';
+
     public const PASSWORD_PATTERN = '(?=.*\p{Lu})(?=.*\p{Ll})(?=.*\p{N}).{8,64}';
+
     public const PASSWORD_HINT = 'Use 8 to 64 characters with uppercase and lowercase letters and a number.';
 
     public static function names(bool $requireMiddleInitial = false): array

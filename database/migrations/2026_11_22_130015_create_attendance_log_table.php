@@ -2,9 +2,8 @@
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
-use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\DB;
-
+use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
@@ -22,8 +21,8 @@ return new class extends Migration
         });
 
         // Requires MySQL 8.0.16+ for enforced CHECK constraints.
-        DB::statement("ALTER TABLE `attendance_log` ADD CONSTRAINT `chk_attendance_identity` CHECK ((`account_id` IS NOT NULL AND `visitor_id` IS NULL) OR (`account_id` IS NULL AND `visitor_id` IS NOT NULL))");
-        DB::statement("ALTER TABLE `attendance_log` ADD CONSTRAINT `chk_attendance_time_order` CHECK (`time_out_at` IS NULL OR `time_out_at` >= `time_in_at`)");
+        DB::statement('ALTER TABLE `attendance_log` ADD CONSTRAINT `chk_attendance_identity` CHECK ((`account_id` IS NOT NULL AND `visitor_id` IS NULL) OR (`account_id` IS NULL AND `visitor_id` IS NOT NULL))');
+        DB::statement('ALTER TABLE `attendance_log` ADD CONSTRAINT `chk_attendance_time_order` CHECK (`time_out_at` IS NULL OR `time_out_at` >= `time_in_at`)');
     }
 
     public function down(): void

@@ -45,13 +45,19 @@ class AttendanceController extends Controller
         $data = $request->validate([
             'action' => ['required', Rule::in(['in', 'out'])],
             'type' => ['required', Rule::in(['account', 'visitor'])],
-            'identifier' => ['exclude_unless:type,account', 'required', 'string', 'max:50'],
+            'identifier' => [
+                'exclude_unless:type,account', 'bail', 'required', 'string', 'max:50',
+                'regex:/\A(?:[0-9]{7}|[0-9]{12}|UBNHS-[0-9]{4}-[0-9]{4,}|[A-F0-9]{8}-(?:[A-F0-9]{4}-){3}[A-F0-9]{12})\z/i',
+            ],
             'email' => ['exclude_unless:type,visitor', ...MemberFieldRules::email()],
             'first_name' => [Rule::excludeIf(! $visitorIn), ...MemberFieldRules::names()['first_name']],
             'last_name' => [Rule::excludeIf(! $visitorIn), ...MemberFieldRules::names()['last_name']],
             'middle_initial' => [Rule::excludeIf(! $visitorIn), ...MemberFieldRules::names()['middle_initial']],
             'visit_purpose' => [Rule::excludeIf(! $visitorIn), 'required', 'string', 'max:255'],
-        ], MemberFieldRules::messages());
+        ], [
+            ...MemberFieldRules::messages(),
+            'identifier.regex' => 'Enter a 12-digit LRN, a 7-digit DepEd employee number, or a member QR code.',
+        ]);
 
         $message = $attendance->record($data, $public ? null : $request->user(), $public);
 
@@ -84,6 +90,8 @@ class AttendanceController extends Controller
             'through' => ['nullable', 'date_format:Y-m-d', Rule::when($request->filled('date'), 'after_or_equal:date')],
             'role' => ['nullable', Rule::in([...Rbac::MEMBER_ROLES, ...Rbac::PERSONNEL_ROLES, Rbac::VISITOR])],
             'status' => ['nullable', Rule::in(['open', 'closed'])],
+        ], [
+            'through.after_or_equal' => 'The end date must be on or after the start date.',
         ]);
         $timezone = LibraryClock::timezone();
         $date = $filters['date'] ?? null;

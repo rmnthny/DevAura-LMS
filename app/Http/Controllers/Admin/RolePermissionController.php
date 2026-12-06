@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\User;
 use App\Support\Rbac;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
@@ -100,24 +101,23 @@ class RolePermissionController extends Controller
 
     public function updateMatrix(Request $request)
     {
+        $editableNames = array_diff(array_keys(self::ROLE_META), [Rbac::SUPERADMIN]);
         $data = $request->validate([
             'current_password' => ['required', 'current_password'],
-            'matrix' => ['nullable', 'array'],
+            'matrix' => ['required', 'array:'.implode(',', $editableNames)],
             'matrix.*' => ['array'],
             'matrix.*.*' => ['string', Rule::in(Rbac::PERMISSIONS)],
         ]);
 
-        $matrix = $data['matrix'] ?? [];
-        $editableRoles = Role::where('guard_name', 'web')
-            ->whereIn('name', array_keys(self::ROLE_META))
-            ->where('name', '<>', Rbac::SUPERADMIN)
-            ->get();
+        $matrix = $data['matrix'];
 
-        DB::transaction(function () use ($request, $editableRoles, $matrix): void {
-            foreach ($editableRoles as $role) {
+        DB::transaction(function () use ($request, $matrix): void {
+            // An unchecked role in the full browser form is omitted from the submission.
+            $roles = $this->editableRoles()->when($request->isJson(), fn ($roles) => $roles->whereIn('name', array_keys($matrix)));
+            foreach ($roles->lockForUpdate()->get() as $role) {
                 $next = array_values(array_unique($matrix[$role->name] ?? []));
                 $previous = $role->permissions()->pluck('name')->all();
-                if ($next === $previous && count($next) === count($previous)) {
+                if (count($next) === count($previous) && array_diff($next, $previous) === []) {
                     continue;
                 }
                 $role->syncPermissions($next);
@@ -136,7 +136,7 @@ class RolePermissionController extends Controller
 
         app(PermissionRegistrar::class)->forgetCachedPermissions();
 
-        $message = 'Saved permissions across all editable roles.';
+        $message = $request->isJson() ? 'Saved permissions for the submitted roles.' : 'Saved permissions across all editable roles.';
 
         return $request->expectsJson()
             ? response()->json(['message' => $message])
@@ -150,13 +150,9 @@ class RolePermissionController extends Controller
         ]);
 
         $defaults = Rbac::rolePermissions();
-        $editableRoles = Role::where('guard_name', 'web')
-            ->whereIn('name', array_keys(self::ROLE_META))
-            ->where('name', '<>', Rbac::SUPERADMIN)
-            ->get();
 
-        DB::transaction(function () use ($request, $editableRoles, $defaults): void {
-            foreach ($editableRoles as $role) {
+        DB::transaction(function () use ($request, $defaults): void {
+            foreach ($this->editableRoles()->lockForUpdate()->get() as $role) {
                 $role->syncPermissions($defaults[$role->name] ?? []);
                 activity('roles')
                     ->causedBy($request->user())
@@ -178,6 +174,7 @@ class RolePermissionController extends Controller
 
     public function update(Request $request, Role $role)
     {
+        abort_unless($role->guard_name === 'web' && isset(self::ROLE_META[$role->name]), 404);
         abort_if($role->name === Rbac::SUPERADMIN, 403, 'Head Librarian permissions are locked to prevent account lockout.');
 
         $data = $request->validate([
@@ -187,9 +184,10 @@ class RolePermissionController extends Controller
         ]);
 
         $next = array_values(array_unique($data['permissions'] ?? []));
-        $previous = $role->permissions()->pluck('name')->all();
 
-        DB::transaction(function () use ($request, $role, $previous, $next): void {
+        DB::transaction(function () use ($request, $role, $next): void {
+            $role = $this->editableRoles()->lockForUpdate()->findOrFail($role->getKey());
+            $previous = $role->permissions()->pluck('name')->all();
             $role->syncPermissions($next);
             activity('roles')
                 ->causedBy($request->user())
@@ -215,6 +213,7 @@ class RolePermissionController extends Controller
 
     public function reset(Request $request, Role $role)
     {
+        abort_unless($role->guard_name === 'web' && isset(self::ROLE_META[$role->name]), 404);
         abort_if($role->name === Rbac::SUPERADMIN, 403, 'Head Librarian permissions are always at full default access.');
 
         $request->validate([
@@ -224,6 +223,7 @@ class RolePermissionController extends Controller
         $defaults = Rbac::rolePermissions()[$role->name] ?? [];
 
         DB::transaction(function () use ($request, $role, $defaults): void {
+            $role = $this->editableRoles()->lockForUpdate()->findOrFail($role->getKey());
             $role->syncPermissions($defaults);
             activity('roles')
                 ->causedBy($request->user())
@@ -241,5 +241,13 @@ class RolePermissionController extends Controller
         return $request->expectsJson()
             ? response()->json(['message' => $message, 'permissions' => $defaults])
             : to_route('roles.permissions.index', ['role' => $role->name])->with('status', $message);
+    }
+
+    private function editableRoles(): Builder
+    {
+        return Role::query()->where('guard_name', 'web')
+            ->whereIn('name', array_keys(self::ROLE_META))
+            ->where('name', '<>', Rbac::SUPERADMIN)
+            ->orderBy((new Role)->getKeyName());
     }
 }

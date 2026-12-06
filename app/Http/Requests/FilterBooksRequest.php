@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use App\Models\Book;
+use App\Support\Rbac;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -29,6 +30,19 @@ class FilterBooksRequest extends FormRequest
         }
     }
 
+    public function usesMemberLookup(): bool
+    {
+        $user = $this->user();
+
+        return $user->hasAnyRole(Rbac::MEMBER_ROLES)
+            && ! $user->canAny(['books.manage', 'books.update', 'books.delete', 'books.qr', 'circulation.process']);
+    }
+
+    public function statuses(): array
+    {
+        return $this->usesMemberLookup() ? ['Available', 'Unavailable'] : Book::STATUSES;
+    }
+
     public function rules(): array
     {
         return [
@@ -37,7 +51,7 @@ class FilterBooksRequest extends FormRequest
             'qr' => ['nullable', 'string', 'max:50'],
             'genre_id' => ['nullable', 'integer', 'exists:genre,genre_id'],
             'author_id' => ['nullable', 'integer', 'exists:author,author_id'],
-            'book_status' => ['nullable', Rule::in(Book::STATUSES)],
+            'book_status' => ['nullable', Rule::in($this->usesMemberLookup() ? [...Book::STATUSES, 'Unavailable'] : Book::STATUSES)],
         ];
     }
 }

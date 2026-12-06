@@ -9,7 +9,9 @@ use Illuminate\Validation\Rule;
 class SaveCatalogLookupRequest extends FormRequest
 {
     public const GENRE_PATTERN = '(?:\p{L}\p{M}*)+(?:(?: +| ?[-&] ?)(?:\p{L}\p{M}*)+)*';
-    public const INDIVIDUAL_PUBLISHER_PATTERN = '(?:\p{L}\p{M}*)+(?: +(?:\p{L}\p{M}*\.?))+|(?:\p{L}\p{M}*)+';
+
+    public const INDIVIDUAL_PUBLISHER_PATTERN = '(?:(?:\p{L}\p{M}*)+\.?)(?: +(?:\p{L}\p{M}*)+\.?)*';
+
     public const PUBLISHER_PATTERN = '[\p{L}\p{N}](?:[\p{L}\p{M}\p{N} .,&\'\-\/]*[\p{L}\p{M}\p{N}.])?';
 
     protected function prepareForValidation(): void
@@ -44,8 +46,8 @@ class SaveCatalogLookupRequest extends FormRequest
                 ],
             ],
             'authors' => [
-                'last_name' => ['nullable', 'required_without:first_name', 'string', 'max:50', $namePattern],
-                'first_name' => ['nullable', 'required_without:last_name', 'string', 'max:50', $namePattern],
+                'last_name' => ['required', 'string', 'max:50', $namePattern],
+                'first_name' => ['required', 'string', 'max:50', 'regex:/\A'.self::INDIVIDUAL_PUBLISHER_PATTERN.'\z/u'],
                 'middle_initial' => ['nullable', 'string', 'max:5', 'regex:/\A'.MemberFieldRules::INITIAL_PATTERN.'\z/u'],
             ],
             'publishers' => [
@@ -64,6 +66,7 @@ class SaveCatalogLookupRequest extends FormRequest
 
         return [
             ...MemberFieldRules::messages(),
+            'first_name.regex' => 'First name may contain letters, spaces, and periods after name abbreviations.',
             'genre_name.regex' => 'Genre name may contain only letters, spaces, hyphens, and & (e.g., Non-Fiction, Science & Tech).',
             'publisher_name.regex' => $isIndividual
                 ? 'Individual publisher name may contain only letters, spaces, and initials (e.g., Juan M. Dela Cruz).'

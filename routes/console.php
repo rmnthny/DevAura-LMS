@@ -7,19 +7,21 @@ use App\Models\User;
 use App\Services\ImportRows;
 use App\Services\LibraryAlerts;
 use App\Services\RoleAssignmentService;
+use Illuminate\Database\QueryException;
 use Illuminate\Foundation\DevCommands;
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schedule;
 use Illuminate\Validation\ValidationException;
 
 Artisan::command('library:check-database', function (): int {
-    $connection = \Illuminate\Support\Facades\DB::connection();
+    $connection = DB::connection();
 
     try {
         $connection->selectOne('SELECT 1');
-    } catch (\Illuminate\Database\QueryException $error) {
+    } catch (QueryException $error) {
         $this->error('Database unavailable at '.$connection->getConfig('host').':'.$connection->getConfig('port').'. Start the configured MySQL instance before running composer dev.');
 
         return 1;
@@ -29,6 +31,18 @@ Artisan::command('library:check-database', function (): int {
 
     return 0;
 })->purpose('Check MySQL before starting local services');
+
+Artisan::command('library:ensure-app-key', function (): int {
+    if (filled(config('app.key'))) {
+        $this->info('The existing application key was kept.');
+
+        return 0;
+    }
+
+    $status = $this->call('key:generate');
+
+    return filled(config('app.key')) ? $status : 1;
+})->purpose('Create an application key for a new local setup');
 
 DevCommands::artisan('queue:work member-mail --sleep=1', 'welcome-mail');
 DevCommands::artisan('serve --host=127.0.0.1 --port=8001 --tries=1', 'kiosk');
@@ -56,11 +70,13 @@ Artisan::command('library:bootstrap-head {reference : Faculty DepEd Employee Num
             if (! is_file($file) || ! in_array($extension, ['csv', 'xlsx', 'xls'], true)
                 || filesize($file) > 5 * 1024 * 1024) {
                 $this->error('Provide a readable CSV, XLSX, or XLS file no larger than 5 MB.');
+
                 return 1;
             }
             $rows = $imports->validate(new UploadedFile($file, basename($file), null, null, true), 'members');
             if (count($rows) !== 1 || $rows[0]['member_role'] !== 'Faculty' || $rows[0]['reference_number'] !== $reference) {
                 $this->error('The spreadsheet must contain exactly one Faculty row matching the requested reference number.');
+
                 return 1;
             }
             $row = $rows[0];

@@ -7,12 +7,16 @@ Aligned with the **Nov 18, 2026 Architecture & Security Review** and our **Lucid
 ## 1. Division of Responsibilities
 | Member | Role | Primary Folders / Deliverables |
 | :--- | :--- | :--- |
-| **Anthony** | Backend Developer | `app/`, `routes/`, `tests/`, Spatie RBAC, Auth/OTP, QR Service, Bulk Import, Postman & PHPUnit |
-| **Shaina** | Frontend Developer | `resources/views/`, `public/vendor/`, Bootstrap 5 (offline), mobile-responsive UI & `@can` buttons |
-| **Kyle** | Document Analyst / Database Developer | Normalized MySQL (`devaura_lms`) schema, ERD/DFD/Flowchart/Use Case documentation, migrations |
+| **Ramon Anthony V. Dela Fuente** | Sole backend editor | Laravel application logic, routes, server configuration, migrations, seeders, backend tests, and API responses |
+| **Shaina Cuevas** | Sole frontend editor | Blade templates, HTML, CSS, JavaScript, images, presentation pages, and offline browser assets |
+| **Kyle E. Mata** | Document Analyst / Database Developer | Normalized MySQL (`devaura_lms`) schema design, ERD/DFD/Flowchart/Use Case documentation, and schema change review |
 | **Kristine** | Project Manager / QA | Notion sprint tracking, QA checklist (RBAC, CSRF, XSS, SQLi, Postman, mobile responsiveness) |
 
-> **AI Tool Rule (Antigravity / Codex / Claude):** Read [AGENTS.md](../AGENTS.md) and [Sprint Status](SPRINT_STATUS.md) before working. Follow the [UI rules](UI_RULES.md) or [backend rules](BACKEND_RULES.md) for the assigned task.
+Start in the VS Code integrated terminal for the open project. Check the repository root, branch, and working tree before editing or pulling. Start localhost from that same checkout.
+
+Assign backend changes to Ramon Anthony and frontend changes to Shaina. QA may review both layers and report defects. For a fix that needs both layers, identify each part in the handoff and have its owner implement it. For example, Ramon Anthony enforces the copy limit on the server and Shaina applies the corresponding input behavior and renders validation messages.
+
+AI assistants follow the same ownership boundary and edit only the layer whose owner directs the work. Read [AGENTS.md](../AGENTS.md), [Sprint Status](SPRINT_STATUS.md), and the applicable [backend](BACKEND_RULES.md) or [frontend rules](UI_RULES.md).
 
 ---
 

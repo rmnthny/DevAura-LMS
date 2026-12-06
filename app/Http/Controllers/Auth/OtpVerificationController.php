@@ -7,6 +7,7 @@ use App\Mail\MemberQrMail;
 use App\Models\User;
 use App\Services\OtpService;
 use App\Services\QrCodeService;
+use App\Support\Rbac;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Mail;
@@ -49,7 +50,7 @@ class OtpVerificationController extends Controller
 
         return $request->expectsJson()
             ? response()->json(['message' => 'Email verified! Your Member QR code is now ready.'])
-            : redirect()->intended(route('books.index'));
+            : redirect()->intended(route(Rbac::landingRoute($user)));
     }
 
     public function resend(Request $request, OtpService $otpService)

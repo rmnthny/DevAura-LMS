@@ -90,6 +90,7 @@ class CirculationLookup
     private function matchMember(Builder $query, string $term): Builder
     {
         return $query->where('reference_number', $term)
+            ->orWhere('user_qr_value', $term)
             ->orWhereHas('member', function (Builder $members) use ($term): void {
                 foreach (preg_split('/\s+/u', $term, -1, PREG_SPLIT_NO_EMPTY) as $word) {
                     $pattern = Like::contains($word);
@@ -101,8 +102,10 @@ class CirculationLookup
 
     private function matchBook(Builder $query, string $term): Builder
     {
+        $isbn = strtoupper(str_replace(['-', ' '], '', $term));
+
         return $query->where('book_title', 'like', Like::contains($term))
-            ->orWhere('isbn', $term)
+            ->orWhereIn('isbn', [$term, $isbn])
             ->orWhere('book_qr_value', $term)
             ->when(ctype_digit($term), fn (Builder $books) => $books->orWhere('book_id', $term));
     }

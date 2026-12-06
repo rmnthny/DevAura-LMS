@@ -11,7 +11,9 @@ class PersonnelSchedule extends Pivot
     use HasFactory;
 
     protected $table = 'personnel_schedule';
+
     public $incrementing = false;
+
     public $timestamps = false;
 
     public function personnel(): BelongsTo

@@ -22,14 +22,14 @@ class QrCodeService
 
     public function getQrPngBase64(string $value, int $scale = 6): string
     {
-        $dns2d = new DNS2D();
+        $dns2d = new DNS2D;
 
         return (string) $dns2d->getBarcodePNG($value, 'QRCODE', $scale, $scale);
     }
 
     public function getQrSvg(string $value, int $scale = 5): string
     {
-        $dns2d = new DNS2D();
+        $dns2d = new DNS2D;
 
         return (string) $dns2d->getBarcodeSVG($value, 'QRCODE', $scale, $scale);
     }

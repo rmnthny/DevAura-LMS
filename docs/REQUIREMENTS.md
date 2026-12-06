@@ -9,7 +9,7 @@ This document maps the Upper Bicutan National High School operational requiremen
 - **Required Roles:** `superadmin`, `admin`, `staff`, `student`, `faculty`, `visitor`, and `maintenance`.
 - **Key Features:**
   - Separate authentication credentials from member, personnel, and visitor profiles.
-  - Enforce fixed role permissions with `spatie/laravel-permission`.
+  - Enforce Spatie role grants using predefined roles and permission keys. The PostOral Role Permissions Matrix lets the Head Librarian adjust supported role grants. See [Project Rules](PROJECT_RULES.md#3-roles-permissions--security-standards).
   - Retain archived master records for six months before pruning.
   - Record critical actions with `spatie/laravel-activitylog`.
 - **Target Sprints:** Sprint 1 for accounts, authentication, RBAC, members, and the database foundation; Sprint 5 for the audit-trail viewer.

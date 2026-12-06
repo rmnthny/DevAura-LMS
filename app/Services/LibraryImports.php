@@ -76,6 +76,7 @@ class LibraryImports
                 $counts[$key] += $value;
             }
         }
+
         return $counts;
     }
 

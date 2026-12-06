@@ -14,7 +14,9 @@ class Genre extends Model
     use HasFactory, LogsCatalogActivity;
 
     protected $table = 'genre';
+
     protected $primaryKey = 'genre_id';
+
     public $timestamps = false;
 
     public function books(): HasMany

@@ -1,11 +1,13 @@
 # UI and Frontend Rules
 
-Read [AGENTS.md](../AGENTS.md) before starting. Apply these rules to UI-only tasks. You may inspect backend code to understand how a screen works.
+Read [AGENTS.md](../AGENTS.md) in the repository open in VS Code before starting.
+
+**Shaina Cuevas is the only frontend editor.** AI assistants may make frontend changes only at her direction. The team can inspect UI files, run verification, and report issues. Ramon Anthony V. Dela Fuente implements any server-side work identified during UI QA.
 
 ## Files you may edit
 
 - Use `resources/views/` for Blade layouts, components, pages, and presentation-only changes to email or PDF templates.
-- Use `public/css/`, `public/js/`, and `public/images/` for styling, browser interactions, and images. Reuse the local Bootstrap assets in `public/vendor/` and keep the UI available offline.
+- Use `public/css/`, `public/js/`, and `public/images/` for styling, browser interactions, and images. Shaina owns offline UI assets in `public/vendor/` and static pages and presentation assets in `public/`. Keep the UI available offline.
 - Keep application PHP in `app/`, `routes/`, `database/`, `config/`, `bootstrap/`, and `public/index.php` read-only. Leave server dependencies, environment files, and Laravel tests outside UI-only edits.
 
 ## Preserve how the UI connects to Laravel
@@ -17,4 +19,4 @@ Read [AGENTS.md](../AGENTS.md) before starting. Apply these rules to UI-only tas
 ## Verify and hand off
 
 - Inspect your diff for out-of-scope files. Check the affected screens on desktop and mobile, including the relevant form, error, and permission states. Follow the verification gate in [AGENTS.md](../AGENTS.md).
-- If a screen needs a new field, endpoint, permission, or view variable, record the screen, the existing behavior, and the exact backend change needed. Hand it off to the backend owner. For example, rearrange report filters and export buttons using the parameters Laravel already accepts. Request backend work for a new report filter.
+- Hand new endpoints, server-side validation, permission enforcement, and view data changes to Ramon Anthony. Record the affected screen, the existing contract, and the change the UI needs.

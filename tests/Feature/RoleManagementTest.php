@@ -2,14 +2,13 @@
 
 namespace Tests\Feature;
 
-use App\Models\LibraryMember;
 use App\Models\Department;
+use App\Models\LibraryMember;
 use App\Models\LibraryPersonnel;
 use App\Models\User;
 use App\Support\Rbac;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Spatie\Permission\Models\Role;
 use Tests\TestCase;
 
 class RoleManagementTest extends TestCase
@@ -95,19 +94,31 @@ class RoleManagementTest extends TestCase
         ])->assertJsonValidationErrors('role');
     }
 
-    public function test_demoting_staff_back_to_student_archives_personnel_record(): void
+    public function test_revoked_staff_profile_requires_role_reassignment_instead_of_archive_restore(): void
     {
         $student = $this->member('Student');
         $this->actingAs($this->head)->patchJson(route('api.v1.admin.users.role', $student), [
             'role' => 'staff', 'confirm' => 1, 'current_password' => 'password',
-        ]);
-        $this->actingAs($this->head)->patchJson(route('api.v1.admin.users.role', $student), [
-            'role' => 'student', 'confirm' => 1, 'current_password' => 'password',
-        ]);
+        ])->assertOk();
+        $personnel = $student->refresh()->personnel;
 
-        $student->refresh();
-        $this->assertTrue($student->hasRole(Rbac::STUDENT));
+        $this->patchJson(route('api.v1.admin.users.role', $student), [
+            'role' => 'student', 'confirm' => 1, 'current_password' => 'password',
+        ])->assertOk();
+
+        $this->postJson(route('archive.restore', ['personnel', $personnel->getKey()]))
+            ->assertUnprocessable()->assertJsonValidationErrors('personnel');
+        $this->assertSoftDeleted($personnel);
+        $this->assertTrue($student->refresh()->hasRole(Rbac::STUDENT));
         $this->assertNull($student->personnel);
+
+        $this->patchJson(route('api.v1.admin.users.role', $student), [
+            'role' => 'staff', 'confirm' => 1, 'current_password' => 'password',
+        ])->assertOk();
+
+        $this->assertTrue($student->refresh()->hasRole(Rbac::STAFF));
+        $this->assertTrue($student->personnel->is($personnel));
+        $this->assertNotSoftDeleted($personnel);
     }
 
     public function test_admin_can_only_assign_and_revoke_staff_for_students(): void

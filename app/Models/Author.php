@@ -14,7 +14,9 @@ class Author extends Model
     use HasFactory, LogsCatalogActivity;
 
     protected $table = 'author';
+
     protected $primaryKey = 'author_id';
+
     public $timestamps = false;
 
     public function books(): BelongsToMany

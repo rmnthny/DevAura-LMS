@@ -11,6 +11,7 @@ use App\Models\LibraryPersonnel;
 use App\Models\Publisher;
 use App\Models\SchedulePeriod;
 use App\Models\User;
+use App\Support\LibraryClock;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
@@ -40,6 +41,36 @@ class SprintTwoInventoryTest extends TestCase
         $this->postJson(route('schedules.store'))->assertForbidden();
         $this->get(route('books.label', $book))->assertForbidden();
         $this->postJson(route('inventory.store'))->assertForbidden();
+    }
+
+    public function test_member_book_lookup_groups_copies_and_displays_edition_availability(): void
+    {
+        $edition = ['book_title' => 'General Biology', 'genre_id' => Genre::factory()->create()->getKey()];
+        $first = Book::factory()->create([...$edition, 'isbn' => '9780306406157', 'book_status' => 'Borrowed']);
+        Book::factory()->create([...$edition, 'isbn' => $first->isbn, 'book_status' => 'Available']);
+        Book::factory()->create([...$edition, 'isbn' => '080442957X', 'book_status' => 'Damaged']);
+        Book::factory()->create([...$edition, 'isbn' => '080442957X', 'book_status' => 'Available'])->delete();
+
+        foreach ([User::factory()->student()->create(), User::factory()->faculty()->create()] as $member) {
+            $this->actingAs($member)
+                ->getJson(route('books.index', ['title' => 'General Biology']))
+                ->assertOk()->assertJsonPath('total', 2)
+                ->assertJsonPath('data.0.book_status', 'Unavailable')
+                ->assertJsonPath('data.1.book_status', 'Available')
+                ->assertJsonMissingPath('data.1.copies_count')->assertJsonMissingPath('data.1.book_id');
+
+            $this->getJson(route('books.index', ['book_status' => 'Unavailable']))
+                ->assertOk()->assertJsonPath('total', 1)->assertJsonPath('data.0.isbn', '080442957X');
+
+            $this->getJson(route('books.index', ['qr' => $first->book_qr_value]))
+                ->assertOk()->assertJsonPath('total', 1)->assertJsonPath('data.0.book_status', 'Available');
+
+            $this->get(route('books.index'))->assertOk()->assertViewHas('books', fn ($books) => $books->total() === 2);
+        }
+
+        $this->actingAs($this->headLibrarian())->getJson(route('books.index', ['title' => 'General Biology']))
+            ->assertOk()->assertJsonPath('total', 3)
+            ->assertJsonPath('data.0.book_qr_value', $first->book_qr_value);
     }
 
     public function test_book_copy_crud_search_validation_and_qr_label(): void
@@ -92,14 +123,69 @@ class SprintTwoInventoryTest extends TestCase
         ]);
     }
 
+    public function test_catalog_edits_cannot_create_a_borrowed_status_without_an_open_loan(): void
+    {
+        $book = Book::factory()->create();
+        $this->actingAs($this->headLibrarian())->putJson(route('books.update', $book), [
+            'book_title' => $book->book_title,
+            'genre_id' => $book->genre_id,
+            'book_status' => 'Borrowed',
+        ])->assertUnprocessable()->assertJsonValidationErrors('book_status');
+
+        $this->assertSame('Available', $book->refresh()->book_status);
+        $this->assertDatabaseCount('borrow_transaction', 0);
+    }
+
+    public function test_book_registration_defaults_to_one_available_copy_and_rejects_invalid_inputs(): void
+    {
+        $this->actingAs($this->headLibrarian());
+        $data = ['genre_id' => Genre::factory()->create()->getKey(), 'book_title' => 'Catalog QA'];
+
+        $this->postJson(route('books.store'), [...$data, 'isbn' => '0-8044-2957-X'])
+            ->assertCreated()->assertJsonPath('book_status', 'Available')->assertJsonPath('isbn', '080442957X');
+        $this->postJson(route('books.store'), [...$data, 'book_status' => 'Damaged', 'copies' => '2', 'isbn' => '978-0-306-40615-7'])
+            ->assertCreated()->assertJsonCount(2)->assertJsonPath('0.book_status', 'Available')
+            ->assertJsonPath('1.isbn', '9780306406157');
+
+        foreach ([0, -1, 1.5, '+2', '1e1', '51', 'letters'] as $copies) {
+            $this->postJson(route('books.store'), [...$data, 'copies' => $copies])
+                ->assertUnprocessable()->assertJsonValidationErrors('copies');
+        }
+
+        $this->postJson(route('books.store'), [
+            ...$data, 'isbn' => '978030640615X', 'date_published' => LibraryClock::now()->addDay()->toDateString(),
+        ])->assertUnprocessable()->assertJsonValidationErrors(['isbn', 'date_published']);
+        $this->assertSame(3, Book::where('book_title', 'Catalog QA')->count());
+    }
+
+    public function test_publisher_name_validation_applies_on_create_and_update(): void
+    {
+        $this->actingAs($this->headLibrarian());
+        $item = $this->postJson(route('catalog.store', 'publishers'), ['publisher_name' => 'School Press'])
+            ->assertCreated()->json();
+        $this->assertDatabaseHas('publisher', ['publisher_id' => $item['publisher_id'], 'publisher_type' => null]);
+
+        $this->putJson(route('catalog.update', ['publishers', $item['publisher_id']]), [
+            'publisher_name' => 'Ma. Katrina Dela Cruz', 'publisher_type' => 'Individual',
+        ])->assertOk()->assertJsonPath('publisher_type', 'Individual');
+
+        foreach (['Juan M. Dela Cruz 123', '123 Juan'] as $invalidName) {
+            $invalid = ['publisher_name' => $invalidName, 'publisher_type' => 'Individual'];
+            $this->postJson(route('catalog.store', 'publishers'), $invalid)
+                ->assertUnprocessable()->assertJsonValidationErrors('publisher_name');
+            $this->putJson(route('catalog.update', ['publishers', $item['publisher_id']]), $invalid)
+                ->assertUnprocessable()->assertJsonValidationErrors('publisher_name');
+        }
+    }
+
     public function test_lookups_create_update_search_delete_and_protect_linked_records(): void
     {
         $this->actingAs($this->headLibrarian());
         foreach ([
             'genres' => ['genre', 'genre_id', ['genre_name' => 'Local history'], ['genre_name' => 'Philippine history'], ['genre_name' => '']],
-            'authors' => ['author', 'author_id', ['first_name' => 'Apolinario'], ['last_name' => 'Mabini'], []],
+            'authors' => ['author', 'author_id', ['first_name' => 'Apolinario', 'last_name' => 'Mabini'], ['last_name' => 'Santos', 'first_name' => 'Ma. Katrina'], ['first_name' => 'Apolinario']],
             'publishers' => ['publisher', 'publisher_id', ['publisher_name' => 'School Press', 'publisher_type' => 'Organization'],
-                ['publisher_name' => 'Community Press', 'publisher_type' => 'Individual'], ['publisher_type' => 'Invalid']],
+                ['publisher_name' => 'Juan M. Dela Cruz', 'publisher_type' => 'Individual'], ['publisher_type' => 'Invalid']],
         ] as $type => [$table, $key, $input, $change, $bad]) {
             $this->postJson(route('catalog.store', $type), $bad)->assertUnprocessable();
             $item = $this->postJson(route('catalog.store', $type), $input)->assertCreated()->json();
@@ -199,6 +285,39 @@ class SprintTwoInventoryTest extends TestCase
         $this->assertTrue($log->causer->is($head));
         $this->assertSame('Available', $log->getExtraProperty('previous_status'));
         $this->assertSame('Damaged', $book->refresh()->book_status);
+    }
+
+    public function test_inventory_and_catalog_share_status_and_exclude_lost_copies_from_catalog_count(): void
+    {
+        $head = $this->headLibrarian();
+        $book = Book::factory()->create(['book_qr_value' => 'BK-QA01-AA', 'book_status' => 'Available']);
+        Book::factory()->create(['book_title' => $book->book_title, 'book_status' => 'Available']);
+        $this->actingAs($head);
+
+        $this->postJson(route('inventory.store'), [
+            'book_qr_value' => 'BK-ZZZZ-ZZ', 'condition' => 'Lost',
+        ])->assertUnprocessable()->assertJsonValidationErrors('book_qr_value');
+
+        $this->postJson(route('inventory.store'), [
+            'book_qr_value' => ' '.strtolower($book->book_qr_value).' ', 'condition' => 'Lost',
+        ])->assertOk()->assertJsonPath('book_status', 'Lost');
+
+        $lookup = route('books.index', ['qr' => $book->book_qr_value]);
+        $this->getJson($lookup)->assertOk()->assertJsonPath('data.0.book_status', 'Lost')
+            ->assertJsonPath('data.0.copies_count', 1);
+
+        $this->putJson(route('books.update', $book), [
+            'book_title' => $book->book_title, 'genre_id' => $book->genre_id, 'book_status' => 'Available',
+        ])->assertOk()->assertJsonPath('book_status', 'Available');
+        $this->getJson($lookup)->assertOk()->assertJsonPath('data.0.copies_count', 2);
+
+        $inventory = $this->get(route('inventory.index'))->assertOk()
+            ->assertViewHas('counts', ['Total' => 2, 'Available' => 2, 'Borrowed' => 0, 'Lost' => 0, 'Damaged' => 0])
+            ->viewData('recentChecks');
+
+        $this->assertSame(['catalog_condition_updated', 'checked'], $inventory->pluck('event')->all());
+        $this->assertSame('Lost', $inventory->first()->getExtraProperty('previous_status'));
+        $this->assertStringEndsWith('+08:00', $inventory->first()->occurred_at);
     }
 
     public function test_open_loan_protects_a_copy_even_when_its_catalog_status_is_stale(): void

@@ -56,10 +56,26 @@ class UserAccountFactory extends Factory
     {
         return $this->withRole('faculty')->state(fn () => ['reference_number' => fake()->unique()->numerify('#######')]);
     }
-    public function staff(): static { return $this->withRole('staff'); }
-    public function admin(): static { return $this->withRole('admin'); }
-    public function superadmin(): static { return $this->withRole('superadmin'); }
-    public function maintenance(): static { return $this->withRole('maintenance'); }
+
+    public function staff(): static
+    {
+        return $this->withRole('staff');
+    }
+
+    public function admin(): static
+    {
+        return $this->withRole('admin');
+    }
+
+    public function superadmin(): static
+    {
+        return $this->withRole('superadmin');
+    }
+
+    public function maintenance(): static
+    {
+        return $this->withRole('maintenance');
+    }
 
     // Use for borrower test accounts so the account also has its required profile.
     // Do NOT use as the account_id factory inside LibraryMemberFactory: that factory creates the profile.

@@ -6,6 +6,7 @@ use App\Http\Requests\InventoryAuditRequest;
 use App\Models\Activity;
 use App\Models\Book;
 use App\Services\InventoryAudit;
+use App\Support\LibraryClock;
 
 class InventoryAuditController extends Controller
 {
@@ -26,8 +27,13 @@ class InventoryAuditController extends Controller
         $recentChecks = Activity::with(['causer', 'subject'])
             ->where('log_name', 'inventory')
             ->latest()
+            ->latest('id')
             ->limit(15)
-            ->get();
+            ->get()
+            ->each(fn (Activity $entry) => $entry->setAttribute(
+                'occurred_at',
+                $entry->created_at?->copy()->setTimezone(LibraryClock::timezone())->toIso8601String(),
+            ));
 
         return view('books.audit', [
             'conditions' => Book::AUDIT_CONDITIONS,

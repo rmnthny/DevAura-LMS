@@ -4,9 +4,11 @@ namespace Tests\Feature;
 
 use App\Jobs\SendLibraryAlert;
 use App\Mail\LibraryAlertMail;
+use App\Mail\PasswordChangedMail;
 use App\Models\Book;
 use App\Models\BorrowTransaction;
 use App\Models\User;
+use App\Services\LibraryAlerts;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Notifications\DatabaseNotification;
@@ -98,7 +100,7 @@ class SprintFourCirculationTest extends TestCase
         $member->member()->update(['first_name' => 'Circulation Tester', 'last_name' => 'Juniper']);
         $locked = User::factory()->withMemberProfile()->create(['account_status' => 'Locked']);
         $locked->member()->update(['first_name' => 'Locked Reader', 'last_name' => 'Juniper']);
-        $book = Book::factory()->create(['book_title' => 'Foundry Field Guide']);
+        $book = Book::factory()->create(['book_title' => 'Foundry Field Guide', 'isbn' => '9780306406157']);
         $otherCopy = Book::factory()->create(['book_title' => $book->book_title]);
         $members = route('circulation.borrow.form', ['member_query' => 'Juniper']);
         $books = route('circulation.borrow.form', ['book_query' => 'Foundry']);
@@ -110,6 +112,16 @@ class SprintFourCirculationTest extends TestCase
 
         $this->actingAs($staff)->get($members)->assertOk()->assertSee('Circulation Tester')->assertDontSee('Locked Reader');
         $this->get($books)->assertOk()->assertSee($book->book_title);
+        $this->getJson(route('circulation.borrow.form', [
+            'member_query' => $member->user_qr_value,
+            'book_query' => '978-0-306-40615-7',
+        ]))->assertOk()
+            ->assertJsonPath('members.0.account_id', $member->getKey())
+            ->assertJsonMissingPath('members.0.email')
+            ->assertJsonPath('books.0.book_id', $book->getKey())
+            ->assertJsonCount(1, 'books');
+        $this->getJson(route('circulation.borrow.form', ['book_query' => $otherCopy->book_qr_value]))
+            ->assertOk()->assertJsonPath('books.0.book_id', $otherCopy->getKey());
         $this->get(route('circulation.borrow.form', [
             'member' => $member->getKey(),
             'copy' => $otherCopy->getKey(),
@@ -417,10 +429,10 @@ class SprintFourCirculationTest extends TestCase
             return true;
         });
 
-        app(\App\Services\LibraryAlerts::class)->accountUpdated($member, 'Your password was changed.', true);
+        app(LibraryAlerts::class)->accountUpdated($member, 'Your password was changed.', true);
         $securityNotice = $member->notifications()->get()->firstWhere('data.event', 'account.password_changed');
         (new SendLibraryAlert($securityNotice->id))->handle();
-        Mail::assertSent(\App\Mail\PasswordChangedMail::class, function ($mail): bool {
+        Mail::assertSent(PasswordChangedMail::class, function ($mail): bool {
             $mail->assertSeeInHtml('Account Security');
             $mail->assertSeeInText('please contact the Head Librarian immediately');
 

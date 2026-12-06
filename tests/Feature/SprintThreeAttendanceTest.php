@@ -252,10 +252,10 @@ class SprintThreeAttendanceTest extends TestCase
         $archived = User::factory()->student()->create();
         $archived->delete();
 
-        foreach (['not-a-member', $archived->reference_number] as $identifier) {
-            $this->postJson($kiosk, ['type' => 'account', 'action' => 'in', 'identifier' => $identifier])
-                ->assertJsonValidationErrors('attendance');
-        }
+        $this->postJson($kiosk, ['type' => 'account', 'action' => 'in', 'identifier' => 'not-a-member'])
+            ->assertUnprocessable()->assertJsonValidationErrors('identifier');
+        $this->postJson($kiosk, ['type' => 'account', 'action' => 'in', 'identifier' => $archived->reference_number])
+            ->assertUnprocessable()->assertJsonValidationErrors('attendance');
 
         $this->postJson($kiosk, ['type' => 'account', 'action' => 'in', 'identifier' => $faculty->user_qr_value])
             ->assertOk()->assertJsonPath('message', 'Time In recorded.');
@@ -264,6 +264,32 @@ class SprintThreeAttendanceTest extends TestCase
         $this->assertDatabaseHas('attendance_log', ['account_id' => $faculty->getKey(), 'user_role' => 'faculty']);
         $this->assertDatabaseMissing('attendance_log', ['account_id' => $faculty->getKey(), 'time_out_at' => null]);
         $this->assertDatabaseMissing('attendance_log', ['account_id' => $archived->getKey()]);
+    }
+
+    public function test_assisted_attendance_rejects_malformed_input_and_reversed_dates(): void
+    {
+        $this->seed(DatabaseSeeder::class);
+        $this->actingAs($this->headLibrarian());
+        $record = $this->staffRoute('attendance.record');
+
+        $this->postJson($record, ['type' => 'account', 'action' => 'in', 'identifier' => 'abc!123'])
+            ->assertUnprocessable()->assertJsonValidationErrors('identifier');
+        $this->postJson($record, [
+            'type' => 'visitor', 'action' => 'in', 'email' => 'visitor123@example.test',
+            'first_name' => '123', 'last_name' => 'Reyes!', 'middle_initial' => '34', 'visit_purpose' => 'Research',
+        ])->assertUnprocessable()->assertJsonValidationErrors(['first_name', 'last_name', 'middle_initial']);
+        $this->assertDatabaseCount('walk_in_visitor', 0);
+        $this->assertDatabaseCount('attendance_log', 0);
+
+        $this->getJson($this->staffRoute('attendance.index', ['date' => '2026-11-27', 'through' => '2026-11-26']))
+            ->assertUnprocessable()
+            ->assertJsonPath('errors.through.0', 'The end date must be on or after the start date.');
+        $this->get($this->staffRoute('attendance.index', ['date' => '2026-11-27', 'through' => '2026-11-27']))->assertOk();
+
+        $student = User::factory()->student()->create();
+        $student->assignMemberQr();
+        $this->postJson($record, ['type' => 'account', 'action' => 'in', 'identifier' => $student->user_qr_value])
+            ->assertOk()->assertJsonPath('message', 'Time In recorded.');
     }
 
     public function test_public_visitor_requires_time_in_details_and_times_out_by_email_only(): void

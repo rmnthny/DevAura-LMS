@@ -18,11 +18,15 @@ class BorrowTransaction extends Model
     use HasFactory;
 
     public const BORROWED = 'Borrowed';
+
     public const OVERDUE = 'Overdue';
+
     public const RETURNED = 'Returned';
+
     public const LOST = 'Lost';
 
     protected $table = 'borrow_transaction';
+
     protected $primaryKey = 'transaction_id';
 
     public function scopeOpen(Builder $query): Builder

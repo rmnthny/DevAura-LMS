@@ -1,11 +1,17 @@
 # Sprint Status
 
-The published release covers **Sprints 1–4**. The current development branch, `feat/sprint-5-ui`, includes the integrated UI, dashboard, personal transaction history, Operational Reports, and Audit Trail. Team QA and acceptance are pending. Each sprint follows this Agile loop (tracked in **Notion**: *Not Started → In Progress → Postponed / Done*):
+The Sprint 5 integration introduced the dashboard, personal transaction history, Operational Reports, and Audit Trail. The current local post-oral branch is `Devaura-LMS-PostOral-rolepermissions`, which adds the Role Permissions Matrix. Confirm the checkout in VS Code before resuming. Team QA and acceptance are pending. Each sprint follows this Agile loop (tracked in **Notion**: *Not Started → In Progress → Postponed / Done*):
 **Build → `php artisan test` + Apidog/Postman API Check → Kristine's QA Review → Apply QA Fixes → Merge to `main`**.
+
+Route QA fixes by layer. Ramon Anthony V. Dela Fuente implements backend changes, and Shaina Cuevas implements frontend changes. See [Team Workflow](TEAM_WORKFLOW.md) for mixed-layer handoffs. Sprint history below records the original contributors and verification.
 
 ---
 
 ## Sprint 5 — Analytical Dashboard, Formal Reports, Audit Logs & Defense Polish
+
+The PostOral Book Management backend QA run passed 26 focused tests with 421 assertions and 116 full-suite tests with 1,365 assertions on `devaura_lms_test`. Pint and the whitespace check passed. Manual browser verification and the frontend findings from Kristine’s review remain open. Use the [QA guide](QA_GUIDE.md) to record those checks.
+
+The December 6 whole-system QA pass verified 125 tests with 1,502 assertions on `devaura_lms_test` and completed the synthetic HTTP rehearsal. See the [whole-system QA record](QA_GUIDE.md#whole-system-qa-record) for the fixes, verification evidence, and open frontend and release checks.
 
 Development approved November 27, 2026. The Sprint 3–4 UI is integrated at `2e98696`. The combined baseline passed 94 tests with 1,051 assertions before Sprint 5 changes.
 - [x] **5.1 Dashboard (Shams):** Role-scoped KPIs and seven-day Manila attendance and circulation charts, with private member transaction history.

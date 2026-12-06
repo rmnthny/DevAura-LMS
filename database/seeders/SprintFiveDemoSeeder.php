@@ -47,11 +47,10 @@ class SprintFiveDemoSeeder extends Seeder
 
             $department = Department::where('department_name', 'English')->firstOrFail();
             $accounts = [];
-            foreach (self::ACCOUNTS as $key => [$email, $reference, $qr, $lastName]) {
+            foreach (self::ACCOUNTS as $key => [$email, $reference, $legacyQr, $lastName]) {
                 $account = User::firstOrCreate(['email' => $email], [
                     'username' => 'defense_'.$key,
                     'reference_number' => $reference,
-                    'user_qr_value' => $qr,
                     'password_hash' => self::PASSWORD,
                     'account_status' => User::STATUS_ACTIVE,
                 ]);
@@ -63,6 +62,9 @@ class SprintFiveDemoSeeder extends Seeder
                 }
                 if ($account->wasRecentlyCreated) {
                     $account->assignRole($personnel ? $key : Rbac::STUDENT);
+                }
+                if ($account->wasRecentlyCreated || $account->user_qr_value === $legacyQr) {
+                    $account->assignMemberQr();
                 }
                 $accounts[$key] = $account;
             }

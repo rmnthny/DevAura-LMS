@@ -2,9 +2,8 @@
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
-use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\DB;
-
+use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
@@ -31,11 +30,11 @@ return new class extends Migration
 
         // Staff-assisted borrowing only; personnel cannot process their own borrowing or return.
         // Requires MySQL 8.0.16+ for enforced CHECK constraints.
-        DB::statement("ALTER TABLE `borrow_transaction` ADD CONSTRAINT `chk_no_self_borrow` CHECK (`borrow_processed_by` <> `borrower_id`)");
-        DB::statement("ALTER TABLE `borrow_transaction` ADD CONSTRAINT `chk_no_self_return` CHECK (`return_processed_by` IS NULL OR `return_processed_by` <> `borrower_id`)");
-        DB::statement("ALTER TABLE `borrow_transaction` ADD CONSTRAINT `chk_borrow_date_order` CHECK (`due_date` >= `borrow_date`)");
-        DB::statement("ALTER TABLE `borrow_transaction` ADD CONSTRAINT `chk_return_date_order` CHECK (`return_date` IS NULL OR `return_date` >= `borrow_date`)");
-        DB::statement("ALTER TABLE `borrow_transaction` ADD CONSTRAINT `chk_return_fields_together` CHECK ((`return_date` IS NULL AND `return_processed_by` IS NULL) OR (`return_date` IS NOT NULL AND `return_processed_by` IS NOT NULL))");
+        DB::statement('ALTER TABLE `borrow_transaction` ADD CONSTRAINT `chk_no_self_borrow` CHECK (`borrow_processed_by` <> `borrower_id`)');
+        DB::statement('ALTER TABLE `borrow_transaction` ADD CONSTRAINT `chk_no_self_return` CHECK (`return_processed_by` IS NULL OR `return_processed_by` <> `borrower_id`)');
+        DB::statement('ALTER TABLE `borrow_transaction` ADD CONSTRAINT `chk_borrow_date_order` CHECK (`due_date` >= `borrow_date`)');
+        DB::statement('ALTER TABLE `borrow_transaction` ADD CONSTRAINT `chk_return_date_order` CHECK (`return_date` IS NULL OR `return_date` >= `borrow_date`)');
+        DB::statement('ALTER TABLE `borrow_transaction` ADD CONSTRAINT `chk_return_fields_together` CHECK ((`return_date` IS NULL AND `return_processed_by` IS NULL) OR (`return_date` IS NOT NULL AND `return_processed_by` IS NOT NULL))');
         DB::statement("ALTER TABLE `borrow_transaction` ADD CONSTRAINT `chk_returned_status_complete` CHECK (`transaction_status` <> 'Returned' OR (`return_date` IS NOT NULL AND `return_processed_by` IS NOT NULL))");
     }
 

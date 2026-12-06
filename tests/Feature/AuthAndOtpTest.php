@@ -23,6 +23,71 @@ class AuthAndOtpTest extends TestCase
         $this->seed(RolePermissionSeeder::class);
     }
 
+    public function test_login_form_and_redirects_are_not_cacheable(): void
+    {
+        $member = User::factory()->student()->create(['password_hash' => 'Library123!']);
+
+        $loginForm = $this->get(route('login'))->assertOk();
+        $this->assertTrue($loginForm->headers->hasCacheControlDirective('no-store'));
+
+        $failed = $this->from(route('login'))->post(route('api.v1.login.attempt'), [
+            'login' => $member->email, 'password' => 'incorrect-test-password',
+        ])->assertRedirect(route('login'))->assertSessionHasErrors('login')
+            ->assertSessionMissing('_old_input.password');
+        $this->assertTrue($failed->headers->hasCacheControlDirective('no-store'));
+
+        $signedIn = $this->post(route('api.v1.login.attempt'), [
+            'login' => $member->email, 'password' => 'Library123!',
+        ])->assertRedirect(route('books.index'));
+        $this->assertTrue($signedIn->headers->hasCacheControlDirective('no-store'));
+        $this->assertAuthenticatedAs($member);
+
+        $this->get(route('login'))->assertRedirect(route('books.index'));
+        $this->get(route('books.index'))->assertOk();
+
+        $this->post(route('api.v1.logout'))->assertRedirect(route('login'));
+        $this->assertGuest();
+        $this->get(route('books.index'))->assertRedirect(route('login'));
+    }
+
+    public function test_logout_clears_session_even_when_profile_permission_is_revoked(): void
+    {
+        $member = User::factory()->student()->create();
+        $member->roles()->firstOrFail()->revokePermissionTo('profile.update');
+
+        $this->actingAs($member)->withSession(['_old_input' => ['login' => $member->email], '_token' => 'old-token']);
+        $response = $this->post(route('api.v1.logout'))->assertRedirect(route('login'))
+            ->assertSessionMissing('_old_input');
+        $this->assertTrue($response->headers->hasCacheControlDirective('no-store'));
+        $this->assertNotSame('old-token', session()->token());
+        $this->assertGuest();
+        $this->get(route('login'))->assertOk()->assertDontSee($member->email);
+    }
+
+    public function test_users_can_reach_an_authorized_landing_page_after_grants_are_revoked(): void
+    {
+        $student = User::factory()->student()->create(['password_hash' => 'Library123!']);
+        $role = $student->roles()->firstOrFail();
+        $role->syncPermissions(['history.own']);
+
+        $this->post(route('api.v1.login.attempt'), ['login' => $student->email, 'password' => 'Library123!'])
+            ->assertRedirect(route('dashboard.index'));
+        $this->get(route('dashboard.index'))->assertOk();
+
+        $role->syncPermissions([]);
+        $this->actingAs($student->fresh())->get(route('login'))->assertRedirect(route('notifications.index'));
+        $this->get('/')->assertRedirect(route('notifications.index'));
+        $this->get(route('notifications.index'))->assertOk();
+    }
+
+    public function test_signed_in_users_without_catalog_access_are_redirected_to_profile_from_login(): void
+    {
+        $maintenance = User::factory()->maintenance()->create();
+
+        $this->actingAs($maintenance)->get(route('login'))->assertRedirect(route('profile.edit'));
+        $this->get(route('profile.edit'))->assertOk();
+    }
+
     public function test_existing_pending_member_can_verify_otp_and_receive_member_qr(): void
     {
         Mail::fake();
@@ -60,8 +125,6 @@ class AuthAndOtpTest extends TestCase
         $dash->assertOk()->assertSee($member->member_code);
         $this->assertStringContainsString('no-store', $dash->headers->get('Cache-Control'));
     }
-
-
 
     public function test_invalid_or_expired_otp_is_rejected(): void
     {

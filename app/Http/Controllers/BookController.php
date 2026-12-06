@@ -19,10 +19,21 @@ class BookController extends Controller
     public function index(FilterBooksRequest $request, BookCatalog $catalog)
     {
         $filters = $request->validated();
-        $books = $catalog->search($filters);
+        $memberLookup = $request->usesMemberLookup();
+        $books = $memberLookup ? $catalog->searchForMembers($filters) : $catalog->search($filters);
 
-        return $request->expectsJson() ? $books : view('books.index', [
+        if ($request->expectsJson()) {
+            return $memberLookup ? $books->through(fn (Book $book) => [
+                'book_title' => $book->book_title,
+                'isbn' => $book->isbn,
+                'genre' => $book->genre->genre_name,
+                'book_status' => $book->book_status,
+            ]) : $books;
+        }
+
+        return view('books.index', [
             ...$this->choices(),
+            'statuses' => $request->statuses(),
             'books' => $books,
             'filters' => $filters,
         ]);
@@ -53,7 +64,7 @@ class BookController extends Controller
 
     public function update(SaveBookRequest $request, Book $book, BookCatalog $catalog)
     {
-        $book = $catalog->save($book, $request->validated());
+        $book = $catalog->save($book, $request->validated(), $request->user());
 
         return $request->expectsJson()
             ? response()->json($book)

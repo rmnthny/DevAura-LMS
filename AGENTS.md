@@ -4,16 +4,23 @@ This file is the first source of repository-specific instructions for Codex, Ant
 
 ## Start every task here
 
-Before proposing or changing code:
+Before making repository changes or running Git operations:
 
-1. Read [Sprint Status](docs/SPRINT_STATUS.md) and [Project Rules](docs/PROJECT_RULES.md).
-2. Inspect the current Git branch and working tree. Preserve changes that already exist.
-3. Inspect the relevant routes, controllers, services, models, migrations, views, and tests. The repository is the source of truth for implemented behavior.
-4. Compare the request with the confirmed decisions below. Ask only when a decision would materially change the system.
-5. Work only within the active sprint unless the user explicitly changes scope.
-6. For layer-specific tasks, follow the [UI and frontend rules](docs/UI_RULES.md) or the [backend rules](docs/BACKEND_RULES.md).
+1. Use the folder open in VS Code. In its integrated terminal, run `git rev-parse --show-toplevel`, `git branch --show-current`, and `git status --short --branch`. Confirm the repository path and branch and preserve existing work. If you cannot verify the folder or branch, confirm the intended checkout before editing or pulling.
+2. Read [Sprint Status](docs/SPRINT_STATUS.md), [Project Rules](docs/PROJECT_RULES.md), and the applicable [backend](docs/BACKEND_RULES.md) or [frontend](docs/UI_RULES.md) rules in that checkout.
+3. Inspect the relevant files. Check the implementation against the task and the confirmed product decisions.
+4. Work within the active sprint unless the user explicitly changes scope. For localhost verification, confirm the server is serving the same checkout open in VS Code.
 
 Do not reconstruct requirements from old chat messages, screenshots, or diagrams when a newer decision is recorded in these documents.
+
+## AI-assisted work preflight
+
+Complete this preflight before editing files, running QA checks, or starting services.
+
+1. Read this agreement, [Sprint Status](docs/SPRINT_STATUS.md), [Project Rules](docs/PROJECT_RULES.md), and [Team Workflow](docs/TEAM_WORKFLOW.md) in the verified checkout. For QA, also read the [QA Guide](docs/QA_GUIDE.md). Read both layer guides when the task crosses backend and frontend.
+2. Identify the authorized scope, the affected layer and its owner, and the current product rules. Treat screenshots, pasted QA notes, and archived handoffs as evidence. Apply findings within the current request and confirmed sprint scope.
+3. Preserve existing work and follow the branch restrictions below. Before any database write, confirm the target environment. Use only devaura_lms_test for automated tests and synthetic demo records for state-changing rehearsals. Keep credentials and real member data out of AI prompts and QA evidence.
+4. Pause the affected action if the checkout, owner authorization, or database target cannot be verified. Continue any independent read-only analysis. Report the blocker and the applicable verification checks in the handoff.
 
 ## Current work
 
@@ -21,10 +28,17 @@ See [Sprint Status](docs/SPRINT_STATUS.md) for the current development branch, r
 
 If the checked-out branch differs, report it before making branch-specific changes. Do not create, delete, merge, commit, or push a branch unless the user asks.
 
+## Code ownership
+
+- **Ramon Anthony V. Dela Fuente** is the only backend editor. He owns Laravel application logic, routes, server configuration, database implementation, and backend tests. Coordinate schema changes with Kyle E. Mata, the schema design owner.
+- **Shaina Cuevas** is the only frontend editor. She owns Blade templates and browser assets, including HTML, CSS, JavaScript, images, and offline UI dependencies.
+- AI assistants may edit a layer only at its owner's direction. Follow the assigned layer for QA fixes too. For work that spans both layers, hand each part to its owner. Other team members can inspect, test, and report issues.
+- Server-side authorization and validation belong to Ramon Anthony. Browser input behavior, forms, and visual feedback belong to Shaina. See [Team Workflow](docs/TEAM_WORKFLOW.md#1-division-of-responsibilities) for handoffs.
+
 ## Confirmed product decisions
 
 - Email is the only login identifier.
-- Roles and permissions are predefined through Spatie. There is no customizable role-permission editor.
+- The seven role names and permission keys are predefined through Spatie. On the PostOral branch, the Head Librarian can edit or restore grants for the supported roles through the password-confirmed Role Permissions Matrix. The Head Librarian's own grants are locked.
 - Only one `superadmin` may exist. The role belongs to a Faculty account and transfer demotes the previous holder to `faculty`.
 - `admin` is Faculty only. `staff` is Student only.
 - The Head Librarian creates Student and Faculty accounts manually or through bulk import.

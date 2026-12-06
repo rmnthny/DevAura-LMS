@@ -8,6 +8,7 @@ use App\Models\LibraryMember;
 use App\Models\User;
 use App\Support\Rbac;
 use Database\Seeders\DatabaseSeeder;
+use Illuminate\Contracts\Mail\Mailer;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
@@ -56,7 +57,6 @@ class MemberManagementTest extends TestCase
         $this->seed(DatabaseSeeder::class);
         $this->head = $this->headLibrarian();
     }
-
 
     public function test_duplicate_reference_number_is_rejected_on_update(): void
     {
@@ -207,12 +207,12 @@ class MemberManagementTest extends TestCase
     public function test_stale_welcome_email_is_discarded_for_an_archived_member(): void
     {
         $member = LibraryMember::factory()->student()->create();
-        $mail = new \App\Mail\WelcomeMemberMail(
+        $mail = new WelcomeMemberMail(
             $member->fullName(), $member->user->email, 'Student', null,
             '••••0000', $member->member_code, 'password',
         );
         $this->actingAs($this->head)->deleteJson(route('api.v1.members.destroy', $member))->assertSuccessful();
-        $mailer = \Mockery::mock(\Illuminate\Contracts\Mail\Mailer::class);
+        $mailer = \Mockery::mock(Mailer::class);
         $mailer->shouldNotReceive('send');
         $this->assertNull($mail->send($mailer));
     }
@@ -244,7 +244,7 @@ class MemberManagementTest extends TestCase
         $this->actingAs($this->head)
             ->getJson(route('api.v1.members.qr-card', $memberA))
             ->assertOk()
-            ->assertJsonStructure(['member_code','qrSvg'])
+            ->assertJsonStructure(['member_code', 'qrSvg'])
             ->assertSee($memberA->member_code);
 
         $this->actingAs($memberA->user)

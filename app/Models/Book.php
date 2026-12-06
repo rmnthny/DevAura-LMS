@@ -19,16 +19,18 @@ use Spatie\Activitylog\Traits\LogsActivity;
 class Book extends Model
 {
     use HasFactory, LogsActivity, SoftDeletes;
-
     use Prunable {
         prune as private pruneRecord;
     }
 
     public const STATUSES = ['Available', 'Borrowed', 'Lost', 'Damaged'];
+
     public const AUDIT_CONDITIONS = ['Available', 'Lost', 'Damaged'];
 
     protected $table = 'book';
+
     protected $primaryKey = 'book_id';
+
     protected $attributes = ['book_status' => 'Available'];
 
     protected static function booted(): void

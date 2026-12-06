@@ -10,8 +10,12 @@ use App\Support\Rbac;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Mail\MailManager;
+use Illuminate\Mail\Transport\ArrayTransport;
 use Illuminate\Support\Facades\Bus;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Facades\Storage;
 use PhpOffice\PhpSpreadsheet\Cell\DataType;
 use PhpOffice\PhpSpreadsheet\IOFactory;
@@ -19,6 +23,10 @@ use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Style\NumberFormat;
 use PhpOffice\PhpSpreadsheet\Writer\Xls;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
+use Symfony\Component\Mailer\Envelope;
+use Symfony\Component\Mailer\Exception\TransportException;
+use Symfony\Component\Mailer\SentMessage;
+use Symfony\Component\Mime\RawMessage;
 use Tests\TestCase;
 
 class BulkImportTest extends TestCase
@@ -66,7 +74,7 @@ class BulkImportTest extends TestCase
         $this->actingAs($this->headLibrarian())->postJson(route('members.import'), [
             'file' => $this->csv('members', "Student,012345678901,Dela Cruz,Juan,M,,juan@example.test\n"
                 ."Faculty,0123456,Reyes,Ana,,science,ana@example.test\n"
-                ."Student,999999999999,Cruz,Pedro,,,skip@example.test", true),
+                .'Student,999999999999,Cruz,Pedro,,,skip@example.test', true),
         ])->assertAccepted()->assertJsonPath('rows', 3);
 
         $student = User::where('email', 'juan@example.test')->sole();
@@ -77,8 +85,7 @@ class BulkImportTest extends TestCase
         $this->assertSame('Science', $faculty->personnel->department->department_name);
         $this->assertMatchesRegularExpression('/^UBNHS-\d{4}-\d{4}$/', $student->user_qr_value);
         $this->assertDatabaseMissing('user_account', ['email' => 'skip@example.test']);
-        Mail::assertQueued(WelcomeMemberMail::class, fn (WelcomeMemberMail $mail) =>
-            $mail->hasTo($student->email) && $mail->maskedReference === '••••••••8901'
+        Mail::assertQueued(WelcomeMemberMail::class, fn (WelcomeMemberMail $mail) => $mail->hasTo($student->email) && $mail->maskedReference === '••••••••8901'
             && $mail->connection === 'member-mail'
             && \Hash::check($mail->temporaryPassword, $student->password_hash));
         Mail::assertQueuedCount(2);
@@ -104,20 +111,20 @@ class BulkImportTest extends TestCase
 
     public function test_welcome_mail_uses_its_own_worker_and_recovers_from_a_transport_failure(): void
     {
-        $transport = new class extends \Illuminate\Mail\Transport\ArrayTransport
+        $transport = new class extends ArrayTransport
         {
             public int $attempts = 0;
 
-            public function send(\Symfony\Component\Mime\RawMessage $message, ?\Symfony\Component\Mailer\Envelope $envelope = null): ?\Symfony\Component\Mailer\SentMessage
+            public function send(RawMessage $message, ?Envelope $envelope = null): ?SentMessage
             {
                 if (++$this->attempts === 1) {
-                    throw new \Symfony\Component\Mailer\Exception\TransportException('SMTP unavailable in test');
+                    throw new TransportException('SMTP unavailable in test');
                 }
 
                 return parent::send($message, $envelope);
             }
         };
-        Mail::swap(new \Illuminate\Mail\MailManager($this->app));
+        Mail::swap(new MailManager($this->app));
         Mail::extend('welcome-test', fn () => $transport);
         config([
             'mail.mailers.smtp' => ['transport' => 'welcome-test'],
@@ -126,12 +133,12 @@ class BulkImportTest extends TestCase
 
         $this->actingAs($this->headLibrarian());
         $file = fn () => $this->csv('members', 'Student,012345678901,Dela Cruz,Juan,M,,retry@example.test');
-        \Illuminate\Support\Facades\DB::beginTransaction();
+        DB::beginTransaction();
         try {
             $this->postJson(route('members.import'), ['file' => $file()])->assertAccepted();
             $this->assertDatabaseHas('jobs', ['queue' => 'welcome-mail']);
         } finally {
-            \Illuminate\Support\Facades\DB::rollBack();
+            DB::rollBack();
         }
         $this->assertDatabaseMissing('user_account', ['email' => 'retry@example.test']);
         $this->assertDatabaseMissing('jobs', ['queue' => 'welcome-mail']);
@@ -140,7 +147,7 @@ class BulkImportTest extends TestCase
         ])->assertAccepted();
         $this->assertDatabaseHas('user_account', ['email' => 'retry@example.test']);
         $this->assertSame(0, $transport->attempts);
-        $job = \Illuminate\Support\Facades\DB::table('jobs')->where('queue', 'welcome-mail')->sole();
+        $job = DB::table('jobs')->where('queue', 'welcome-mail')->sole();
         $this->assertStringNotContainsString('retry@example.test', $job->payload);
 
         $worker = ['connection' => 'member-mail', '--once' => true];
@@ -184,7 +191,7 @@ class BulkImportTest extends TestCase
         $this->assertSame(2, $batch->totalJobs);
         $this->assertSame(3, $batch->options['import_rows']);
         $this->assertSame([], Storage::disk('local')->allFiles());
-        foreach (\Illuminate\Support\Facades\DB::table('jobs')->pluck('payload') as $payload) {
+        foreach (DB::table('jobs')->pluck('payload') as $payload) {
             $this->assertStringNotContainsString('Private title', $payload);
         }
 
@@ -192,12 +199,12 @@ class BulkImportTest extends TestCase
         $this->assertSame(100, Book::where('book_title', 'like', 'Private title %')->count());
         $this->assertSame(1, $batch->fresh()->pendingJobs);
 
-        $job = \Illuminate\Support\Facades\DB::table('jobs')->sole();
+        $job = DB::table('jobs')->sole();
         // Simulate an exhausted attempt, then requeue the same encrypted payload.
         $batch->recordFailedJob(json_decode($job->payload, true, flags: JSON_THROW_ON_ERROR)['uuid'], new \RuntimeException('Test failure'));
-        \Illuminate\Support\Facades\DB::table('jobs')->where('id', $job->id)->delete();
+        DB::table('jobs')->where('id', $job->id)->delete();
         $this->assertCount(1, $batch->fresh()->failedJobIds);
-        \Illuminate\Support\Facades\Queue::connection('database')->pushRaw($job->payload, $job->queue);
+        Queue::connection('database')->pushRaw($job->payload, $job->queue);
         $this->artisan('queue:work', ['connection' => 'database', '--once' => true])->assertSuccessful();
         $this->assertSame(150, Book::where('book_title', 'like', 'Private title %')->count());
         $this->assertTrue($batch->fresh()->finished());

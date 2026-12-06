@@ -21,7 +21,6 @@ class LibraryBrowserWorkflowTest extends TestCase
         $this->seed(DatabaseSeeder::class);
     }
 
-
     public function test_staff_can_view_the_catalog_and_their_schedule_but_cannot_add_or_edit_books(): void
     {
         $staff = LibraryPersonnel::factory()->create();
@@ -63,7 +62,4 @@ class LibraryBrowserWorkflowTest extends TestCase
         $this->get(route('profile.edit'))->assertOk();
         $this->get(route('books.index'))->assertForbidden();
     }
-
-
-
 }

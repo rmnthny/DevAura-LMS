@@ -1,6 +1,6 @@
 # Sprint Archive
 
-These handoffs record earlier development and QA checkpoints. See [Sprint Status](../SPRINT_STATUS.md) for the current branch and team QA.
+These handoffs record earlier development and QA checkpoints. Use [Sprint Status](../SPRINT_STATUS.md) for current branch and QA information, and [AGENTS.md](../../AGENTS.md) for the current VS Code checkout and code ownership rules.
 
 - [November 27 development handoff](ACTIVE_HANDOFF.md)
 - [Sprint 3 public kiosk and attendance monitoring](SPRINT_3_HANDOFF.md)

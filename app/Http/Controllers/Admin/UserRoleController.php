@@ -85,7 +85,8 @@ class UserRoleController extends Controller
         $message = "Head Librarian privilege transferred to {$user->fullName()}. Your account is now Faculty.";
 
         return $request->expectsJson() ? response()->json(['message' => $message])
-            : to_route('profile.edit')->with('status', $message);
+            : to_route($request->user()->can('profile.update') ? 'profile.edit' : Rbac::landingRoute($request->user()))
+                ->with('status', $message);
     }
 
     public function updateStatus(Request $request, User $user, LibraryAlerts $alerts)

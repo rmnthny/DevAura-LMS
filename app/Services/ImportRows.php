@@ -233,6 +233,7 @@ class ImportRows
                 }
                 $rows[] = $values;
             }
+
             return $rows;
         } finally {
             $spreadsheet->disconnectWorksheets();

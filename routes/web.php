@@ -7,6 +7,7 @@ use App\Http\Controllers\Auth\OtpVerificationController;
 use App\Http\Controllers\LibraryImportController;
 use App\Http\Controllers\MemberController;
 use App\Http\Controllers\ProfileController;
+use App\Support\Rbac;
 use Illuminate\Support\Facades\Route;
 
 require __DIR__.'/inventory.php';
@@ -14,9 +15,8 @@ require __DIR__.'/attendance.php';
 require __DIR__.'/circulation.php';
 require __DIR__.'/reporting.php';
 
-Route::get('/', fn () => request()->user()?->cannot('books.view')
-    ? to_route('profile.edit') : to_route('books.index'));
-Route::middleware('guest')->group(function () {
+Route::get('/', fn () => to_route(Rbac::landingRoute(request()->user())));
+Route::middleware(['prevent-back', 'guest'])->group(function () {
     Route::view('/login', 'auth.login')->name('login');
     Route::view('/verify-email', 'auth.verify')->name('otp.form');
 });
@@ -48,7 +48,7 @@ Route::get('/api-csrf', fn () => response()
     ->name('api.csrf');
 
 Route::prefix('api/v1')->name('api.v1.')->group(function () {
-    Route::middleware('guest')->group(function () {
+    Route::middleware(['prevent-back', 'guest'])->group(function () {
         Route::post('/login', [LoginController::class, 'login'])->middleware('throttle:login')->name('login.attempt');
 
         Route::post('/verify-otp', [OtpVerificationController::class, 'verify'])->middleware('throttle:otp-verify')->name('otp.verify');
@@ -59,7 +59,7 @@ Route::prefix('api/v1')->name('api.v1.')->group(function () {
 
     Route::middleware('secure')->group(function () {
         Route::get('/me', [ProfileController::class, 'me'])->middleware('permission:profile.update')->name('me');
-        Route::post('/logout', [LoginController::class, 'logout'])->middleware('permission:profile.update')->name('logout');
+        Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
 
         Route::put('/profile', [ProfileController::class, 'update'])->middleware('permission:profile.update')->name('profile.update');
 

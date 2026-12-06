@@ -5,8 +5,9 @@ namespace App\Jobs;
 use App\Models\Author;
 use App\Models\Genre;
 use App\Models\Publisher;
-use App\Services\ImportedMember;
 use App\Services\BookCatalog;
+use App\Services\ImportedMember;
+use App\Services\ImportRows;
 use App\Services\MemberProfileService;
 use Illuminate\Bus\Batchable;
 use Illuminate\Contracts\Queue\ShouldBeEncrypted;
@@ -17,7 +18,7 @@ use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 
-class ImportLibraryChunk implements ShouldQueue, ShouldBeEncrypted
+class ImportLibraryChunk implements ShouldBeEncrypted, ShouldQueue
 {
     use Batchable, Queueable;
 
@@ -86,15 +87,16 @@ class ImportLibraryChunk implements ShouldQueue, ShouldBeEncrypted
     {
         return "library-import:{$batch}:{$index}";
     }
+
     private function importBooks(array $row, BookCatalog $catalog): int
     {
         $genre = Genre::firstOrCreate(['genre_name' => $row['genre']]);
         $authors = collect($row['authors'])->map(function (string $name) {
-            [$first, $last] = \App\Services\ImportRows::splitAuthor($name);
+            [$first, $last] = ImportRows::splitAuthor($name);
+
             return Author::firstOrCreate(['first_name' => $first, 'last_name' => $last])->getKey();
         })->unique()->values()->all();
-        $publishers = collect($row['publishers'])->map(fn ($name) =>
-            Publisher::firstOrCreate(['publisher_name' => $name])->getKey())->unique()->values()->all();
+        $publishers = collect($row['publishers'])->map(fn ($name) => Publisher::firstOrCreate(['publisher_name' => $name])->getKey())->unique()->values()->all();
 
         return $catalog->createCopies([
             'book_title' => $row['book_title'], 'isbn' => $row['isbn'], 'genre_id' => $genre->getKey(),

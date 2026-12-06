@@ -3,8 +3,8 @@
 **QR Code-Integrated Library Management System** for **Upper Bicutan National High School (UBNHS)**.
 
 Built by **Group 1 — Devaura** (PUP Taguig):
-- **Ramon Anthony V. Dela Fuente** — Lead Backend Developer
-- **Shaina Cuevas** — Frontend Developer
+- **Ramon Anthony V. Dela Fuente** — Sole backend editor. [Backend rules](docs/BACKEND_RULES.md)
+- **Shaina Cuevas** — Sole frontend editor. [Frontend rules](docs/UI_RULES.md)
 - **Kyle E. Mata** — Document Analyst / Database Developer
 - **Kristine P. Salazar** — Project Manager / Quality Assurance
 
@@ -28,16 +28,19 @@ Built by **Group 1 — Devaura** (PUP Taguig):
 ---
 
 ## Local Setup (Laragon 6.0.0)
+
+Open the intended checkout in VS Code. Confirm its repository root, branch, and working tree in the integrated terminal before editing, pulling, or starting localhost. Follow the [repository working agreement](AGENTS.md) and [team workflow](docs/TEAM_WORKFLOW.md).
+
 1. Clone the repository and install dependencies:
    ```bash
-   git clone https://github.com/rmnthny/Devaura-LMS.git
-   cd Devaura-LMS
+   git clone https://github.com/rmnthny/DevAura-LMS.git
+   cd DevAura-LMS
    composer install
    ```
-2. Copy `.env.example` to `.env`, generate the app key, and configure your MySQL database (`devaura_lms`):
+2. For a fresh checkout, copy `.env.example` to `.env`. Initialize the app key and configure your MySQL database (`devaura_lms`):
    ```bash
    cp .env.example .env
-   php artisan key:generate
+   php artisan library:ensure-app-key
    ```
 3. Enable the PHP MySQL, GD, and Zip extensions. Run the migrations and seed the library settings:
    ```bash
@@ -49,6 +52,8 @@ Built by **Group 1 — Devaura** (PUP Taguig):
    composer dev
    ```
 
+Rerunning `composer setup` keeps the existing app key. Rerunning `php artisan db:seed` keeps saved grants for editable roles. Use the Role Permissions Matrix to reset their grants to defaults.
+
 On this Laragon setup, start its MySQL instance on port 3307 before running composer dev. The dev command checks the configured database first. Run `php artisan library:check-database` to check the connection on its own.
 
 ### Local services
@@ -59,6 +64,8 @@ On this Laragon setup, start its MySQL instance on port 3307 before running comp
 | Public attendance kiosk | `http://127.0.0.1:8001/kiosk` |
 | Web servers and queue workers | `composer dev` |
 | Due and overdue reminder scheduler | `php artisan schedule:work` in a separate terminal |
+
+The table shows the default two-port setup. For the PostOral single-port Laragon setup, set `APP_URL=http://localhost:8000` and `KIOSK_URL=http://kiosk.localhost:8000`, then run `php artisan serve --host=127.0.0.1 --port=8000 --tries=1`. Open the kiosk at `http://kiosk.localhost:8000/kiosk` in its dedicated browser profile. The defense walkthrough and PHPUnit configuration use the two-port setup.
 
 Set `DB_PORT` to the port used by your MySQL instance. The example configuration uses 3306. The team's Laragon setup uses 3307. Configure mail in your local environment. Use synthetic recipients for SMTP QA.
 

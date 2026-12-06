@@ -1,14 +1,15 @@
 <?php
 
-use Illuminate\Foundation\Application;
-use Illuminate\Foundation\Configuration\Exceptions;
-use Illuminate\Foundation\Configuration\Middleware;
-use Illuminate\Http\Request;
 use App\Http\Middleware\EnsureAccountIsActive;
 use App\Http\Middleware\KioskOnly;
 use App\Http\Middleware\PreventBackHistory;
 use App\Http\Middleware\RequireHttps;
+use App\Support\Rbac;
 use Illuminate\Auth\AuthenticationException;
+use Illuminate\Foundation\Application;
+use Illuminate\Foundation\Configuration\Exceptions;
+use Illuminate\Foundation\Configuration\Middleware;
+use Illuminate\Http\Request;
 use Spatie\Permission\Middleware\PermissionMiddleware;
 use Spatie\Permission\Middleware\RoleMiddleware;
 use Spatie\Permission\Middleware\RoleOrPermissionMiddleware;
@@ -24,7 +25,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->prepend(RequireHttps::class);
         $middleware->append(KioskOnly::class);
         $middleware->redirectGuestsTo(fn () => route('login'));
-        $middleware->redirectUsersTo(fn () => route('books.index'));
+        $middleware->redirectUsersTo(fn (Request $request) => route(Rbac::landingRoute($request->user())));
         $middleware->alias([
             'role' => RoleMiddleware::class,
             'permission' => PermissionMiddleware::class,

@@ -7,6 +7,7 @@
   - **Shaina Cuevas** — Frontend Developer (`resources/views/`, Bootstrap 5 offline assets in `public/vendor/`, mobile-responsive grids/cards/forms)
   - **Kyle E. Mata** — Document Analyst / Database Developer (Normalized MySQL 8.4+ schema `devaura_lms` & migrations)
   - **Kristine P. Salazar** — Project Manager / QA (Notion sprint board, UI/UX & QA review: RBAC, CSRF, XSS, SQLi, responsiveness)
+- **Editing authority:** Ramon Anthony V. Dela Fuente alone edits backend code, server configuration, migrations, and backend tests. Shaina Cuevas alone edits Blade templates and browser assets. Kyle owns schema design and reviews schema changes. Kristine owns QA tracking and sign-off. See [Team Workflow](TEAM_WORKFLOW.md#1-division-of-responsibilities) for handoffs.
 - **Current Target:** Localhost prototype on Laragon 6.0.0 (`http://localhost:8000`) for December 1, 2026 defense.
 - **Legacy Reference Repo:** `https://github.com/rmnthny/library-management-system` (previous Information Management subject project, usable as functional/domain reference).
 - **Next Phase:** Cloud deployment on Hostinger (restricting admin functions to the school network while allowing external student access).
@@ -19,7 +20,9 @@
 - **Project Management & Testing:** Notion (sprint tracking), Postman (API/HTTP endpoint testing), PHPUnit (`php artisan test`)
 
 ## 3. Roles, Permissions & Security Standards
-We use **7 predefined roles** in `spatie/laravel-permission` (fixed privileges per role aligned with the Use Case Diagrams) enforced in controllers, route middleware, and Blade `@can` directives:
+The app uses **7 predefined roles** in `spatie/laravel-permission`. The defaults below reflect the Use Case Diagrams. On the PostOral branch, the Head Librarian can update or reset the supported roles' grants using the existing permission keys after confirming their password. The Head Librarian's own grants are locked. Route middleware and controllers enforce access. Blade uses the grants to display available actions.
+
+The default roles are:
 1. `superadmin` (Head Librarian) — Single active superadmin (a Faculty teacher with a subject Department). Full access; promotes Faculty → `admin`, Student → `staff`, or `maintenance` (with strict password confirmation); can transfer `superadmin` to another Faculty member (reverting to `faculty`); runs batched CSV/Excel bulk imports; views audit trail and archives.
 2. `admin` (Assigned Teacher — Faculty only) — Can add and edit books, edit members, assign or revoke the Staff role for Students with password confirmation, and manage Staff schedules.
 3. `staff` (Student Staff — Student only) — Handles attendance monitoring, borrowing/returning, book inventory & QR, and catalog lookup. Cannot manage/archive members, delete books/personnel, view audit trail, or change roles.
@@ -54,7 +57,8 @@ We use **7 predefined roles** in `spatie/laravel-permission` (fixed privileges p
 ## 6. Git, Boundaries & Testing Workflow
 
 See [Sprint Status](SPRINT_STATUS.md) for the published release and Sprint 5 development scope. Inventory sessions, approvals, and repair scheduling remain deferred.
-- **Respect Role Boundaries:** Follow the [UI rules](UI_RULES.md) and [backend rules](BACKEND_RULES.md). Coordinate schema work with the database owner.
+- **Verify the VS Code checkout:** Use the repository folder open in VS Code for edits, Git operations, and local testing. Confirm the root, branch, and working tree first. When checking localhost, verify the server uses that checkout.
+- **Respect code ownership:** Follow the [backend rules](BACKEND_RULES.md) for Ramon Anthony's assignments and the [frontend rules](UI_RULES.md) for Shaina's assignments. Split cross-layer changes between the two owners.
 - **Branching:** Keep `main` clean. Build each task on a short-lived branch (e.g., `feat/anthony-sprint-1-rbac`) and merge to `main` after QA.
 - **Secrets:** Never commit `.env`, database passwords, mail/SMTP credentials, or private keys — keep all sensitive files in `.gitignore`.
 - **Testing Gate:** Every sprint task must pass `php artisan test` (RBAC, core logic, edge cases) and **Postman** endpoint verification (`GET`, `POST`, `PUT/PATCH`, `DELETE`, status codes 200/201/403/422) before Kristine's QA sign-off.

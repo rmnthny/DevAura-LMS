@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Models\Activity;
 use App\Models\User;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
@@ -13,7 +14,7 @@ class AppServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
-        config(['activitylog.activity_model' => \App\Models\Activity::class]);
+        config(['activitylog.activity_model' => Activity::class]);
     }
 
     public function boot(): void

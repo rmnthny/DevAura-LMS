@@ -78,6 +78,10 @@ class ArchiveBin
                 if ($record instanceof LibraryMember) {
                     $user = $record->user()->withTrashed()->firstOrFail();
                     $this->guardPersonnelAccount($actor, $user);
+                } elseif ($record->user()->withTrashed()->lockForUpdate()->firstOrFail()->hasRole(Rbac::STUDENT)) {
+                    throw ValidationException::withMessages([
+                        'personnel' => 'This account is currently a Student. Use Role Assignments to reassign Staff and reactivate the personnel profile.',
+                    ]);
                 }
                 $entry = Activity::where('log_name', 'archive')->forSubject($record)
                     ->where('event', 'archived')->latest('id')->first();
@@ -97,7 +101,7 @@ class ArchiveBin
             activity('archive')->causedBy($actor)->performedOn($record)->event('restored')->log('Restored an archived record');
 
             return $record;
-        });
+        }, 3);
     }
 
     public function purgeMember(User $actor, int $id): void

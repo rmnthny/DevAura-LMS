@@ -7,8 +7,8 @@ use App\Models\Department;
 use App\Models\LibraryMember;
 use App\Models\User;
 use App\Services\LibraryAlerts;
-use App\Support\Rbac;
 use App\Support\MemberFieldRules;
+use App\Support\Rbac;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
@@ -88,7 +88,7 @@ class ProfileController extends Controller
             : to_route('profile.edit')->with('status', 'Personal information updated.');
     }
 
-    private function hasSubjectDepartment(\App\Models\User $user): bool
+    private function hasSubjectDepartment(User $user): bool
     {
         return $user->member?->member_role === LibraryMember::ROLE_FACULTY
             || $user->hasAnyRole([Rbac::FACULTY, Rbac::ADMIN, Rbac::SUPERADMIN]);
