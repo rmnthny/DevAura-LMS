@@ -1,7 +1,7 @@
 
 @extends('layouts.library')
 
-@section('title', $book->exists ? 'Edit book copy' : 'Add book copy')
+@section('title', $book->exists ? 'Edit Book' : 'Add Book')
 
 @push('styles')
     <link rel="stylesheet" href="{{ asset('css/modules/book-form.css') }}">
@@ -82,7 +82,7 @@
         action="{{ $isEditing
             ? route('books.update', $book)
             : route('books.store') }}"
-        class="book-editor"
+        class="book-editor" data-confirm="{{ $isEditing ? 'Update this book?' : 'Register this book and its copies?' }}"
     >
         @csrf
 
@@ -138,14 +138,14 @@
                             class="form-control @error('isbn') is-invalid @enderror"
                             id="isbn"
                             name="isbn"
-                            maxlength="17"
+                            oninput="this.setCustomValidity(this.value.trim() &amp;&amp; !/^(?:[0-9]{13}|[0-9]{9}[0-9X])$/i.test(this.value.replace(/[\s-]/g, '')) ? 'Enter a valid ISBN-10 or ISBN-13.' : '')"
                             placeholder="978-971-011-123-4"
                             value="{{ old('isbn', $book->isbn) }}"
                             aria-describedby="book-isbn-help"
                         >
 
                         <div class="form-text" id="book-isbn-help">
-                            Optional · 10 or 13 digits; hyphens allowed.
+                            Optional. Enter ISBN-10 or ISBN-13, with or without hyphens. ISBN-10 may end in X.
                         </div>
 
                         @error('isbn')
@@ -191,7 +191,7 @@
                         @enderror
                     </div>
 
-                    <!-- STATUS -->
+                    @if ($isEditing)
 
                     <div class="book-editor-field">
                         <label class="form-label" for="book_status">
@@ -220,6 +220,7 @@
                         @enderror
                     </div>
 
+                    @endif
                     <!-- PUBLICATION DATE -->
 
                     <div class="book-editor-field">
@@ -230,7 +231,7 @@
                         <input
                             class="form-control @error('date_published') is-invalid @enderror"
                             id="date_published"
-                            type="date"
+                            type="date" max="{{ \App\Support\LibraryClock::date() }}"
                             name="date_published"
                             value="{{ old('date_published', $book->date_published?->format('Y-m-d')) }}"
                         >
@@ -252,10 +253,8 @@
                             <input
                                 class="form-control @error('copies') is-invalid @enderror"
                                 id="copies"
-                                type="number"
+                                type="text" inputmode="numeric" pattern="(?:[1-9]|[1-4][0-9]|50)" maxlength="2" title="Enter a whole number from 1 to 50."
                                 name="copies"
-                                min="1"
-                                max="50"
                                 value="{{ old('copies', 1) }}"
                                 required
                             >
@@ -290,7 +289,9 @@
                         </a>
                     </div>
 
-                    <div class="book-editor-options" role="group"
+                    <label for="search-authors" class="form-label">Find authors</label>
+                    <input type="search" id="search-authors" class="form-control mb-2" data-options-filter="authors-options">
+                    <div class="book-editor-options" id="authors-options" role="group"
                          aria-label="Select authors">
 
                         @forelse($authors as $author)
@@ -345,7 +346,9 @@
                         </a>
                     </div>
 
-                    <div class="book-editor-options" role="group"
+                    <label for="search-publishers" class="form-label">Find publishers</label>
+                    <input type="search" id="search-publishers" class="form-control mb-2" data-options-filter="publishers-options">
+                    <div class="book-editor-options" id="publishers-options" role="group"
                          aria-label="Select publishers">
 
                         @forelse($publishers as $publisher)
@@ -403,7 +406,7 @@
 
                 <button type="submit" class="btn btn-primary">
                     <i class="bi bi-check-lg" aria-hidden="true"></i>
-                    {{ $isEditing ? 'Save changes' : 'Save book copy' }}
+                    {{ $isEditing ? 'Update Book' : 'Register Book' }}
                 </button>
             </div>
         </div>
@@ -412,3 +415,15 @@
 </section>
 
 @endsection
+
+@push('scripts')
+<script>
+    document.querySelectorAll('[data-options-filter]').forEach(input => {
+        const options = document.getElementById(input.dataset.optionsFilter).querySelectorAll('label');
+        input.addEventListener('input', () => {
+            const query = input.value.trim().toLocaleLowerCase();
+            options.forEach(option => option.toggleAttribute('hidden', !option.textContent.toLocaleLowerCase().includes(query)));
+        });
+    });
+</script>
+@endpush

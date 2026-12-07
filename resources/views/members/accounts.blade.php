@@ -313,12 +313,12 @@
                                                     name="role"
                                                     class="form-select"
                                                 >
-                                                    <option value="{{ $faculty ? 'faculty' : 'student' }}">
+                                                    <option value="{{ $faculty ? 'faculty' : 'student' }}" @selected($account->hasRole($faculty ? 'faculty' : 'student'))>
                                                         {{ $account->member->member_role }}
                                                     </option>
 
                                                     @if(!$faculty || $account->personnel?->department_id)
-                                                        <option value="{{ $faculty ? 'admin' : 'staff' }}">
+                                                        <option value="{{ $faculty ? 'admin' : 'staff' }}" @selected($account->hasRole($faculty ? 'admin' : 'staff'))>
                                                             {{ $faculty ? 'Admin' : 'Staff' }}
                                                         </option>
                                                     @endif

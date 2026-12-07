@@ -24,8 +24,6 @@
     <script src="{{ asset('js/public-about.js') }}" defer></script>
     @endif
 </head>
-@stack('scripts')
-</body>
 <body class="public-site">
     @php
         $isPreview = $preview ?? false;

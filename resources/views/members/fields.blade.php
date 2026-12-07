@@ -8,11 +8,13 @@
                 <option @selected(old('member_role', $member?->member_role) === $role)>{{ $role }}</option>
             @endforeach
         </select>
+        @error('member_role') <small class="text-danger" role="alert">{{ $message }}</small> @enderror
     </div>
     <div class="col-sm-6">
         <label class="form-label" id="reference-label" for="reference_number">LRN</label>
         <input class="form-control" id="reference_number" name="reference_number" inputmode="numeric" pattern="[0-9]{7}|[0-9]{12}" maxlength="12" aria-describedby="reference-help" value="{{ old('reference_number', $member?->reference_number) }}" required>
         <div id="reference-help" class="form-text">Enter exactly 12 digits.</div>
+        @error('reference_number') <small class="text-danger" role="alert">{{ $message }}</small> @enderror
     </div>
     <div class="col-12" id="faculty-department">
         <label class="form-label" for="department_id">Subject department</label>
@@ -22,6 +24,7 @@
                 <option value="{{ $department->getKey() }}" @selected(old('department_id', $member?->department_id) == $department->getKey())>{{ $department->department_name }}</option>
             @endforeach
         </select>
+        @error('department_id') <small class="text-danger" role="alert">{{ $message }}</small> @enderror
     </div>
     </div>
 </fieldset>
@@ -33,6 +36,7 @@
         <label class="form-label" for="email">Email</label>
         <input class="form-control" type="email" name="email" id="email" maxlength="254" autocomplete="email"
                pattern="{{ \App\Support\MemberFieldRules::EMAIL_PATTERN }}" placeholder="name@example.com" value="{{ old('email', $member?->user?->email) }}" required>
+        @error('email') <small class="text-danger" role="alert">{{ $message }}</small> @enderror
     </div>
     </div>
 </fieldset>

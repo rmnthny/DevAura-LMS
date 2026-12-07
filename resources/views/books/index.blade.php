@@ -30,6 +30,8 @@
 
     $canManage = auth()->user()?->can('books.manage');
 
+    $memberLookup = in_array('Unavailable', $statuses, true);
+
     $hasFilters = collect($filters ?? [])
 
         ->filter(fn ($v) => $v !== null && $v !== '')
@@ -78,7 +80,7 @@
 
                 <i class="bi bi-plus-lg" aria-hidden="true"></i>
 
-                Add book copy
+                Add Book
 
             </a>
 
@@ -466,13 +468,13 @@
 
                             of {{ $books->total() }}
 
-                            book {{ $books->total() === 1 ? 'copy' : 'copies' }}.
+                            {{ $memberLookup ? Str::plural('book entry', $books->total()) : Str::plural('book copy', $books->total()) }}.
 
                         </p>
 
                     @else
 
-                        <p>No matching book copies.</p>
+                        <p>No matching {{ $memberLookup ? 'book entries' : 'book copies' }}.</p>
 
                     @endif
 
@@ -560,7 +562,7 @@
 
                         <th scope="col">Status</th>
 
-                        <th scope="col">Copies</th>
+                        @unless($memberLookup)<th scope="col">Copies</th>@endunless
 
                         @if($hasActions)
 
@@ -665,7 +667,7 @@
                                             </small>
                                         @endcan
 
-                                        @if($book->authors->isNotEmpty())
+                                        @if(!$memberLookup && $book->authors->isNotEmpty())
 
                                             <small class="books-record-author">
 
@@ -713,7 +715,7 @@
 
                             </td>
 
-                            <!-- Copy count -->
+                            @unless($memberLookup)
 
                             <td>
 
@@ -721,6 +723,7 @@
 
                             </td>
 
+                            @endunless
                             <!-- Row actions -->
 
                             @if($hasActions)
@@ -755,7 +758,7 @@
 
                                                 class="btn btn-sm btn-outline-secondary"
 
-                                                href="{{ route('books.label', $book) }}"
+                                                href="{{ route('books.label', $book) }}" data-qr-preview="{{ route('books.png', $book) }}" data-copy-title="{{ $book->book_title }}" data-copy-code="{{ $book->book_qr_value }}"
 
                                             >
 
@@ -777,7 +780,7 @@
 
                                                 action="{{ route('books.destroy', $book) }}"
 
-                                                onsubmit="return confirm('Archive this book copy?')"
+                                                data-confirm="Archive {{ $book->book_title }} ({{ $book->book_qr_value }})?"
 
                                             >
 
@@ -817,7 +820,7 @@
 
                         <tr>
 
-                            <td colspan="{{ 5 + ($hasActions ? 1 : 0) + ($canPrintQr ? 1 : 0) + ($canManage ? 1 : 0) }}">
+                            <td colspan="{{ ($memberLookup ? 4 : 5) + ($hasActions ? 1 : 0) + ($canPrintQr ? 1 : 0) + ($canManage ? 1 : 0) }}">
 
                                 <div class="books-empty-state">
 
@@ -1012,3 +1015,17 @@
 @endif
 
 @endpush
+
+@can('books.qr')
+@push('scripts')
+<dialog id="qr-preview" aria-labelledby="qr-preview-title" class="rounded border p-3 bg-body text-body">
+    <form method="dialog"><button class="btn btn-sm btn-outline-secondary float-end">Close</button></form>
+    <h2 id="qr-preview-title" class="h5 me-5"></h2>
+    <img width="180" height="180" alt="Book copy QR code">
+    <p class="font-monospace"></p>
+    <a class="btn btn-primary">Open print label</a>
+    <a class="btn btn-outline-primary" download>Download PNG</a>
+</dialog>
+<script src="{{ asset('js/book-qr-preview.js') }}"></script>
+@endpush
+@endcan

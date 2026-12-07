@@ -213,6 +213,7 @@
 
                                             <form
                                                 method="POST"
+                                                data-confirm="Restore {{ $label }}?"
                                                 action="{{ route('archive.restore', [
                                                     $section,
                                                     $record->getKey()

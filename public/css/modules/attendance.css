@@ -72,3 +72,14 @@ html[data-theme="dark"] .attendance-count-panel strong{color:var(--ws-heading)}
 @media(max-width:52rem){.attendance-overview{grid-template-columns:1fr}.attendance-kiosk-content{grid-template-columns:minmax(0,1fr) 9rem}.attendance-filter-actions{grid-column:auto}}
 @media(max-width:47.99rem){.attendance-heading,.attendance-records-heading{align-items:flex-start}.attendance-heading-icon{height:2.8rem;width:2.8rem}.attendance-overview-card,.attendance-records{padding:.9rem}.attendance-kiosk-content{grid-template-columns:1fr}.attendance-overview-footer,.attendance-duty-form{width:100%}.attendance-overview-footer .attendance-button,.attendance-duty-form .attendance-button{width:100%}.attendance-filters{grid-template-columns:1fr}.attendance-filter-actions .btn{flex:1}.attendance-summary-action span{display:none}.attendance-assist-summary,.attendance-assist-body{padding:.9rem}}
 @media(prefers-reduced-motion:reduce){.attendance-page *{transition:none!important;animation:none!important}}
+
+.attendance-assist-body .attendance-visitor-form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+    align-items: end;
+    gap: .75rem;
+    margin-block: 1rem;
+}
+.attendance-visitor-form label { min-width: 0; }
+.attendance-visitor-form button { justify-self: start; }
+#attendance-records-title { scroll-margin-block-start: 5rem; }

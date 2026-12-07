@@ -208,6 +208,7 @@
                     Sign In
                 </button>
 
+            <p id="login-progress" role="status" aria-live="polite"></p>
             </form>
 
             <!-- SUPPORT INFORMATION -->
@@ -265,13 +266,26 @@
         // Prevent duplicate form submissions.
         if (loginForm && loginButton) {
             loginForm.addEventListener('submit', () => {
+                try { sessionStorage.setItem('library-sign-in', 'pending'); } catch {}
+                document.getElementById('login-progress').textContent = 'Signing in…';
                 loginButton.disabled = true;
                 loginButton.setAttribute('aria-busy', 'true');
                 loginButton.textContent = 'Signing in...';
             });
 
             // Re-enable the submit button when restored from back/forward cache.
-            window.addEventListener('pageshow', () => {
+            window.addEventListener('pagehide', () => {
+                password.value = '';
+                password.type = 'password';
+            });
+            window.addEventListener('pageshow', event => {
+                try { sessionStorage.removeItem('library-sign-in'); } catch {}
+                if (event.persisted) {
+                    password.value = '';
+                    password.type = 'password';
+                    location.reload();
+                    return;
+                }
                 loginButton.disabled = false;
                 loginButton.removeAttribute('aria-busy');
                 loginButton.textContent = 'Sign In';

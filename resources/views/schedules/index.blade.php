@@ -78,7 +78,7 @@
             @else
                 <form method="POST"
                       action="{{ route('schedules.store') }}"
-                      class="schedules-create-form">
+                      class="schedules-create-form" data-confirm="Add this duty schedule?">
 
                     @csrf
 
@@ -240,15 +240,7 @@
                             <strong>{{ $schedule->period->period_name }}</strong>
                         </div>
 
-                        @if($canEditThisSchedule)
-                            <a class="schedules-manage-link"
-                               href="#schedule-edit-{{ $loop->index }}"
-                               data-schedule-open="{{ $loop->index }}"
-                               aria-label="Manage schedule for {{ $schedule->personnel->fullName() }}">
-                                <i class="bi bi-pencil" aria-hidden="true"></i>
-                                Manage
-                            </a>
-                        @endif
+
 
                     </div>
 
@@ -267,7 +259,7 @@
 
                                 <form method="POST"
                                       action="{{ route('schedules.update', $key) }}"
-                                      class="schedules-edit-form">
+                                      class="schedules-edit-form" data-confirm="Update this duty schedule?">
 
                                     @csrf
                                     @method('PUT')
@@ -279,7 +271,7 @@
                                     <div class="schedules-edit-actions">
                                         <button type="submit"
                                                 class="btn btn-primary">
-                                            Save changes
+                                            Update Schedule
                                         </button>
                                     </div>
                                 </form>
@@ -344,33 +336,3 @@
     </section>
 </section>
 @endsection
-
-@push('scripts')
-<script>
-(() => {
-    "use strict";
-
-    document.querySelectorAll("[data-schedule-open]").forEach(link => {
-        link.addEventListener("click", event => {
-            const id = link.getAttribute("href")?.slice(1);
-            const details = id ? document.getElementById(id) : null;
-
-            if (!details) return;
-
-            event.preventDefault();
-
-            details.open = true;
-
-            details.scrollIntoView({
-                behavior: window.matchMedia(
-                    "(prefers-reduced-motion: reduce)"
-                ).matches ? "instant" : "smooth",
-                block: "nearest"
-            });
-
-            details.querySelector("summary")?.focus();
-        });
-    });
-})();
-</script>
-@endpush

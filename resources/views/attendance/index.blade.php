@@ -165,14 +165,14 @@
             </span>
         </div>
 
-        <form class="attendance-filters" method="GET" action="{{ route('attendance.index') }}">
+        <form class="attendance-filters" method="GET" action="{{ route('attendance.index') }}#attendance-records-title">
             <div class="attendance-filter-field">
                 <label for="attendance-date">From</label>
-                <input id="attendance-date" type="date" class="form-control" name="date" value="{{ $date }}">
+                <input oninput="document.getElementById('attendance-through').min = this.value" id="attendance-date" type="date" class="form-control" name="date" value="{{ $date }}">
             </div>
             <div class="attendance-filter-field">
                 <label for="attendance-through">Through</label>
-                <input id="attendance-through" type="date" class="form-control" name="through" value="{{ $filters['through'] ?? '' }}">
+                <input min="{{ $date }}" id="attendance-through" type="date" class="form-control" name="through" value="{{ $filters['through'] ?? '' }}">
             </div>
             <div class="attendance-filter-field">
                 <label for="attendance-role">Role</label>

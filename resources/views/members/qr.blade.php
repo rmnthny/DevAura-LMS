@@ -28,7 +28,9 @@
 
 <section class="member-pass-page">
 
-    <!-- PAGE HEADER -->
+    @can('members.manage')
+        <a class="btn btn-outline-primary d-print-none" href="{{ route('members.index') }}">Back to Member Directory</a>
+    @endcan
 
     <header class="member-pass-page-header d-print-none">
         <div class="member-pass-heading">

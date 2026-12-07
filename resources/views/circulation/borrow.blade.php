@@ -329,3 +329,7 @@
     </div>
 </div>
 @endsection
+
+@push('scripts')
+    <script src="{{ asset('js/borrowing-search.js') }}"></script>
+@endpush

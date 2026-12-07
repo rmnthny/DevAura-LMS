@@ -430,3 +430,5 @@ html[data-theme="dark"] .book-editor-manage-link {
         box-shadow: none !important;
     }
 }
+
+.book-editor-option[hidden] { display: none; }

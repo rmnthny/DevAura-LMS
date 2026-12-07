@@ -14,25 +14,26 @@
         </form>
     @endcan
     @forelse ($records as $item)
-        <article class="card card-body mb-2">
+        <details class="card p-3 mb-2">
+            <summary>{{ implode(' · ', array_filter($item->only(array_keys($fields)))) }}</summary>
+            <div class="mt-3">
             @can('books.update')
-                <form method="post" action="{{ route('catalog.update', [$lookup, $item]) }}">
+                <form method="post" data-confirm="Update this catalog entry?" action="{{ route('catalog.update', [$lookup, $item]) }}">
                     @csrf
                     @method('PUT')
                     @include('books.lookup-fields', ['prefix' => 'existing-'.$item->getKey()])
-                    <div><button class="btn btn-sm btn-outline-primary mt-2">Save</button></div>
+                    <div><button class="btn btn-sm btn-outline-primary mt-2">Update {{ rtrim($lookup, 's') }}</button></div>
                 </form>
-            @else
-                <p class="mb-0">{{ implode(' · ', array_filter($item->only(array_keys($fields)))) }}</p>
             @endcan
             @can('books.delete')
-                <form method="post" action="{{ route('catalog.destroy', [$lookup, $item]) }}" onsubmit="return confirm('Delete this catalog entry?')">
+                <form method="post" action="{{ route('catalog.destroy', [$lookup, $item]) }}" data-confirm="Delete this catalog entry?">
                     @csrf
                     @method('DELETE')
                     <button class="btn btn-sm btn-outline-danger mt-2">Delete</button>
                 </form>
             @endcan
-        </article>
+        </div>
+        </details>
     @empty
         <p>No matching {{ $lookup }}.</p>
     @endforelse

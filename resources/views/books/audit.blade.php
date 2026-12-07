@@ -119,6 +119,9 @@
                                 class="form-control"
                                 id="book_qr_value"
                                 name="book_qr_value"
+                                oninput="this.value = this.value.trim().toUpperCase()"
+                                pattern="BK-[A-Z0-9]{4}-[A-Z0-9]{2}|[A-F0-9]{8}-(?:[A-F0-9]{4}-){3}[A-F0-9]{12}"
+                                title="Enter BK-XXXX-XX or an existing book UUID."
                                 maxlength="50"
                                 value="{{ old('book_qr_value') }}"
                                 placeholder="e.g. BK-XXXX-XX"
@@ -192,11 +195,11 @@
             <header class="inventory-history-header">
                 <div class="inventory-card-heading">
                     <h2 id="inventory-history-title">
-                        Recent inventory checks
+                        Recent inventory activity
                     </h2>
 
                     <p>
-                        Latest recorded book condition checks.
+                        Physical checks and condition changes recorded in Book Management.
                     </p>
                 </div>
             </header>
@@ -240,6 +243,7 @@
                                         {{ $log->subject?->book_title ?? 'Book copy' }}
                                     </strong>
 
+                                    <small>{{ $log->event === 'catalog_condition_updated' ? 'Book Management update' : 'Physical inventory check' }}</small>
                                     <code class="inventory-book-code">
                                         {{ $log->properties->get('book_qr_value') }}
                                     </code>
@@ -268,7 +272,9 @@
                                 </td>
 
                                 <td class="inventory-date">
-                                    {{ $log->created_at?->diffForHumans() }}
+                                    @if ($log->occurred_at)
+                                        <time datetime="{{ $log->occurred_at }}">{{ (new DateTimeImmutable($log->occurred_at))->format('M j, Y · g:i A') }} PHT</time>
+                                    @endif
                                 </td>
                             </tr>
 

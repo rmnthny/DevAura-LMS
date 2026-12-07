@@ -10,9 +10,10 @@
             <input class="form-control" id="{{ $field }}" name="{{ $field }}" value="{{ old($field, $profile?->getAttribute($field)) }}"
                    maxlength="50" pattern="{{ \App\Support\MemberFieldRules::NAME_PATTERN }}" title="Use letters and spaces only."
                    autocomplete="{{ $field === 'last_name' ? 'family-name' : 'given-name' }}"
-                   @if ($showNameExample ?? false) placeholder="{{ $field === 'last_name' ? 'Dela Cruz' : 'Juan' }}" aria-describedby="name-example" @endif
+                   placeholder="{{ $field === 'last_name' ? 'Dela Cruz' : 'Juan' }}" @if ($showNameExample ?? false) aria-describedby="name-example" @endif
                    oninput="this.value = this.value.replace(/[^\p{L}\p{M} ]/gu, '')"
                    onblur="this.value = this.value.trim().replace(/ +/g, ' ')" required>
         @endif
+        @error($field) <small class="text-danger" role="alert">{{ $message }}</small> @enderror
     </div>
 @endforeach

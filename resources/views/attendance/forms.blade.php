@@ -30,11 +30,15 @@
                     type="text"
                     class="form-control"
                     name="identifier"
+                    oninput="this.value = this.value.trim().toUpperCase()"
+                    pattern="[0-9]{7}|[0-9]{12}|UBNHS-[0-9]{4}-[0-9]{4,}|[A-F0-9]{8}-(?:[A-F0-9]{4}-){3}[A-F0-9]{12}"
+                    title="Enter a student LRN, employee number, or registered member QR value."
                     maxlength="50"
                     autocomplete="off"
                     placeholder="Scan QR code or enter reference ID"
                     required
                 >
+                @error('identifier') <span class="text-danger small d-block" role="alert">{{ $message }}</span> @enderror
             </div>
 
             <div class="d-flex gap-2 mt-auto attendance-member-actions">
@@ -66,7 +70,7 @@
             <h2 class="h5">Walk-in visitor</h2>
 
             <!-- VISITOR TIME IN -->
-            <details class="attendance-visitor-details">
+            <details class="attendance-visitor-details" @if($errors->any() && old('type') === 'visitor' && old('action') === 'in') open @endif>
                 <summary>
                     <span>Time In</span>
                 </summary>
@@ -86,32 +90,35 @@
                         Last name
                         <input
                             id="visitor-last-name"
-                            name="last_name"
+                            name="last_name" pattern="{{ \App\Support\MemberFieldRules::NAME_PATTERN }}"
                             class="form-control"
                             maxlength="50"
                             required
                         >
+                        @error('last_name') <span class="text-danger small d-block" role="alert">{{ $message }}</span> @enderror
                     </label>
 
                     <label for="visitor-first-name">
                         First name
                         <input
                             id="visitor-first-name"
-                            name="first_name"
+                            name="first_name" pattern="{{ \App\Support\MemberFieldRules::NAME_PATTERN }}"
                             class="form-control"
                             maxlength="50"
                             required
                         >
+                        @error('first_name') <span class="text-danger small d-block" role="alert">{{ $message }}</span> @enderror
                     </label>
 
                     <label for="visitor-middle-initial">
                         Middle initial
                         <input
                             id="visitor-middle-initial"
-                            name="middle_initial"
+                            name="middle_initial" pattern="{{ \App\Support\MemberFieldRules::INITIAL_PATTERN }}"
                             class="form-control"
                             maxlength="5"
                         >
+                        @error('middle_initial') <span class="text-danger small d-block" role="alert">{{ $message }}</span> @enderror
                     </label>
 
                     <label for="visitor-checkin-email">
@@ -136,6 +143,7 @@
                             maxlength="255"
                             required
                         >
+                        @error('visit_purpose') <span class="text-danger small d-block" role="alert">{{ $message }}</span> @enderror
                     </label>
 
                     <div class="attendance-visitor-submit">
@@ -150,7 +158,7 @@
             </details>
 
             <!-- VISITOR TIME OUT -->
-            <details class="attendance-visitor-details mt-2">
+            <details class="attendance-visitor-details mt-2" @if($errors->any() && old('type') === 'visitor' && old('action') === 'out') open @endif>
                 <summary>
                     <span>Time Out</span>
                 </summary>

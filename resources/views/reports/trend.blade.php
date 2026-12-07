@@ -142,7 +142,24 @@
 
     <!-- HORIZONTAL CHART -->
 
-    <div class="dashboard-chart-body">
+    @if ($heading === 'Attendance' && count($trend))
+        @php
+            $points = [];
+            foreach (array_values($trend) as $index => $day) {
+                $points[] = [30 + 360 * $index / max(1, count($trend) - 1), 82 - 60 * $day['visits'] / $scale, $day];
+            }
+        @endphp
+        <svg viewBox="0 0 420 110" width="100%" role="img" aria-label="Daily visits over seven days">
+            <polyline fill="none" stroke="currentColor" stroke-width="2"
+                points="{{ implode(' ', array_map(fn ($p) => $p[0].','.$p[1], $points)) }}" />
+            @foreach ($points as [$x, $y, $day])
+                <circle cx="{{ $x }}" cy="{{ $y }}" r="3" fill="currentColor" />
+                <text x="{{ $x }}" y="{{ $y - 8 }}" text-anchor="middle" fill="currentColor" font-size="12">{{ $day['visits'] }}</text>
+                <text x="{{ $x }}" y="104" text-anchor="middle" fill="currentColor" font-size="11">{{ $day['label'] }}</text>
+            @endforeach
+        </svg>
+    @endif
+    <div class="dashboard-chart-body {{ $heading === 'Attendance' ? 'visually-hidden' : '' }}">
 
         @foreach($trend as $day)
 

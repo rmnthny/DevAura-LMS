@@ -699,6 +699,7 @@
 
                 <!-- SUCCESS MESSAGE -->
 
+                <p id="login-feedback" class="alert alert-success d-print-none" role="status" hidden></p>
                 @if(session('status'))
 
                     <div class="alert alert-success d-print-none"
@@ -857,6 +858,14 @@
 
         <!-- MODULE-SPECIFIC SCRIPTS -->
 
+        <dialog id="action-confirmation" class="rounded border p-4 bg-body text-body" aria-labelledby="confirmation-question">
+            <form method="dialog">
+                <h2 class="h5 mb-3" id="confirmation-question"></h2>
+                <button value="cancel" class="btn btn-outline-secondary" autofocus>Cancel</button>
+                <button value="confirm" class="btn btn-primary">Confirm</button>
+            </form>
+        </dialog>
+        <script src="{{ asset('js/workspace-actions.js') }}"></script>
         @stack('scripts')
 </body>
 
