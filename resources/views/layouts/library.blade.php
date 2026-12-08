@@ -1,18 +1,20 @@
 <!doctype html>
 <html lang="en">
-
 <head>
     <meta charset="utf-8">
+
     <meta name="viewport"
           content="width=device-width, initial-scale=1">
-          <!-- UBNHS Library — Global Favicon -->
-            <link rel="icon"
-                type="image/png"
-                sizes="any"
-                href="{{ asset('images/devaura-logo.png') }}?v=2">
 
-            <link rel="apple-touch-icon"
-                href="{{ asset('images/devaura-logo.png') }}?v=2">
+    <!-- UBNHS Library — Global Favicon -->
+
+    <link rel="icon"
+          type="image/png"
+          sizes="any"
+          href="{{ asset('images/devaura-logo.png') }}?v=2">
+
+    <link rel="apple-touch-icon"
+          href="{{ asset('images/devaura-logo.png') }}?v=2">
 
     <title>@yield('title') | UBNHS Library</title>
 
@@ -20,7 +22,7 @@
          THEME AND SIDEBAR INITIALIZATION
          ========================================= -->
 
-  <script type="text/javascript">
+    <script type="text/javascript">
         (() => {
             const root = document.documentElement;
 
@@ -53,58 +55,57 @@
         })();
     </script>
 
-        <!-- LOCAL VENDOR STYLES -->
+    <!-- LOCAL VENDOR STYLES -->
 
-        <link rel="stylesheet"
-            href="{{ asset('vendor/bootstrap/bootstrap.min.css') }}">
+    <link rel="stylesheet"
+          href="{{ asset('vendor/bootstrap/bootstrap.min.css') }}">
 
-        <link rel="stylesheet"
-            href="{{ asset('vendor/bootstrap-icons/bootstrap-icons.min.css') }}">
+    <link rel="stylesheet"
+          href="{{ asset('vendor/bootstrap-icons/bootstrap-icons.min.css') }}">
 
-        <!-- WORKSPACE FOUNDATION -->
+    <!-- WORKSPACE FOUNDATION -->
 
-        <link rel="stylesheet"
-            href="{{ asset('css/workspace.css') }}">
+    <link rel="stylesheet"
+          href="{{ asset('css/workspace.css') }}">
 
-        <link rel="stylesheet"
-            href="{{ asset('css/workspace-tokens.css') }}">
+    <link rel="stylesheet"
+          href="{{ asset('css/workspace-tokens.css') }}">
 
-        <!-- WORKSPACE COMPONENTS -->
+    <!-- WORKSPACE COMPONENTS -->
 
-        <link rel="stylesheet"
-            href="{{ asset('css/sidebar.css') }}">
+    <link rel="stylesheet"
+          href="{{ asset('css/sidebar.css') }}">
 
-        <link rel="stylesheet"
-            href="{{ asset('css/topbar.css') }}">
+    <link rel="stylesheet"
+          href="{{ asset('css/topbar.css') }}">
 
+    <link rel="stylesheet"
+          href="{{ asset('css/notification-toast.css') }}">
 
-        <link rel="stylesheet"
-        href="{{ asset('css/notification-toast.css') }}">
+    <link rel="stylesheet"
+          href="{{ asset('css/responsive.css') }}">
 
+    <!-- GLASS EFFECTS AND BRANDING -->
 
-        <link rel="stylesheet"
-            href="{{ asset('css/responsive.css') }}">
+    <link rel="stylesheet"
+          href="{{ asset('css/glass-effects.css') }}">
 
-        <!-- GLASS EFFECTS AND BRANDING -->
+    <link rel="stylesheet"
+          href="{{ asset('css/sidebar-branding.css') }}">
 
-        <link rel="stylesheet"
-            href="{{ asset('css/glass-effects.css') }}">
+    <!-- REUSABLE FILE UPLOAD -->
 
-        <link rel="stylesheet"
-            href="{{ asset('css/sidebar-branding.css') }}">
+    <link rel="stylesheet"
+          href="{{ asset('css/file-upload.css') }}">
 
-        <!-- REUSABLE FILE UPLOAD -->
+    <link rel="stylesheet"
+          href="{{ asset('css/catalog-nav.css') }}">
 
-        <link rel="stylesheet"
-            href="{{ asset('css/file-upload.css') }}">
+    <!-- MODULE-SPECIFIC STYLES -->
 
-        <link rel="stylesheet"
-            href="{{ asset('css/catalog-nav.css') }}">
+    @stack('styles')
 
-        <!-- MODULE-SPECIFIC STYLES -->
-
-        @stack('styles')
-
+    <link rel="stylesheet" href="{{ asset('css/workspace-dialogs.css') }}">
 </head>
 
 <body class="workspace-body">
@@ -288,12 +289,12 @@
                 @can('inventory.audit')
 
                     <a href="{{ route('inventory.index') }}"
-                    title="Inventory Audits"
-                    aria-label="Inventory Audits"
-                    class="sidebar-link {{ request()->routeIs('inventory.*') ? 'is-active' : '' }}">
+                       title="Inventory Audits"
+                       aria-label="Inventory Audits"
+                       class="sidebar-link {{ request()->routeIs('inventory.*') ? 'is-active' : '' }}">
 
                         <i class="bi bi-box-seam"
-                        aria-hidden="true"></i>
+                           aria-hidden="true"></i>
 
                         <span class="sidebar-link-text">
                             Inventory Audits
@@ -302,7 +303,6 @@
                     </a>
 
                 @endcan
-
 
                 <!-- ARCHIVE -->
 
@@ -326,108 +326,122 @@
 
                 <!-- LIBRARY OPERATIONS -->
 
+                @canany(['attendance.view', 'circulation.process', 'reports.generate', 'audit.view'])
 
-                    @canany(['attendance.view', 'circulation.process', 'reports.generate', 'audit.view'])
+                    <div class="sidebar-section-label">
+                        Library Operations
+                    </div>
 
-                        <div class="sidebar-section-label">
-                            Library Operations
-                        </div>
+                @endcanany
 
-                    @endcanany
+                <!-- ATTENDANCE MONITORING -->
 
-                    <!-- ATTENDANCE MONITORING -->
+                @can('attendance.view')
 
-                    @can('attendance.view')
+                    <a href="{{ route('attendance.index') }}"
+                       title="Attendance Monitoring"
+                       aria-label="Attendance Monitoring"
+                       class="sidebar-link {{ request()->routeIs('attendance.*') ? 'is-active' : '' }}">
 
-                        <a href="{{ route('attendance.index') }}"
-                        title="Attendance Monitoring"
-                        aria-label="Attendance Monitoring"
-                        class="sidebar-link {{ request()->routeIs('attendance.*') ? 'is-active' : '' }}">
+                        <i class="bi bi-calendar2-check"
+                           aria-hidden="true"></i>
 
-                            <i class="bi bi-calendar2-check"
-                            aria-hidden="true"></i>
+                        <span class="sidebar-link-text">
+                            Attendance Monitoring
+                        </span>
 
-                            <span class="sidebar-link-text">
-                                Attendance Monitoring
-                            </span>
+                    </a>
 
-                        </a>
-
-                    @endcan
-
+                @endcan
 
                 <!-- BOOK BORROWING AND RETURNS -->
 
+                @can('circulation.process')
 
-                    @can('circulation.process')
+                    <a href="{{ route('circulation.borrow.form') }}"
+                       title="Book Borrowing"
+                       class="sidebar-link {{ request()->routeIs('circulation.borrow*') ? 'is-active' : '' }}">
 
-                        <a href="{{ route('circulation.borrow.form') }}"
-                        title="Book Borrowing"
-                        class="sidebar-link {{ request()->routeIs('circulation.borrow*') ? 'is-active' : '' }}">
+                        <i class="bi bi-box-arrow-up-right"
+                           aria-hidden="true"></i>
 
-                            <i class="bi bi-box-arrow-up-right"
-                            aria-hidden="true"></i>
+                        <span class="sidebar-link-text">
+                            Book Borrowing
+                        </span>
 
-                            <span class="sidebar-link-text">
-                                Book Borrowing
-                            </span>
+                    </a>
 
-                        </a>
+                    <a href="{{ route('circulation.return.form') }}"
+                       title="Book Returns"
+                       class="sidebar-link {{ request()->routeIs('circulation.return*') ? 'is-active' : '' }}">
 
-                        <a href="{{ route('circulation.return.form') }}"
-                        title="Book Returns"
-                        class="sidebar-link {{ request()->routeIs('circulation.return*') ? 'is-active' : '' }}">
+                        <i class="bi bi-arrow-return-left"
+                           aria-hidden="true"></i>
 
-                            <i class="bi bi-arrow-return-left"
-                            aria-hidden="true"></i>
+                        <span class="sidebar-link-text">
+                            Book Returns
+                        </span>
 
-                            <span class="sidebar-link-text">
-                                Book Returns
-                            </span>
+                    </a>
 
-                        </a>
-
-                    @endcan
-
-
-
+                @endcan
 
                 @can('reports.generate')
+
                     <a href="{{ route('reports.index') }}"
                        title="Operational Reports"
                        class="sidebar-link {{ request()->routeIs('reports.*') ? 'is-active' : '' }}"
                        @if(request()->routeIs('reports.*')) aria-current="page" @endif>
-                        <i class="bi bi-file-earmark-bar-graph" aria-hidden="true"></i>
+
+                        <i class="bi bi-file-earmark-bar-graph"
+                           aria-hidden="true"></i>
+
                         <span class="sidebar-link-text">Operational Reports</span>
+
                     </a>
+
                 @endcan
 
                 @can('audit.view')
+
                     <a href="{{ route('audit.index') }}"
                        title="Audit Trail"
                        class="sidebar-link {{ request()->routeIs('audit.*') ? 'is-active' : '' }}"
                        @if(request()->routeIs('audit.*')) aria-current="page" @endif>
-                        <i class="bi bi-journal-text" aria-hidden="true"></i>
+
+                        <i class="bi bi-journal-text"
+                           aria-hidden="true"></i>
+
                         <span class="sidebar-link-text">Audit Trail</span>
+
                     </a>
+
                 @endcan
 
                 <!-- ACCOUNT -->
 
                 @canany(['qr.own', 'history.own', 'borrow.self'])
+
                     <div class="sidebar-section-label">
                         Account
                     </div>
+
                 @endcanany
 
                 @canany(['history.own', 'borrow.self'])
+
                     <a href="{{ route('history.index') }}"
                        title="My transactions"
                        class="sidebar-link {{ request()->routeIs('history.*') ? 'is-active' : '' }}"
                        @if(request()->routeIs('history.*')) aria-current="page" @endif>
-                        <i class="bi bi-clock-history" aria-hidden="true"></i>
+
+                        <i class="bi bi-clock-history"
+                           aria-hidden="true"></i>
+
                         <span class="sidebar-link-text">My transactions</span>
+
                     </a>
+
                 @endcanany
 
                 @can('qr.own')
@@ -552,20 +566,18 @@
 
                     <!-- PROFILE DROPDOWN -->
 
+                    @php
+                        $libraryUnreadQuery = auth()->user()
+                            ->notifications()
+                            ->where('type', \App\Services\LibraryAlerts::class)
+                            ->whereNull('read_at');
 
-                        @php
-                            $libraryUnreadQuery = auth()->user()
-                                ->notifications()
-                                ->where('type', \App\Services\LibraryAlerts::class)
-                                ->whereNull('read_at');
+                        $libraryUnreadCount = (clone $libraryUnreadQuery)->count();
 
-                            $libraryUnreadCount = (clone $libraryUnreadQuery)->count();
-
-                            $libraryLatestUnread = (clone $libraryUnreadQuery)
-                                ->latest('created_at')
-                                ->first();
-                        @endphp
-
+                        $libraryLatestUnread = (clone $libraryUnreadQuery)
+                            ->latest('created_at')
+                            ->first();
+                    @endphp
 
                     @auth
 
@@ -575,25 +587,28 @@
                             <summary class="workspace-profile-trigger"
                                      aria-label="Account menu">
 
+                                <div class="workspace-avatar notification-avatar">
 
-                            <div class="workspace-avatar notification-avatar">
-                                {{ \Illuminate\Support\Str::upper(
-                                    \Illuminate\Support\Str::substr(
-                                        auth()->user()->fullName(),
-                                        0,
-                                        1
-                                    )
-                                ) }}
+                                    {{ \Illuminate\Support\Str::upper(
+                                        \Illuminate\Support\Str::substr(
+                                            auth()->user()->fullName(),
+                                            0,
+                                            1
+                                        )
+                                    ) }}
 
-                                @if($libraryUnreadCount > 0)
-                                    <span class="notification-avatar-badge"
-                                        aria-label="{{ $libraryUnreadCount }} unread notifications">
-                                        {{ $libraryUnreadCount > 9 ? '9+' : $libraryUnreadCount }}
-                                    </span>
-                                @endif
-                            </div>
+                                    @if($libraryUnreadCount > 0)
 
+                                        <span class="notification-avatar-badge"
+                                              aria-label="{{ $libraryUnreadCount }} unread notifications">
 
+                                            {{ $libraryUnreadCount > 9 ? '9+' : $libraryUnreadCount }}
+
+                                        </span>
+
+                                    @endif
+
+                                </div>
 
                                 <div class="workspace-profile-info">
 
@@ -642,21 +657,22 @@
 
                                 @endcan
 
+                                <a href="{{ route('notifications.index') }}"
+                                   class="profile-menu-item {{ request()->routeIs('notifications.*') ? 'is-active' : '' }}">
 
-                            <a href="{{ route('notifications.index') }}"
-                            class="profile-menu-item {{ request()->routeIs('notifications.*') ? 'is-active' : '' }}">
+                                    <i class="bi bi-bell" aria-hidden="true"></i>
 
-                                <i class="bi bi-bell" aria-hidden="true"></i>
+                                    <span>Notifications</span>
 
-                                <span>Notifications</span>
+                                    @if($libraryUnreadCount > 0)
 
-                                @if($libraryUnreadCount > 0)
-                                    <span class="notification-menu-count">
-                                        {{ $libraryUnreadCount > 99 ? '99+' : $libraryUnreadCount }}
-                                    </span>
-                                @endif
-                            </a>
+                                        <span class="notification-menu-count">
+                                            {{ $libraryUnreadCount > 99 ? '99+' : $libraryUnreadCount }}
+                                        </span>
 
+                                    @endif
+
+                                </a>
 
                                 <div class="profile-menu-divider"></div>
 
@@ -699,7 +715,11 @@
 
                 <!-- SUCCESS MESSAGE -->
 
-                <p id="login-feedback" class="alert alert-success d-print-none" role="status" hidden></p>
+                <p id="login-feedback"
+                   class="alert alert-success d-print-none"
+                   role="status"
+                   hidden></p>
+
                 @if(session('status'))
 
                     <div class="alert alert-success d-print-none"
@@ -734,65 +754,55 @@
 
                 <!-- MODULE CONTENT -->
 
-            {{-- Shared catalog navigation --}}
-
-            @if(request()->routeIs('catalog.*'))
-                @can('books.manage')
-                    <div class="catalog-page-navigation d-print-none">
-                        <x-catalog-nav :active="request()->segment(2)" />
-                    </div>
-                @endcan
-            @endif
-
-            @yield('content')
+                @yield('content')
 
             </main>
 
             <!-- WORKSPACE FOOTER -->
 
-        <footer class="workspace-footer d-print-none">
+            <footer class="workspace-footer d-print-none">
 
-            <span>
-                &copy; {{ date('Y') }}
-                Upper Bicutan National High School
-            </span>
-
-            <div class="workspace-footer-brand">
-
-                <span>Library Management System</span>
-
-                <span aria-hidden="true">·</span>
-
-                <span class="workspace-footer-credit">
-
-                    Developed by
-
-                    @if(file_exists(public_path('images/devaura-logo.png')))
-
-                        <img
-                            src="{{ asset('images/devaura-logo.png') }}"
-                            alt="Devaura"
-                            class="workspace-footer-logo"
-                        >
-
-                    @else
-
-                        <strong>DEVAURA</strong>
-
-                    @endif
-
+                <span>
+                    &copy; {{ date('Y') }}
+                    Upper Bicutan National High School
                 </span>
 
-            </div>
+                <div class="workspace-footer-brand">
 
-        </footer>
+                    <span>Library Management System</span>
+
+                    <span aria-hidden="true">·</span>
+
+                    <span class="workspace-footer-credit">
+
+                        Developed by
+
+                        @if(file_exists(public_path('images/devaura-logo.png')))
+
+                            <img
+                                src="{{ asset('images/devaura-logo.png') }}"
+                                alt="Devaura"
+                                class="workspace-footer-logo"
+                            >
+
+                        @else
+
+                            <strong>DEVAURA</strong>
+
+                        @endif
+
+                    </span>
+
+                </div>
+
+            </footer>
 
         </div>
 
     </div>
 
-
     @auth
+
         @if(isset($libraryLatestUnread) && $libraryLatestUnread)
 
             <aside
@@ -802,11 +812,13 @@
                 aria-label="Unread library notification"
                 hidden
             >
+
                 <span class="library-toast-icon" aria-hidden="true">
                     <i class="bi bi-bell-fill"></i>
                 </span>
 
                 <div class="library-toast-body">
+
                     <span class="library-toast-label">
                         NEW LIBRARY NOTIFICATION
                     </span>
@@ -820,10 +832,14 @@
                     </p>
 
                     <a class="library-toast-link"
-                    href="{{ route('notifications.index') }}">
+                       href="{{ route('notifications.index') }}">
+
                         View notification
+
                         <i class="bi bi-arrow-right" aria-hidden="true"></i>
+
                     </a>
+
                 </div>
 
                 <button
@@ -834,39 +850,68 @@
                 >
                     <i class="bi bi-x-lg" aria-hidden="true"></i>
                 </button>
+
             </aside>
 
         @endif
+
     @endauth
 
+    <!-- SHARED WORKSPACE INTERACTIONS -->
 
-        <!-- SHARED WORKSPACE INTERACTIONS -->
+    <script src="{{ asset('js/workspace.js') }}"
+            defer></script>
 
-        <script src="{{ asset('js/workspace.js') }}"
-                defer></script>
+    <!-- REUSABLE FILE UPLOAD -->
 
-        <!-- REUSABLE FILE UPLOAD -->
+    <script src="{{ asset('js/file-upload.js') }}"
+            defer></script>
 
-        <script src="{{ asset('js/file-upload.js') }}"
-                defer></script>
+    <!-- SHARED NOTIFICATION TOAST -->
 
+    <script src="{{ asset('js/notification-toast.js') }}"
+            defer></script>
 
-        <!-- SHARED NOTIFICATION TOAST -->
-        <script src="{{ asset('js/notification-toast.js') }}"
-                defer></script>
+    <!-- MODULE-SPECIFIC SCRIPTS -->
+<dialog
+    id="action-confirmation"
+    aria-labelledby="confirmation-question"
+>
+    <form method="dialog">
+        <div class="confirm-copy">
+            <h2 id="confirmation-question"></h2>
 
+            <p id="confirmation-details" hidden>
+                <strong id="confirmation-record"></strong>
+                <span id="confirmation-description"></span>
+            </p>
+        </div>
 
-        <!-- MODULE-SPECIFIC SCRIPTS -->
+        <div class="confirm-actions">
+            <button
+                type="submit"
+                value="cancel"
+                class="btn btn-outline-secondary"
+                autofocus
+            >
+                Cancel
+            </button>
 
-        <dialog id="action-confirmation" class="rounded border p-4 bg-body text-body" aria-labelledby="confirmation-question">
-            <form method="dialog">
-                <h2 class="h5 mb-3" id="confirmation-question"></h2>
-                <button value="cancel" class="btn btn-outline-secondary" autofocus>Cancel</button>
-                <button value="confirm" class="btn btn-primary">Confirm</button>
-            </form>
-        </dialog>
-        <script src="{{ asset('js/workspace-actions.js') }}"></script>
-        @stack('scripts')
+            <button
+                type="submit"
+                value="confirm"
+                class="btn btn-primary"
+                id="confirmation-submit"
+            >
+                Confirm
+            </button>
+        </div>
+    </form>
+</dialog>
+
+    <script src="{{ asset('js/workspace-actions.js') }}"></script>
+
+    @stack('scripts')
+
 </body>
-
 </html>

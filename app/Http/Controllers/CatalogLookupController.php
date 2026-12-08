@@ -12,12 +12,27 @@ class CatalogLookupController extends Controller
     public function index(Request $request, string $lookup)
     {
         [$model, $fields] = CatalogLookups::TYPES[$lookup];
-        $search = $request->validate(['q' => ['nullable', 'string', 'max:255']])['q'] ?? '';
-        $records = $model::query()
-            ->when($search !== '', fn ($query) => $query->whereAny(array_keys($fields), 'like', Like::contains($search)))
-            ->orderBy(array_key_first($fields))->paginate(20)->withQueryString();
 
-        return $request->expectsJson() ? $records : view('books.lookups', compact('lookup', 'fields', 'records', 'search'));
+        $search = $request->validate([
+            'q' => ['nullable', 'string', 'max:255'],
+        ])['q'] ?? '';
+
+        $perPage = $request->query('per_page') === '10' ? 10 : 5;
+
+        $records = $model::query()
+            ->when($search !== '', fn ($query) => $query->whereAny(
+                array_keys($fields),
+                'like',
+                Like::contains($search)
+            ))
+            ->orderBy(array_key_first($fields))
+            ->orderBy((new $model)->getKeyName())
+            ->paginate($request->expectsJson() ? 20 : $perPage)
+            ->withQueryString();
+
+        return $request->expectsJson()
+            ? $records
+            : view('books.lookups', compact('lookup', 'fields', 'records', 'search'));
     }
 
     public function store(SaveCatalogLookupRequest $request, string $lookup)
@@ -25,7 +40,9 @@ class CatalogLookupController extends Controller
         [$model] = CatalogLookups::TYPES[$lookup];
         $item = $model::create($request->validated());
 
-        return $request->expectsJson() ? response()->json($item, 201) : to_route('catalog.index', $lookup);
+        return $request->expectsJson()
+            ? response()->json($item, 201)
+            : to_route('catalog.index', $lookup);
     }
 
     public function update(SaveCatalogLookupRequest $request, string $lookup, int $record)
@@ -34,7 +51,9 @@ class CatalogLookupController extends Controller
         $item = $model::findOrFail($record);
         $item->update($request->validated());
 
-        return $request->expectsJson() ? response()->json($item) : to_route('catalog.index', $lookup);
+        return $request->expectsJson()
+            ? response()->json($item)
+            : to_route('catalog.index', $lookup);
     }
 
     public function destroy(Request $request, string $lookup, int $record, CatalogLookups $lookups)
@@ -42,6 +61,8 @@ class CatalogLookupController extends Controller
         [$model] = CatalogLookups::TYPES[$lookup];
         $lookups->delete($model::findOrFail($record));
 
-        return $request->expectsJson() ? response()->noContent() : to_route('catalog.index', $lookup);
+        return $request->expectsJson()
+            ? response()->noContent()
+            : to_route('catalog.index', $lookup);
     }
 }

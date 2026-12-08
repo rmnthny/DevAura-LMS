@@ -20,7 +20,16 @@ class BookController extends Controller
     {
         $filters = $request->validated();
         $memberLookup = $request->usesMemberLookup();
-        $books = $memberLookup ? $catalog->searchForMembers($filters) : $catalog->search($filters);
+        $perPage = $request->query('per_page') === '10' ? 10 : 5;
+
+        $books = match (true) {
+            $memberLookup => $catalog->searchForMembers(
+                $filters,
+                $request->expectsJson() ? 20 : $perPage
+            ),
+            $request->expectsJson() => $catalog->search($filters),
+            default => $catalog->searchCollection($filters, $perPage),
+        };
 
         if ($request->expectsJson()) {
             return $memberLookup ? $books->through(fn (Book $book) => [

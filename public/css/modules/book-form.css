@@ -1,29 +1,47 @@
-
 /* ==================================================
    UBNHS LMS — ADD / EDIT BOOK
    Modern Academic Glass 2.1
    ================================================== */
 
 .book-form-page {
+    /* Shared colors for Genre, Authors, and Publishers */
+    --picker-field: #edf3fa;
+    --picker-menu: #ffffff;
+    --picker-text: #172f51;
+    --picker-muted: #526780;
+    --picker-border: #cddbec;
+    --picker-focus: #377de0;
+    --picker-ring: rgb(55 125 224 / 22%);
+    --picker-highlight: #e2edfc;
+
+    --book-gap: 1rem;
+    --book-card-padding: 1.125rem;
+    --book-card-radius: 0.875rem;
+    --book-card-shadow: var(--ws-shadow, 0 4px 14px rgb(23 45 99 / 7%));
+
     display: flex;
     flex-direction: column;
-    gap: 1rem;
+    gap: var(--book-gap);
     min-width: 0;
 }
 
 /* HEADER */
 
-.book-form-header {
+.book-form-header,
+.book-form-heading,
+.book-form-header-actions,
+.book-form-qr-label {
     display: flex;
     align-items: center;
+}
+
+.book-form-header {
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 1rem;
 }
 
 .book-form-heading {
-    display: flex;
-    align-items: center;
     gap: 0.875rem;
     min-width: 0;
 }
@@ -34,11 +52,11 @@
     flex-shrink: 0;
     width: 3.5rem;
     height: 3.5rem;
-    color: var(--ws-blue, #2468b6);
-    background: linear-gradient(145deg, #eaf3ff, #ccdef5);
     border: 1px solid var(--ws-border, #dce5f0);
     border-radius: 0.875rem;
-    box-shadow: 0 5px 14px rgba(23, 45, 99, 0.06);
+    background: linear-gradient(145deg, #eaf3ff, #ccdef5);
+    box-shadow: 0 5px 14px rgb(23 45 99 / 6%);
+    color: var(--ws-blue, #2468b6);
     font-size: 1.5rem;
 }
 
@@ -54,18 +72,15 @@
     margin: 0.25rem 0 0;
     color: var(--ws-muted, #64748b);
     font-size: 0.875rem;
+    line-height: 1.5;
 }
 
 .book-form-header-actions {
-    display: flex;
-    align-items: center;
     flex-wrap: wrap;
     gap: 0.75rem;
 }
 
 .book-form-qr-label {
-    display: flex;
-    align-items: center;
     gap: 0.5rem;
     color: var(--ws-muted, #64748b);
     font-size: 0.8125rem;
@@ -73,14 +88,16 @@
 
 .book-form-qr-label code {
     padding: 0.35rem 0.55rem;
-    color: var(--ws-blue, #2468b6);
-    background: var(--ws-info-soft, #eaf2fb);
     border-radius: 0.375rem;
+    background: var(--ws-info-soft, #eaf2fb);
+    color: var(--ws-blue, #2468b6);
 }
 
-.book-form-header-actions .btn {
+.book-form-header-actions .btn,
+.book-editor-buttons .btn {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 0.5rem;
     min-height: 2.75rem;
 }
@@ -90,38 +107,42 @@
 .book-editor {
     display: flex;
     flex-direction: column;
-    gap: 1rem;
+    gap: var(--book-gap);
     min-width: 0;
 }
 
 .book-editor-grid {
     display: grid;
     grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-    align-items: start;
-    gap: 1rem;
+    align-items: stretch;
+    gap: var(--book-gap);
 }
 
+/* Both right-hand cards share the height of the Book information card. */
 .book-editor-related {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: repeat(2, minmax(min-content, 1fr));
+    gap: var(--book-gap);
     min-width: 0;
 }
 
 /* CARDS */
 
-.book-editor-card {
-    display: block;
+.book-editor-card,
+.book-editor-actions {
+    box-sizing: border-box;
     min-width: 0;
     margin: 0;
-    padding: 1.125rem;
-    background: var(--ws-surface, #ffffff);
+    padding: var(--book-card-padding);
     border: 1px solid var(--ws-border, #dce5f0);
-    border-radius: 0.875rem;
-    box-shadow: var(
-        --ws-shadow,
-        0 6px 20px rgba(23, 45, 99, 0.06)
-    );
+    border-radius: var(--book-card-radius);
+    background: var(--ws-surface, #fff);
+    box-shadow: var(--book-card-shadow);
+}
+
+.book-editor-card {
+    transition: box-shadow 180ms ease;
 }
 
 .book-editor-card-header {
@@ -133,12 +154,14 @@
     color: var(--ws-heading, #172d63);
     font-size: 1.125rem;
     font-weight: 700;
+    line-height: 1.35;
 }
 
 .book-editor-card-header p {
     margin: 0.25rem 0 0;
     color: var(--ws-muted, #64748b);
     font-size: 0.8125rem;
+    line-height: 1.5;
 }
 
 /* BOOK FIELDS */
@@ -146,7 +169,8 @@
 .book-editor-fields {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.875rem;
+    align-items: start;
+    gap: 0.875rem 1rem;
 }
 
 .book-editor-field {
@@ -158,21 +182,28 @@
 }
 
 .book-editor-field .form-label {
+    display: inline-block;
     margin-bottom: 0.375rem;
     color: var(--ws-text, #1b2941);
     font-size: 0.8125rem;
     font-weight: 600;
+    line-height: 1.4;
 }
 
 .book-editor-field .form-control,
-.book-editor-field .form-select {
+.book-editor-field .form-select,
+.book-picker > .form-select {
+    box-sizing: border-box;
+    width: 100%;
     min-width: 0;
     min-height: 2.75rem;
 }
 
 .book-editor-field .form-text {
     margin-top: 0.375rem;
+    color: var(--ws-muted, #64748b);
     font-size: 0.75rem;
+    line-height: 1.5;
 }
 
 .book-editor-label-row {
@@ -196,6 +227,7 @@
     color: var(--ws-blue, #2468b6);
     font-size: 0.75rem;
     font-weight: 600;
+    line-height: 1.4;
     text-decoration: none;
     white-space: nowrap;
 }
@@ -208,44 +240,100 @@
 /* AUTHORS / PUBLISHERS */
 
 .book-editor-list-card {
-    display: block;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: visible;
 }
 
 .book-editor-list-heading {
     display: flex;
-    align-items: start;
+    align-items: flex-start;
     justify-content: space-between;
     flex-wrap: wrap;
-    gap: 0.75rem;
+    gap: 0.5rem 0.75rem;
+    margin-bottom: 0.875rem;
 }
 
-.book-editor-options {
+.book-editor-list-heading > div {
+    min-width: 0;
+}
+
+/* Anchor both search fields at the same position within their cards. */
+.book-picker {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    margin-top: auto;
+}
+
+.book-editor-list-card:focus-within {
+    z-index: 5;
+}
+
+.book-form-page :is(#genre_id, #search-authors, #search-publishers) {
+    border-color: var(--picker-border);
+    background-color: var(--picker-field);
+    color: var(--picker-text);
+}
+
+.book-picker input::placeholder {
+    color: var(--picker-muted);
+    opacity: 1;
+}
+
+.book-form-page :is(#genre_id, #search-authors, #search-publishers):focus {
+    border-color: var(--picker-focus);
+    background-color: var(--picker-menu);
+    box-shadow: 0 0 0 3px var(--picker-ring);
+}
+
+/* Floating menus for Authors and Publishers */
+.book-picker > .book-editor-options {
+    position: absolute;
+    inset: calc(100% + 3px) 0 auto;
+    z-index: 1;
+
     display: flex;
     flex-direction: column;
-    gap: 0.375rem;
-    max-height: 12rem;
+    box-sizing: border-box;
+    max-height: 82px;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    gap: 0;
     overflow-y: auto;
-    padding: 0.375rem;
-    background: var(--ws-surface-secondary, #f3f7fc);
-    border: 1px solid var(--ws-border, #dce5f0);
-    border-radius: 0.625rem;
+    overscroll-behavior: contain;
     scrollbar-width: thin;
+
+    border: 1px solid var(--picker-border);
+    border-radius: 0.625rem;
+    background: var(--picker-menu);
+    color: var(--picker-text);
+    box-shadow: 0 6px 16px rgb(18 43 78 / 16%);
 }
 
 .book-editor-option {
     display: flex;
     align-items: center;
+    flex: 0 0 auto;
+    box-sizing: border-box;
     gap: 0.625rem;
-    min-height: 2.75rem;
-    padding: 0.5rem 0.625rem;
+    min-height: 40px;
+    margin: 0;
+    padding: 4px 10px;
     border: 1px solid transparent;
-    border-radius: 0.5rem;
-    color: var(--ws-text, #1b2941);
+    border-radius: 0.375rem;
+    color: var(--picker-text);
     font-size: 0.8125rem;
+    line-height: 1.4;
     cursor: pointer;
-    transition:
-        background 180ms ease,
-        border-color 180ms ease;
+    transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.book-editor-option span {
+    min-width: 0;
+    overflow-wrap: anywhere;
 }
 
 .book-editor-option .form-check-input {
@@ -254,15 +342,89 @@
 }
 
 .book-editor-option:has(input:checked) {
-    background: var(--ws-info-soft, #eaf2fb);
-    border-color: var(--ws-border, #dce5f0);
+    border-color: var(--picker-border);
+    background: var(--picker-highlight);
 }
 
 .book-editor-empty-options {
     margin: 0;
-    padding: 0.75rem;
+    padding: 0.625rem;
     color: var(--ws-muted, #64748b);
     font-size: 0.8125rem;
+    line-height: 1.4;
+}
+
+.book-editor-option[hidden],
+.book-picker .d-none {
+    display: none !important;
+}
+
+/* Genre uses the same palette as the searchable dropdowns. */
+.book-form-page #genre_id option {
+    color: var(--picker-text);
+    background-color: var(--picker-menu);
+}
+
+@supports (appearance: base-select) {
+    .book-form-page #genre_id,
+    .book-form-page #genre_id::picker(select) {
+        appearance: base-select;
+    }
+
+    .book-form-page #genre_id {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        padding-inline-end: 0.75rem;
+        background-image: none;
+    }
+
+    .book-form-page #genre_id::picker-icon {
+        content: "";
+        flex: 0 0 auto;
+        width: 7px;
+        height: 7px;
+        margin-inline-start: auto;
+        border: solid currentColor;
+        border-width: 0 1.5px 1.5px 0;
+        transform: translateY(-2px) rotate(45deg);
+    }
+
+    .book-form-page #genre_id::picker(select) {
+        margin-block-start: 3px;
+        padding: 3px;
+        border: 1px solid var(--picker-border);
+        border-radius: 0.625rem;
+        background: var(--picker-menu);
+        box-shadow: 0 6px 16px rgb(18 43 78 / 16%);
+    }
+
+    .book-form-page #genre_id option {
+        min-height: 32px;
+        padding: 6px 10px;
+        border-radius: 0.375rem;
+    }
+
+    .book-form-page #genre_id option::checkmark {
+        display: none;
+    }
+
+    .book-form-page #genre_id option:is(:hover, :focus-visible),
+    .book-form-page #genre_id option:checked:not([value=""]) {
+        background: var(--picker-highlight);
+    }
+
+    .book-form-page #genre_id option:checked:not([value=""]) {
+        font-weight: 600;
+    }
+}
+
+/* VALIDATION */
+
+.book-form-alert {
+    margin: 0;
+    border-radius: 0.75rem;
 }
 
 .book-editor-error {
@@ -271,11 +433,8 @@
     font-size: 0.8125rem;
 }
 
-/* VALIDATION */
-
-.book-form-alert {
-    margin: 0;
-    border-radius: 0.75rem;
+.book-form-page #genre_id.is-invalid {
+    border-color: var(--bs-danger, #dc3545);
 }
 
 /* ACTION BAR */
@@ -286,14 +445,7 @@
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 1rem;
-    padding: 1rem 1.125rem;
-    background: var(--ws-surface, #ffffff);
-    border: 1px solid var(--ws-border, #dce5f0);
-    border-radius: 0.875rem;
-    box-shadow: var(
-        --ws-shadow,
-        0 6px 20px rgba(23, 45, 99, 0.06)
-    );
+    padding-block: 0.875rem;
 }
 
 .book-editor-actions-note {
@@ -312,11 +464,6 @@
 }
 
 .book-editor-buttons .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    min-height: 2.75rem;
     padding-inline: 1.125rem;
 }
 
@@ -324,18 +471,26 @@
 
 @media (hover: hover) {
     .book-editor-option:hover {
-        background: var(--ws-surface-hover, #edf4fd);
+        background: var(--picker-highlight);
     }
 
     .book-editor-card:hover {
-        box-shadow: var(
-            --ws-shadow-hover,
-            0 9px 25px rgba(23, 45, 99, 0.09)
-        );
+        box-shadow: var(--ws-shadow-hover, 0 7px 20px rgb(23 45 99 / 9%));
     }
 }
 
 /* DARK MODE */
+
+html[data-theme="dark"] .book-form-page {
+    --picker-field: #1c2e47;
+    --picker-menu: #17283e;
+    --picker-text: #edf4ff;
+    --picker-muted: #b7c9df;
+    --picker-border: #415873;
+    --picker-focus: #82b7ff;
+    --picker-ring: rgb(130 183 255 / 24%);
+    --picker-highlight: #294563;
+}
 
 html[data-theme="dark"] .book-form-heading-icon {
     background: linear-gradient(145deg, #29415e, #20334e);
@@ -347,6 +502,68 @@ html[data-theme="dark"] .book-editor-manage-link {
     color: #a4caff;
 }
 
+/* AUTHORS / PUBLISHERS — TYPOGRAPHY */
+/* BOOK INFORMATION — TYPOGRAPHY */
+
+.book-editor-details .book-editor-card-header h2 {
+    font-size: 1.375rem;
+    line-height: 1.3;
+}
+
+.book-editor-details .book-editor-card-header p {
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+.book-editor-details .form-label {
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.book-editor-details .form-control,
+.book-editor-details .form-select {
+    font-size: 1rem;
+    line-height: 1.4;
+}
+
+.book-editor-details .form-control::placeholder {
+    font-size: inherit;
+}
+
+.book-editor-details .book-editor-manage-link,
+.book-editor-details .form-text,
+.book-editor-details .invalid-feedback {
+    font-size: 0.9375rem;
+    line-height: 1.5;
+}
+
+.book-editor-related .book-editor-list-heading h2 {
+    font-size: 1.25rem;
+    line-height: 1.3;
+}
+
+.book-editor-related .book-editor-list-heading p {
+    font-size: 1.0rem;
+    line-height: 1.5;
+}
+
+.book-editor-related .book-editor-manage-link {
+    font-size: 0.9375rem;
+    font-weight: 600;
+}
+
+.book-editor-related .book-picker > .form-select,
+.book-editor-related .book-editor-option,
+.book-editor-related .book-editor-empty-options {
+    font-size: 1rem;
+    line-height: 1.4;
+}
+
+.book-editor-related .book-picker input::placeholder {
+    font-size: inherit;
+}
+
 /* RESPONSIVE */
 
 @media (max-width: 70rem) {
@@ -355,12 +572,17 @@ html[data-theme="dark"] .book-editor-manage-link {
     }
 
     .book-editor-related {
-        display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: auto;
     }
 }
 
 @media (max-width: 47.99rem) {
+    .book-form-page {
+        --book-gap: 0.875rem;
+        --book-card-padding: 0.875rem;
+    }
+
     .book-form-heading-icon {
         width: 2.75rem;
         height: 2.75rem;
@@ -371,15 +593,7 @@ html[data-theme="dark"] .book-editor-manage-link {
         font-size: 0.75rem;
     }
 
-    .book-editor-card,
-    .book-editor-actions {
-        padding: 0.875rem;
-    }
-
-    .book-editor-related {
-        grid-template-columns: minmax(0, 1fr);
-    }
-
+    .book-editor-related,
     .book-editor-fields {
         grid-template-columns: minmax(0, 1fr);
     }
@@ -404,17 +618,23 @@ html[data-theme="dark"] .book-editor-manage-link {
 /* ACCESSIBILITY */
 
 .book-editor-option:focus-within {
-    outline: 2px solid var(--ws-blue, #2468b6);
-    outline-offset: 1px;
+    outline: 2px solid var(--picker-focus);
+    outline-offset: -2px;
+    background: var(--picker-highlight);
+}
+
+.book-editor-manage-link:focus-visible {
+    outline: 2px solid var(--picker-focus);
+    outline-offset: 3px;
+    border-radius: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {
     .book-form-page *,
     .book-form-page *::before,
     .book-form-page *::after {
-        transition: none !important;
         animation: none !important;
-        transform: none !important;
+        transition: none !important;
     }
 }
 
@@ -422,13 +642,13 @@ html[data-theme="dark"] .book-editor-manage-link {
 
 @media print {
     .book-editor-actions,
-    .book-form-header-actions {
+    .book-form-header-actions,
+    .book-picker > .book-editor-options {
         display: none !important;
     }
 
     .book-editor-card {
         box-shadow: none !important;
+        break-inside: avoid;
     }
 }
-
-.book-editor-option[hidden] { display: none; }

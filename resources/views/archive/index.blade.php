@@ -214,6 +214,12 @@
                                             <form
                                                 method="POST"
                                                 data-confirm="Restore {{ $label }}?"
+                                                @if($section === 'books')
+                                                    data-confirm-title="Restore archived book?"
+                                                    data-confirm-record="{{ $label }}"
+                                                    data-confirm-description="This book will return to the active collection."
+                                                    data-confirm-button="Restore book"
+                                                @endif
                                                 action="{{ route('archive.restore', [
                                                     $section,
                                                     $record->getKey()

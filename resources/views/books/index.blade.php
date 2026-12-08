@@ -1,9 +1,7 @@
 @extends('layouts.library')
 
 @section('title', auth()->user()?->can('books.manage')
-
     ? 'Book Management'
-
     : 'Book Lookup')
 
 @push('styles')
@@ -33,9 +31,7 @@
     $memberLookup = in_array('Unavailable', $statuses, true);
 
     $hasFilters = collect($filters ?? [])
-
         ->filter(fn ($v) => $v !== null && $v !== '')
-
         ->isNotEmpty();
 
 @endphp
@@ -61,9 +57,7 @@
                 <p>
 
                     {{ $canManage
-
                         ? 'Manage book records, individual copies, and availability.'
-
                         : 'Search and explore the library collection.' }}
 
                 </p>
@@ -75,7 +69,6 @@
         @can('books.manage')
 
             <a class="btn btn-primary books-add-button"
-
                href="{{ route('books.create') }}">
 
                 <i class="bi bi-plus-lg" aria-hidden="true"></i>
@@ -468,13 +461,13 @@
 
                             of {{ $books->total() }}
 
-                            {{ $memberLookup ? Str::plural('book entry', $books->total()) : Str::plural('book copy', $books->total()) }}.
+                            {{ $memberLookup ? Str::plural('book entry', $books->total()) : Str::plural('book title', $books->total()) }}.
 
                         </p>
 
                     @else
 
-                        <p>No matching {{ $memberLookup ? 'book entries' : 'book copies' }}.</p>
+                        <p>No matching {{ $memberLookup ? 'book entries' : 'book titles' }}.</p>
 
                     @endif
 
@@ -520,369 +513,487 @@
 
         <div class="table-responsive books-table-wrapper">
 
-            <table class="table align-middle books-table">
-
-                <thead>
-
-                    <tr>
-
-                        @if($canPrintQr)
-
-                            <th class="books-checkbox-cell" scope="col">
-
-                                <input
-
-                                    class="form-check-input"
-
-                                    type="checkbox"
-
-                                    id="books-select-all"
-
-                                    aria-label="Select all books on this page"
-
-                                    @disabled($books->isEmpty())
-
-                                >
-
+            @if(!$memberLookup)
+                <table class="table align-middle books-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Title</th>
+                            <th scope="col">ISBN</th>
+                            <th scope="col">
+                                @if($canPrintQr)
+                                    <input
+                                        id="books-select-all"
+                                        class="form-check-input me-2"
+                                        type="checkbox"
+                                        aria-label="Select all matching copies on this page"
+                                        @disabled($books->isEmpty())
+                                    >
+                                @endif
+                                Copies
                             </th>
+                        </tr>
+                    </thead>
 
-                        @endif
+                    <tbody>
+                        @forelse($books as $entry)
+                            <tr>
+                                <td class="books-title-cell">
+                                    <span class="books-record-title">
+                                        {{ $entry->book_title }}
+                                    </span>
+                                </td>
 
-                        @if($canManage)
+                                <td class="books-isbn">{{ $entry->isbn ?? '—' }}</td>
 
-                            <th scope="col">Copy QR</th>
+                                <td>
+                                    @php
+                                        $copies = $entry->matchingCopies;
+                                        $copyLabel = $hasFilters ? 'matching copy' : 'copy';
+                                    @endphp
 
-                        @endif
+                                    <details>
+                                        <summary class="text-primary">
+                                            {{ $copies->count() }}
+                                            {{ Str::plural($copyLabel, $copies->count()) }}
+                                        </summary>
 
-                        <th scope="col">Title</th>
+                                        <ul class="list-unstyled mb-0 mt-2">
+                                            @foreach($copies as $book)
+                                                <li class="d-flex flex-wrap align-items-center gap-2 border-top py-2">
+                                                    @if($canPrintQr)
+                                                        <input
+                                                            class="form-check-input book-qr-check"
+                                                            type="checkbox"
+                                                            name="book_ids[]"
+                                                            value="{{ $book->getKey() }}"
+                                                            form="books-qr-sheet-form"
+                                                            aria-label="Select copy #{{ $book->getKey() }}"
+                                                        >
+                                                    @endif
 
-                        <th scope="col">ISBN</th>
+                                                    <strong>Copy #{{ $book->getKey() }}</strong>
+                                                    <code class="books-qr-code">{{ $book->book_qr_value }}</code>
 
-                        <th scope="col">Genre</th>
+                                                    @php
+                                                        $statusClass = match ($book->book_status) {
+                                                            'Available' => 'text-bg-success',
+                                                            'Borrowed' => 'text-bg-warning',
+                                                            'Lost', 'Damaged' => 'text-bg-danger',
+                                                            default => 'text-bg-secondary',
+                                                        };
+                                                    @endphp
 
-                        <th scope="col">Status</th>
+                                                    <span class="badge books-status {{ $statusClass }}">
+                                                        {{ $book->book_status }}
+                                                    </span>
 
-                        @unless($memberLookup)<th scope="col">Copies</th>@endunless
+                                                    <div class="books-row-actions">
+                                                        @can('books.update')
+                                                            <a class="btn btn-sm btn-outline-primary"
+                                                               href="{{ route('books.edit', $book) }}">
+                                                                Edit
+                                                            </a>
+                                                        @endcan
 
-                        @if($hasActions)
+                                                        @can('books.qr')
+                                                            <a class="btn btn-sm btn-outline-secondary"
+                                                               href="{{ route('books.label', $book) }}"
+                                                               data-qr-preview="{{ route('books.png', $book) }}"
+                                                               data-copy-title="{{ $book->book_title }}"
+                                                               data-copy-code="{{ $book->book_qr_value }}">
+                                                                Print QR
+                                                            </a>
+                                                        @endcan
 
-                            <th scope="col">Actions</th>
+                                                        @can('books.delete')
+                                                            <form method="POST"
+                                                                  action="{{ route('books.destroy', $book) }}"
+                                                                  data-confirm="Archive {{ $book->book_title }} ({{ $book->book_qr_value }})?">
+                                                                @csrf
+                                                                @method('DELETE')
+                                                                <button type="submit" class="btn btn-sm btn-outline-danger">
+                                                                    Archive
+                                                                </button>
+                                                            </form>
+                                                        @endcan
+                                                    </div>
+                                                </li>
+                                            @endforeach
+                                        </ul>
+                                    </details>
+                                </td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="3" class="text-center py-4">
+                                    No matching book titles.
+                                </td>
+                            </tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            @else
+                <table class="table align-middle books-table">
 
-                        @endif
-
-                    </tr>
-
-                </thead>
-
-                <tbody>
-
-                    @forelse($books as $book)
-
-                        @php
-
-                            $statusClass = match ($book->book_status) {
-
-                                'Available' => 'text-bg-success',
-
-                                'Borrowed' => 'text-bg-warning',
-
-                                'Lost', 'Damaged' => 'text-bg-danger',
-
-                                default => 'text-bg-secondary',
-
-                            };
-
-                            $statusIcon = match ($book->book_status) {
-
-                                'Available' => 'bi-check-circle',
-
-                                'Borrowed' => 'bi-clock',
-
-                                'Lost', 'Damaged' => 'bi-exclamation-circle',
-
-                                default => 'bi-circle',
-
-                            };
-
-                        @endphp
+                    <thead>
 
                         <tr>
 
                             @if($canPrintQr)
 
-                                <td class="books-checkbox-cell">
+                                <th class="books-checkbox-cell" scope="col">
 
                                     <input
 
-                                        class="form-check-input book-qr-check"
+                                        class="form-check-input"
 
                                         type="checkbox"
 
-                                        name="book_ids[]"
+                                        id="books-select-all"
 
-                                        value="{{ $book->getKey() }}"
+                                        aria-label="Select all books on this page"
 
-                                        form="books-qr-sheet-form"
-
-                                        aria-label="Select {{ $book->book_title }}"
+                                        @disabled($books->isEmpty())
 
                                     >
 
-                                </td>
+                                </th>
 
                             @endif
 
                             @if($canManage)
 
-                                <td class="text-nowrap">
-
-                                    <code class="books-qr-code">
-
-                                        {{ $book->book_qr_value }}
-
-                                    </code>
-
-                                </td>
+                                <th scope="col">Copy QR</th>
 
                             @endif
 
-                            <!-- Book title and author -->
+                            <th scope="col">Title</th>
 
-                            <td class="books-title-cell">
+                            <th scope="col">ISBN</th>
 
-                                <div class="books-title-entry">
+                            <th scope="col">Genre</th>
 
-                                    <div class="books-record-details">
+                            <th scope="col">Status</th>
 
-                                        <span class="books-record-title">
+                            @unless($memberLookup)<th scope="col">Copies</th>@endunless
 
-                                            {{ $book->book_title }}
+                            @if($hasActions)
+
+                                <th scope="col">Actions</th>
+
+                            @endif
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        @forelse($books as $book)
+
+                            @php
+
+                                $statusClass = match ($book->book_status) {
+
+                                    'Available' => 'text-bg-success',
+
+                                    'Borrowed' => 'text-bg-warning',
+
+                                    'Lost', 'Damaged' => 'text-bg-danger',
+
+                                    default => 'text-bg-secondary',
+
+                                };
+
+                                $statusIcon = match ($book->book_status) {
+
+                                    'Available' => 'bi-check-circle',
+
+                                    'Borrowed' => 'bi-clock',
+
+                                    'Lost', 'Damaged' => 'bi-exclamation-circle',
+
+                                    default => 'bi-circle',
+
+                                };
+
+                            @endphp
+
+                            <tr>
+
+                                @if($canPrintQr)
+
+                                    <td class="books-checkbox-cell">
+
+                                        <input
+
+                                            class="form-check-input book-qr-check"
+
+                                            type="checkbox"
+
+                                            name="book_ids[]"
+
+                                            value="{{ $book->getKey() }}"
+
+                                            form="books-qr-sheet-form"
+
+                                            aria-label="Select {{ $book->book_title }}"
+
+                                        >
+
+                                    </td>
+
+                                @endif
+
+                                @if($canManage)
+
+                                    <td class="text-nowrap">
+
+                                        <code class="books-qr-code">
+
+                                            {{ $book->book_qr_value }}
+
+                                        </code>
+
+                                    </td>
+
+                                @endif
+
+                                <!-- Book title and author -->
+
+                                <td class="books-title-cell">
+
+                                    <div class="books-title-entry">
+
+                                        <div class="books-record-details">
+
+                                            <span class="books-record-title">
+
+                                                {{ $book->book_title }}
+
+                                            </span>
+
+                                            {{-- Sprint 4: Identify a specific physical copy during circulation. --}}
+                                            @can('circulation.process')
+                                                <small class="books-record-author">
+                                                    Copy #{{ $book->getKey() }}
+                                                </small>
+                                            @endcan
+
+                                            @if(!$memberLookup && $book->authors->isNotEmpty())
+
+                                                <small class="books-record-author">
+
+                                                    {{ $book->authors->map->fullName()->join(', ') }}
+
+                                                </small>
+
+                                            @endif
+
+                                        </div>
+
+                                    </div>
+
+                                </td>
+
+                                <!-- ISBN -->
+
+                                <td class="books-isbn">
+
+                                    {{ $book->isbn ?? '—' }}
+
+                                </td>
+
+                                <!-- Genre -->
+
+                                <td>
+
+                                    {{ $book->genre->genre_name }}
+
+                                </td>
+
+                                <!-- Status -->
+
+                                <td>
+
+                                    <span class="badge books-status {{ $statusClass }}">
+
+                                        <i class="bi {{ $statusIcon }}"
+
+                                           aria-hidden="true"></i>
+
+                                        {{ $book->book_status }}
+
+                                    </span>
+
+                                </td>
+
+                                @unless($memberLookup)
+
+                                    <td>
+
+                                        {{ $book->copies_count }}
+
+                                    </td>
+
+                                @endunless
+
+                                <!-- Row actions -->
+
+                                @if($hasActions)
+
+                                    <td>
+
+                                        <div class="books-row-actions">
+
+                                            @can('books.update')
+
+                                                <a
+
+                                                    class="btn btn-sm btn-outline-primary"
+
+                                                    href="{{ route('books.edit', $book) }}"
+
+                                                >
+
+                                                    <i class="bi bi-pencil"
+
+                                                       aria-hidden="true"></i>
+
+                                                    Edit
+
+                                                </a>
+
+                                            @endcan
+
+                                            @can('books.qr')
+
+                                                <a
+
+                                                    class="btn btn-sm btn-outline-secondary"
+
+                                                    href="{{ route('books.label', $book) }}" data-qr-preview="{{ route('books.png', $book) }}" data-copy-title="{{ $book->book_title }}" data-copy-code="{{ $book->book_qr_value }}"
+
+                                                >
+
+                                                    <i class="bi bi-printer"
+
+                                                       aria-hidden="true"></i>
+
+                                                    Print QR
+
+                                                </a>
+
+                                            @endcan
+
+                                            @can('books.delete')
+
+                                                <form
+
+                                                    method="POST"
+
+                                                    action="{{ route('books.destroy', $book) }}"
+
+                                                    data-confirm="Archive {{ $book->book_title }} ({{ $book->book_qr_value }})?"
+
+                                                >
+
+                                                    @csrf
+
+                                                    @method('DELETE')
+
+                                                    <button
+
+                                                        type="submit"
+
+                                                        class="btn btn-sm btn-outline-danger"
+
+                                                    >
+
+                                                        <i class="bi bi-archive"
+
+                                                           aria-hidden="true"></i>
+
+                                                        Archive
+
+                                                    </button>
+
+                                                </form>
+
+                                            @endcan
+
+                                        </div>
+
+                                    </td>
+
+                                @endif
+
+                            </tr>
+
+                        @empty
+
+                            <tr>
+
+                                <td colspan="{{ ($memberLookup ? 4 : 5) + ($hasActions ? 1 : 0) + ($canPrintQr ? 1 : 0) + ($canManage ? 1 : 0) }}">
+
+                                    <div class="books-empty-state">
+
+                                        <span class="books-empty-icon">
+
+                                            <i
+
+                                                class="bi {{ $hasFilters ? 'bi-search' : 'bi-book' }}"
+
+                                                aria-hidden="true"
+
+                                            ></i>
 
                                         </span>
 
-                                        {{-- Sprint 4: Identify a specific physical copy during circulation. --}}
-                                        @can('circulation.process')
-                                            <small class="books-record-author">
-                                                Copy #{{ $book->getKey() }}
-                                            </small>
-                                        @endcan
+                                        <h3>
 
-                                        @if(!$memberLookup && $book->authors->isNotEmpty())
+                                            {{ $hasFilters
+                                                ? 'No matching books'
+                                                : 'No books in the catalog yet' }}
 
-                                            <small class="books-record-author">
+                                        </h3>
 
-                                                {{ $book->authors->map->fullName()->join(', ') }}
+                                        <p>
 
-                                            </small>
+                                            {{ $hasFilters
+                                                ? 'Try adjusting or clearing your search filters.'
+                                                : 'Book records will appear here when added to the collection.' }}
+
+                                        </p>
+
+                                        @if($hasFilters)
+
+                                            <a
+
+                                                class="btn btn-outline-primary"
+
+                                                href="{{ route('books.index') }}"
+
+                                            >
+
+                                                Clear filters
+
+                                            </a>
 
                                         @endif
 
                                     </div>
 
-                                </div>
-
-                            </td>
-
-                            <!-- ISBN -->
-
-                            <td class="books-isbn">
-
-                                {{ $book->isbn ?? '—' }}
-
-                            </td>
-
-                            <!-- Genre -->
-
-                            <td>
-
-                                {{ $book->genre->genre_name }}
-
-                            </td>
-
-                            <!-- Status -->
-
-                            <td>
-
-                                <span class="badge books-status {{ $statusClass }}">
-
-                                    <i class="bi {{ $statusIcon }}"
-
-                                       aria-hidden="true"></i>
-
-                                    {{ $book->book_status }}
-
-                                </span>
-
-                            </td>
-
-                            @unless($memberLookup)
-
-                            <td>
-
-                                {{ $book->copies_count }}
-
-                            </td>
-
-                            @endunless
-                            <!-- Row actions -->
-
-                            @if($hasActions)
-
-                                <td>
-
-                                    <div class="books-row-actions">
-
-                                        @can('books.update')
-
-                                            <a
-
-                                                class="btn btn-sm btn-outline-primary"
-
-                                                href="{{ route('books.edit', $book) }}"
-
-                                            >
-
-                                                <i class="bi bi-pencil"
-
-                                                   aria-hidden="true"></i>
-
-                                                Edit
-
-                                            </a>
-
-                                        @endcan
-
-                                        @can('books.qr')
-
-                                            <a
-
-                                                class="btn btn-sm btn-outline-secondary"
-
-                                                href="{{ route('books.label', $book) }}" data-qr-preview="{{ route('books.png', $book) }}" data-copy-title="{{ $book->book_title }}" data-copy-code="{{ $book->book_qr_value }}"
-
-                                            >
-
-                                                <i class="bi bi-printer"
-
-                                                   aria-hidden="true"></i>
-
-                                                Print QR
-
-                                            </a>
-
-                                        @endcan
-
-                                        @can('books.delete')
-
-                                            <form
-
-                                                method="POST"
-
-                                                action="{{ route('books.destroy', $book) }}"
-
-                                                data-confirm="Archive {{ $book->book_title }} ({{ $book->book_qr_value }})?"
-
-                                            >
-
-                                                @csrf
-
-                                                @method('DELETE')
-
-                                                <button
-
-                                                    type="submit"
-
-                                                    class="btn btn-sm btn-outline-danger"
-
-                                                >
-
-                                                    <i class="bi bi-archive"
-
-                                                       aria-hidden="true"></i>
-
-                                                    Archive
-
-                                                </button>
-
-                                            </form>
-
-                                        @endcan
-
-                                    </div>
-
                                 </td>
 
-                            @endif
+                            </tr>
 
-                        </tr>
+                        @endforelse
 
-                    @empty
+                    </tbody>
 
-                        <tr>
-
-                            <td colspan="{{ ($memberLookup ? 4 : 5) + ($hasActions ? 1 : 0) + ($canPrintQr ? 1 : 0) + ($canManage ? 1 : 0) }}">
-
-                                <div class="books-empty-state">
-
-                                    <span class="books-empty-icon">
-
-                                        <i
-
-                                            class="bi {{ $hasFilters ? 'bi-search' : 'bi-book' }}"
-
-                                            aria-hidden="true"
-
-                                        ></i>
-
-                                    </span>
-
-                                    <h3>
-
-                                        {{ $hasFilters
-
-                                            ? 'No matching books'
-
-                                            : 'No books in the catalog yet' }}
-
-                                    </h3>
-
-                                    <p>
-
-                                        {{ $hasFilters
-
-                                            ? 'Try adjusting or clearing your search filters.'
-
-                                            : 'Book records will appear here when added to the collection.' }}
-
-                                    </p>
-
-                                    @if($hasFilters)
-
-                                        <a
-
-                                            class="btn btn-outline-primary"
-
-                                            href="{{ route('books.index') }}"
-
-                                        >
-
-                                            Clear filters
-
-                                        </a>
-
-                                    @endif
-
-                                </div>
-
-                            </td>
-
-                        </tr>
-
-                    @endforelse
-
-                </tbody>
-
-            </table>
+                </table>
+            @endif
 
         </div>
 
@@ -909,7 +1020,6 @@
 @if(auth()->user()?->can('books.qr'))
 
     <script type="text/javascript">
-
 (() => {
 
     "use strict";
@@ -1009,7 +1119,6 @@
     sync();
 
 })();
-
 </script>
 
 @endif
@@ -1018,13 +1127,39 @@
 
 @can('books.qr')
 @push('scripts')
-<dialog id="qr-preview" aria-labelledby="qr-preview-title" class="rounded border p-3 bg-body text-body">
-    <form method="dialog"><button class="btn btn-sm btn-outline-secondary float-end">Close</button></form>
-    <h2 id="qr-preview-title" class="h5 me-5"></h2>
+<dialog id="qr-preview" aria-labelledby="qr-preview-title">
+    {{-- The title and copy code are filled by book-qr-preview.js. --}}
+    <header class="d-flex align-items-start justify-content-between gap-3">
+        <h2 id="qr-preview-title" class="h5 mb-0 text-start"></h2>
+
+        <form method="dialog" class="m-0 flex-shrink-0">
+            <button
+                type="submit"
+                class="btn btn-sm btn-outline-secondary rounded-pill"
+                aria-label="Close QR preview"
+                autofocus
+            >
+                Close
+                <i class="bi bi-x-lg ms-1" aria-hidden="true"></i>
+            </button>
+        </form>
+    </header>
+
+    {{-- A white margin around the QR keeps the code easy to scan. --}}
     <img width="180" height="180" alt="Book copy QR code">
+
     <p class="font-monospace"></p>
-    <a class="btn btn-primary">Open print label</a>
-    <a class="btn btn-outline-primary" download>Download PNG</a>
+
+    {{-- The script assigns both links to the selected physical copy. --}}
+    <a class="btn btn-primary">
+        <i class="bi bi-printer me-1" aria-hidden="true"></i>
+        Open print label
+    </a>
+
+    <a class="btn btn-outline-primary" download>
+        <i class="bi bi-download me-1" aria-hidden="true"></i>
+        Download PNG
+    </a>
 </dialog>
 <script src="{{ asset('js/book-qr-preview.js') }}"></script>
 @endpush

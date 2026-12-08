@@ -323,8 +323,11 @@
                                                     @if(!$member->user->is(auth()->user()))
                                                         <form method="POST"
                                                               action="{{ route('api.v1.members.destroy', $member) }}"
-                                                              onsubmit="return confirm('Archive this member?')">
-                                                            @csrf
+                                                                data-confirm="Archive {{ $member->fullName() }}?"
+                                                                data-confirm-title="Archive this member?"
+                                                                data-confirm-record="{{ $member->fullName() }}"
+                                                                data-confirm-description="This member will move from the active directory to the archive."
+                                                                data-confirm-button="Archive member">                                                            @csrf
                                                             @method('DELETE')
 
                                                             <button type="submit"

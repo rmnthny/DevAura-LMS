@@ -51,15 +51,16 @@ final class Rbac
         'system.maintain',
     ];
 
-    public static function landingRoute(?User $user): string
-    {
-        return match (true) {
-            $user === null || $user->can('books.view') => 'books.index',
-            $user->can('profile.update') => 'profile.edit',
-            $user->canAny(['reports.generate', 'history.own', 'borrow.self']) => 'dashboard.index',
-            default => 'notifications.index',
-        };
-    }
+public static function landingRoute(?User $user): string
+{
+    return match (true) {
+        $user === null => 'books.index',
+        $user->canAny(['reports.generate', 'history.own', 'borrow.self']) => 'dashboard.index',
+        $user->can('books.view') => 'books.index',
+        $user->can('profile.update') => 'profile.edit',
+        default => 'notifications.index',
+    };
+}
 
     /** @return array<string, list<string>> */
     public static function rolePermissions(): array

@@ -26,8 +26,25 @@
         event.preventDefault();
         if (dialog.open) return;
         const submitter = event.submitter;
-        question.textContent = form.dataset.confirm;
-        dialog.returnValue = '';
+        const details = document.getElementById('confirmation-details');
+        const record = document.getElementById('confirmation-record');
+        const description = document.getElementById('confirmation-description');
+        const confirmButton = document.getElementById('confirmation-submit');
+
+        question.textContent = form.dataset.confirmTitle || form.dataset.confirm;
+        record.textContent = form.dataset.confirmRecord || '';
+        description.textContent = form.dataset.confirmDescription || '';
+        confirmButton.textContent = form.dataset.confirmButton || 'Confirm';
+
+        record.hidden = !record.textContent;
+        description.hidden = !description.textContent;
+        details.hidden = record.hidden && description.hidden;
+
+        if (details.hidden) {
+            dialog.removeAttribute('aria-describedby');
+        } else {
+            dialog.setAttribute('aria-describedby', 'confirmation-details');
+        }        dialog.returnValue = '';
         dialog.addEventListener('close', () => {
             if (dialog.returnValue !== 'confirm') return;
             approved = form;

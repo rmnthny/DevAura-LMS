@@ -1,0 +1,319 @@
+/* ==================================================
+   UBNHS LMS — Shared workspace dialogs
+   Confirmations, book QR preview, and catalog forms
+   ================================================== */
+
+/* Shared glass panel
+   Existing dialogs are matched by their current IDs or class.
+   New native dialogs can opt in with class="workspace-dialog". */
+
+dialog:is(
+    #action-confirmation,
+    #qr-preview,
+    .directory-dialog,
+    .workspace-dialog
+) {
+    box-sizing: border-box;
+    position: fixed;
+    inset: 0;
+    margin: auto;
+
+    width: min(28rem, calc(100% - 2rem));
+    max-width: calc(100% - 2rem);
+    max-height: calc(100vh - 2rem);
+    max-height: calc(100dvh - 2rem);
+    height: fit-content;
+    overflow: auto;
+    overscroll-behavior: contain;
+
+    font-family: inherit;
+    color: var(--ws-text, #1b2941);
+    overflow-wrap: anywhere;
+
+    /* Solid base also works in browsers without backdrop blur. */
+    background-color: var(--ws-surface, #fff);
+    background-image: radial-gradient(
+        ellipse at top left,
+        var(--ws-glass-highlight, rgb(255 255 255 / 40%)),
+        transparent 65%
+    );
+
+    /* These override the existing Bootstrap utilities on the dialogs. */
+    border: 1px solid var(--ws-glass-border, #d5e2f1) !important;
+    border-radius: var(--ws-radius-xl, 1.25rem) !important;
+    padding: clamp(1.25rem, 3vw, 1.85rem) !important;
+
+    box-shadow:
+        inset 0 1px 0 var(--ws-glass-highlight, rgb(255 255 255 / 40%)),
+        var(--ws-shadow-floating, 0 18px 50px rgb(16 40 77 / 24%));
+}
+
+/* Page overlay
+   showModal() places the overlay behind the popup and above the workspace. */
+
+dialog:is(
+    #action-confirmation,
+    #qr-preview,
+    .directory-dialog,
+    .workspace-dialog
+)::backdrop {
+    background: rgb(19 45 86 / 34%);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+}
+
+html[data-theme="dark"] dialog:is(
+    #action-confirmation,
+    #qr-preview,
+    .directory-dialog,
+    .workspace-dialog
+)::backdrop {
+    background: rgb(4 12 25 / 58%);
+}
+
+/* Frosted surface
+   bg-body on the existing confirmation and QR dialogs uses !important. */
+
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    dialog:is(
+        #action-confirmation,
+        #qr-preview,
+        .directory-dialog,
+        .workspace-dialog
+    ) {
+        background-color: var(--ws-glass, rgb(248 251 255 / 86%)) !important;
+        -webkit-backdrop-filter: blur(var(--ws-blur, 18px));
+        backdrop-filter: blur(var(--ws-blur, 18px));
+    }
+}
+
+/* Titles and keyboard focus */
+
+dialog:is(
+    #action-confirmation,
+    #qr-preview,
+    .directory-dialog,
+    .workspace-dialog
+) h2 {
+    color: var(--ws-heading, #172d63);
+    font-size: clamp(1.15rem, 2vw, 1.4rem);
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+dialog:is(
+    #action-confirmation,
+    #qr-preview,
+    .directory-dialog,
+    .workspace-dialog
+) :focus-visible {
+    outline: 3px solid var(--ws-border-focus, #2468b6);
+    outline-offset: 3px;
+}
+
+/* Shared confirmation dialog */
+
+dialog#action-confirmation {
+    width: min(30rem, calc(100% - 2rem));
+    padding: 0 !important;
+    border-radius: 1.5rem !important;
+    isolation: isolate;
+
+    background-color: var(--ws-glass, rgb(242 248 255 / 92%));
+    background-image:
+        radial-gradient(
+            ellipse at 95% 100%,
+            rgb(105 165 238 / 19%),
+            transparent 58%
+        ),
+        linear-gradient(
+            145deg,
+            var(--ws-glass-highlight) 0%,
+            transparent 56%
+        );
+
+    box-shadow:
+        inset 0 1px 1px rgb(255 255 255 / 65%),
+        inset 0 -1px 0 rgb(255 255 255 / 20%),
+        0 18px 54px rgb(16 43 81 / 24%);
+}
+
+/* Fine curved highlight along the upper edge */
+
+dialog#action-confirmation::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 10%;
+    width: 44%;
+    height: 1.4rem;
+    border-bottom: 1px solid var(--ws-glass-border);
+    border-radius: 0 0 90% 55%;
+    pointer-events: none;
+}
+
+dialog#action-confirmation::backdrop {
+    background: rgb(25 52 91 / 26%);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+}
+
+html[data-theme="dark"] dialog#action-confirmation::backdrop {
+    background: rgb(4 12 25 / 52%);
+}
+
+#action-confirmation form[method="dialog"] {
+    display: block;
+    margin: 0;
+    padding: clamp(1.5rem, 4vw, 2.25rem);
+}
+
+#action-confirmation .confirm-copy {
+    padding: 0.35rem 0 1.4rem;
+    text-align: center;
+}
+
+#action-confirmation #confirmation-question {
+    margin: 0;
+    padding: 0;
+    border: 0;
+
+    color: var(--ws-heading);
+    font-size: clamp(1.35rem, 2.5vw, 1.7rem);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+}
+
+#action-confirmation #confirmation-details {
+    margin: 0.85rem 0 0;
+    color: var(--ws-text);
+    font-size: 1rem;
+    line-height: 1.55;
+}
+
+#action-confirmation #confirmation-record:not([hidden]),
+#action-confirmation #confirmation-description:not([hidden]) {
+    display: block;
+}
+
+#action-confirmation #confirmation-record {
+    color: var(--ws-heading);
+    overflow-wrap: anywhere;
+}
+
+#action-confirmation #confirmation-description {
+    margin-top: 0.25rem;
+    color: var(--ws-muted);
+    font-size: 0.9375rem;
+}
+
+#action-confirmation .confirm-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--ws-border);
+}
+
+#action-confirmation .confirm-actions button {
+    min-height: 2.75rem;
+    padding: 0.6rem 0.75rem;
+    border-radius: 0.75rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+#action-confirmation button[value="cancel"] {
+    color: var(--ws-text);
+    background: var(--ws-glass-card);
+    border-color: var(--ws-border-hover);
+}
+
+#action-confirmation button[value="cancel"]:hover {
+    background: var(--ws-surface-hover);
+}
+
+#action-confirmation button[value="confirm"] {
+    color: #fff;
+    background: linear-gradient(180deg, #2378c9, #1059a5);
+    border-color: #165ea9;
+    box-shadow:
+        inset 0 1px 0 rgb(255 255 255 / 24%),
+        0 3px 9px rgb(13 79 155 / 20%);
+}
+
+#action-confirmation button[value="confirm"]:hover {
+    background: linear-gradient(180deg, #1d6ebc, #0c4f96);
+}
+
+/* Book QR preview
+   Keep the image crisp with a solid white quiet zone around the code. */
+
+dialog#qr-preview {
+    width: min(25rem, calc(100% - 2rem));
+    text-align: center;
+}
+
+#qr-preview h2 {
+    margin: 0;
+    text-align: left;
+}
+
+#qr-preview img {
+    display: block;
+    clear: both;
+    box-sizing: content-box;
+    width: min(11.25rem, 78%);
+    height: auto;
+    margin: 1.2rem auto 0.75rem;
+    padding: 0.75rem;
+
+    background: #fff;
+    border-radius: 0.7rem;
+    box-shadow: 0 2px 10px rgb(15 42 82 / 12%);
+    image-rendering: pixelated;
+}
+
+#qr-preview .font-monospace {
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto 1rem;
+    padding: 0.25rem 0.7rem;
+
+    color: var(--ws-heading, #172d63);
+    background: var(--ws-surface-active, #dce9f8);
+    border-radius: 2rem;
+    font-weight: 600;
+}
+
+#qr-preview > a.btn {
+    margin: 0.2rem;
+}
+
+/* Catalog add/edit forms need more horizontal space. */
+
+dialog.directory-dialog {
+    width: min(36rem, calc(100% - 2rem));
+    text-align: left;
+}
+
+dialog.directory-dialog h2 {
+    margin: 0 0 1rem;
+}
+
+dialog.directory-dialog .directory-actions {
+    flex-wrap: wrap;
+}
+
+/* Small screens */
+
+@media (max-width: 420px) {
+    #qr-preview > a.btn {
+        display: block;
+        width: 100%;
+        margin: 0.5rem 0 0;
+    }
+}

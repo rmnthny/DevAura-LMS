@@ -1,18 +1,10 @@
-
 @extends('layouts.public-login')
 
 @section('title', 'Sign In')
 
 @section('login-form')
-
 <section class="auth-card" aria-label="Library sign in">
-
-    <!-- ========================================
-         LEFT PANEL — SCHOOL BRANDING
-         ======================================== -->
-
     <aside class="auth-visual">
-
         @if(file_exists(public_path('images/school-building.jpg')))
             <img
                 src="{{ asset('images/school-building.jpg') }}"
@@ -21,21 +13,12 @@
             >
         @endif
 
-        <div
-            class="auth-visual-overlay"
-            aria-hidden="true"
-        ></div>
+        <div class="auth-visual-overlay" aria-hidden="true"></div>
 
         <div class="auth-visual-content">
+            <span class="auth-visual-label">LIBRARY MANAGEMENT SYSTEM</span>
 
-            <span class="auth-visual-label">
-                LIBRARY MANAGEMENT SYSTEM
-            </span>
-
-            <h1>
-                Your library,<br>
-                connected.
-            </h1>
+            <h1>Your library,<br>connected.</h1>
 
             <p>
                 Discover knowledge, manage library resources,
@@ -45,22 +28,12 @@
             <div class="auth-school-caption">
                 Upper Bicutan National High School
             </div>
-
         </div>
-
     </aside>
 
-    <!-- ========================================
-         RIGHT PANEL — SIGN-IN FORM
-         ======================================== -->
-
     <div class="auth-form-panel">
-
         <div class="auth-form-content">
-
-            <span class="auth-eyebrow">
-                AUTHORIZED ACCESS
-            </span>
+            <span class="auth-eyebrow">AUTHORIZED ACCESS</span>
 
             <h2>Welcome back!</h2>
 
@@ -68,65 +41,43 @@
                 Sign in to access your library account.
             </p>
 
-            <!-- LOGIN RATE-LIMIT MESSAGE -->
             @if(!empty($rateLimitMessage))
-                <div
-                    class="auth-alert auth-alert-error"
-                    role="alert"
-                >
+                <div class="auth-alert auth-alert-error" role="alert">
                     {{ $rateLimitMessage }}
                 </div>
             @endif
 
-            <!-- SUCCESS MESSAGE -->
             @if(session('status'))
-                <div
-                    class="auth-alert auth-alert-success"
-                    role="status"
-                >
+                <div class="auth-alert auth-alert-success" role="status">
                     {{ session('status') }}
                 </div>
             @endif
 
-            <!-- SESSION ERROR -->
             @if(session('error'))
-                <div
-                    class="auth-alert auth-alert-error"
-                    role="alert"
-                >
+                <div class="auth-alert auth-alert-error" role="alert">
                     {{ session('error') }}
                 </div>
             @endif
 
-            <!-- VALIDATION ERRORS -->
             @if($errors->any())
-                <div
-                    class="auth-alert auth-alert-error"
-                    role="alert"
-                >
+                <div class="auth-alert auth-alert-error" role="alert">
                     @foreach($errors->all() as $error)
                         <div>{{ $error }}</div>
                     @endforeach
                 </div>
             @endif
 
-            <!-- LOGIN FORM -->
             <form
-                method="POST"
-                action="{{ route('api.v1.login.attempt') }}"
                 id="loginForm"
                 class="auth-form"
+                method="POST"
+                action="{{ route('api.v1.login.attempt') }}"
                 autocomplete="on"
             >
-
                 @csrf
 
-                <!-- EMAIL ADDRESS -->
                 <div class="auth-field">
-
-                    <label for="login">
-                        Email address
-                    </label>
+                    <label for="login">Email address</label>
 
                     <input
                         type="email"
@@ -139,18 +90,12 @@
                         required
                         class="@error('login') auth-invalid @enderror"
                     >
-
                 </div>
 
-                <!-- PASSWORD -->
                 <div class="auth-field">
-
-                    <label for="password">
-                        Password
-                    </label>
+                    <label for="password">Password</label>
 
                     <div class="auth-password-wrapper">
-
                         <input
                             type="password"
                             id="password"
@@ -161,7 +106,6 @@
                             class="@error('password') auth-invalid @enderror"
                         >
 
-                        <!-- SINGLE PASSWORD VISIBILITY CONTROL -->
                         <button
                             type="button"
                             id="passwordToggle"
@@ -181,117 +125,124 @@
                                 stroke-linejoin="round"
                                 aria-hidden="true"
                             >
-                                <path
-                                    d="M2 12s3.5-7 10-7
-                                       10 7 10 7-3.5 7-10
-                                       7-10-7-10-7Z"
-                                />
-
-                                <circle
-                                    cx="12"
-                                    cy="12"
-                                    r="3"
-                                />
+                                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/>
+                                <circle cx="12" cy="12" r="3"/>
                             </svg>
                         </button>
-
                     </div>
-
                 </div>
 
-                <!-- SIGN IN BUTTON -->
-                <button
-                    type="submit"
-                    class="auth-submit"
-                    id="loginButton"
-                >
+                <button type="submit" class="auth-submit" id="loginButton">
                     Sign In
                 </button>
-
-            <p id="login-progress" role="status" aria-live="polite"></p>
             </form>
 
-            <!-- SUPPORT INFORMATION -->
             <div class="auth-divider"></div>
 
             <div class="auth-help">
-
-                <strong>
-                    Need assistance?
-                </strong>
-
+                <strong>Need assistance?</strong>
                 <p>
                     Please contact your school librarian
                     for account-related concerns.
                 </p>
-
             </div>
-
         </div>
-
     </div>
-
 </section>
 
+<dialog
+    id="signInPopup"
+    class="signin-orb"
+    aria-labelledby="signInTitle"
+    aria-describedby="signInDescription"
+>
+    <div class="signin-orb__content">
+        <img
+            class="signin-orb__logo"
+            src="{{ asset('images/devaura-logo.png') }}"
+            alt="DevAura"
+        >
+
+        <strong id="signInTitle" class="signin-orb__title">
+            Signing in…
+        </strong>
+
+        <span id="signInDescription" class="signin-orb__description">
+            Checking your library account.
+        </span>
+    </div>
+</dialog>
 @endsection
 
 @push('scripts')
-
 <script>
     (() => {
-        const password = document.getElementById('password');
-        const passwordToggle = document.getElementById('passwordToggle');
         const loginForm = document.getElementById('loginForm');
         const loginButton = document.getElementById('loginButton');
+        const password = document.getElementById('password');
+        const passwordToggle = document.getElementById('passwordToggle');
+        const popup = document.getElementById('signInPopup');
 
-        // Toggle password visibility.
-        if (password && passwordToggle) {
-            passwordToggle.addEventListener('click', () => {
-                const visible = password.type === 'password';
-
-                password.type = visible ? 'text' : 'password';
-
-                passwordToggle.setAttribute(
-                    'aria-label',
-                    visible ? 'Hide password' : 'Show password'
-                );
-
-                passwordToggle.setAttribute(
-                    'aria-pressed',
-                    String(visible)
-                );
-            });
+        function setPasswordVisible(visible) {
+            password.type = visible ? 'text' : 'password';
+            passwordToggle.setAttribute('aria-pressed', String(visible));
+            passwordToggle.setAttribute(
+                'aria-label',
+                visible ? 'Hide password' : 'Show password'
+            );
         }
 
-        // Prevent duplicate form submissions.
-        if (loginForm && loginButton) {
-            loginForm.addEventListener('submit', () => {
-                try { sessionStorage.setItem('library-sign-in', 'pending'); } catch {}
-                document.getElementById('login-progress').textContent = 'Signing in…';
-                loginButton.disabled = true;
-                loginButton.setAttribute('aria-busy', 'true');
-                loginButton.textContent = 'Signing in...';
-            });
+        passwordToggle.addEventListener('click', () => {
+            setPasswordVisible(password.type === 'password');
+        });
 
-            // Re-enable the submit button when restored from back/forward cache.
-            window.addEventListener('pagehide', () => {
+        loginForm.addEventListener('submit', event => {
+            if (loginButton.disabled) {
+                event.preventDefault();
+                return;
+            }
+
+            loginButton.disabled = true;
+            loginButton.setAttribute('aria-busy', 'true');
+            loginButton.textContent = 'Signing in…';
+
+            try {
+                sessionStorage.setItem('library-sign-in', 'pending');
+            } catch {
+                // Sign-in can continue when browser storage is unavailable.
+            }
+
+            if (typeof popup.showModal === 'function' && !popup.open) {
+                popup.showModal();
+            }
+        });
+
+        window.addEventListener('pagehide', () => {
+            password.value = '';
+            setPasswordVisible(false);
+        });
+
+        window.addEventListener('pageshow', event => {
+            if (popup.open) {
+                popup.close();
+            }
+
+            loginButton.disabled = false;
+            loginButton.removeAttribute('aria-busy');
+            loginButton.textContent = 'Sign In';
+
+            try {
+                sessionStorage.removeItem('library-sign-in');
+            } catch {
+                // The form also works without browser storage.
+            }
+
+            if (event.persisted) {
                 password.value = '';
-                password.type = 'password';
-            });
-            window.addEventListener('pageshow', event => {
-                try { sessionStorage.removeItem('library-sign-in'); } catch {}
-                if (event.persisted) {
-                    password.value = '';
-                    password.type = 'password';
-                    location.reload();
-                    return;
-                }
-                loginButton.disabled = false;
-                loginButton.removeAttribute('aria-busy');
-                loginButton.textContent = 'Sign In';
-            });
-        }
+                setPasswordVisible(false);
+                window.location.reload();
+            }
+        });
     })();
 </script>
-
 @endpush

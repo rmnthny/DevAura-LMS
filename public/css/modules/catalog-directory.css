@@ -1,0 +1,322 @@
+/* ==================================================
+   UBNHS LMS — Catalog directory
+   Genres, Authors, and Publishers
+   ================================================== */
+
+/* Page layout inside the shared glass workspace */
+
+.catalog-directory {
+    display: grid;
+    gap: 1rem;
+    min-width: 0;
+    color: var(--ws-text);
+}
+
+.catalog-directory > .catalog-nav {
+    justify-self: start;
+    max-width: 100%;
+}
+
+.directory-bar,
+.directory-heading,
+.directory-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.directory-bar {
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+.directory-heading {
+    min-width: 0;
+}
+
+/* Page heading and module icon */
+
+.directory-heading h1 {
+    margin: 0;
+    color: var(--ws-heading);
+    font-size: var(--ws-page-title, 1.75rem);
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+.directory-heading-icon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 3rem;
+    height: 3rem;
+
+    color: var(--ws-heading);
+    background: var(--ws-surface-active);
+    border: 1px solid var(--ws-glass-border);
+    border-radius: 0.8rem;
+    box-shadow:
+        inset 0 1px 0 rgb(255 255 255 / 28%),
+        0 3px 8px rgb(20 40 75 / 8%);
+
+    font-size: 1.35rem;
+}
+
+/* Page description, filter guide, and result count */
+
+.directory-heading p,
+.directory-filter #catalog-guide,
+.directory-card > .directory-bar p {
+    margin: 0.25rem 0 0;
+    color: var(--ws-muted);
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
+/* List card and add/edit dialogs */
+
+.directory-card,
+.directory-dialog {
+    box-sizing: border-box;
+    min-width: 0;
+    padding: clamp(1rem, 1.6vw, 1.35rem);
+
+    color: var(--ws-text);
+    background: var(--ws-surface);
+    border: 1px solid var(--ws-border);
+    border-radius: 0.9rem;
+    box-shadow: 0 4px 16px rgb(20 40 75 / 8%);
+}
+
+.directory-card h2,
+.directory-dialog h2 {
+    margin: 0;
+    color: var(--ws-heading);
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+/* Collection filters */
+
+.directory-filter {
+    background: var(--ws-glass-card, var(--ws-surface));
+    border-color: var(--ws-glass-border);
+}
+
+.directory-filter form {
+    margin-top: 0.85rem;
+}
+
+.directory-filter label {
+    display: block;
+    margin-bottom: 0.35rem;
+    color: var(--ws-text);
+    font-size: 0.9375rem;
+    font-weight: 600;
+}
+
+.directory-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: stretch;
+    gap: 0.5rem;
+}
+
+.directory-controls .form-control {
+    width: 100%;
+    min-width: 0;
+    min-height: 2.5rem;
+    font-size: 1rem;
+}
+
+.directory-controls .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    min-height: 2.5rem;
+    padding-inline: 1rem;
+    white-space: nowrap;
+}
+
+.directory-filter #catalog-guide {
+    margin-top: 0.45rem;
+}
+
+/* Results header and rows-per-page selector */
+
+.directory-card > .directory-bar {
+    margin-bottom: 1rem;
+}
+
+.directory-card > .directory-bar label {
+    margin: 0;
+    color: var(--ws-text);
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.directory-card select[name="per_page"] {
+    min-width: 4.25rem;
+    min-height: 2.25rem;
+    font-size: 0.9375rem;
+}
+
+/* Catalog table */
+
+.directory-card > .table-responsive {
+    border: 1px solid var(--ws-border);
+    border-radius: 0.7rem;
+}
+
+.directory-table {
+    width: 100%;
+    margin: 0;
+    border-collapse: collapse;
+
+    color: var(--ws-text);
+    background: var(--ws-surface);
+    font-size: 1rem;
+    line-height: 1.45;
+}
+
+.directory-table th,
+.directory-table td {
+    padding: 0.7rem 0.9rem;
+    text-align: left;
+    vertical-align: middle;
+}
+
+.directory-table thead {
+    color: var(--ws-heading);
+    background: var(--ws-surface-active);
+}
+
+.directory-table thead th {
+    font-size: 0.875rem;
+    font-weight: 650;
+}
+
+.directory-table tbody th[scope="row"] {
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+.directory-table tbody tr + tr {
+    border-top: 1px solid var(--ws-border);
+}
+
+.directory-table tbody tr:focus-within {
+    background: var(--ws-surface-hover);
+}
+
+@media (hover: hover) {
+    .directory-table tbody tr:hover {
+        background: var(--ws-surface-hover);
+    }
+}
+
+/* Edit and delete controls */
+
+.directory-actions {
+    justify-content: flex-end;
+    gap: 0.5rem;
+}
+
+.directory-actions > form {
+    margin: 0;
+}
+
+.directory-actions > .btn,
+.directory-actions > form > .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    min-height: 2rem;
+    white-space: nowrap;
+}
+
+/* Add and edit dialogs */
+
+.directory-dialog {
+    width: min(36rem, calc(100% - 2rem));
+    max-height: calc(100dvh - 2rem);
+    margin: auto;
+    overflow-y: auto;
+    text-align: left;
+    box-shadow: 0 16px 48px rgb(14 32 62 / 22%);
+}
+
+.directory-dialog h2 {
+    margin-bottom: 1rem;
+    font-size: 1.25rem;
+}
+
+.directory-dialog .form-label {
+    color: var(--ws-text);
+    font-size: 0.9375rem;
+    font-weight: 600;
+}
+
+.directory-dialog .form-control,
+.directory-dialog .form-select {
+    font-size: 1rem;
+}
+
+.directory-dialog::backdrop {
+    background: rgb(14 32 62 / 45%);
+}
+
+/* Pagination below the results table */
+
+.directory-card > nav {
+    margin-top: 1rem;
+}
+
+.directory-card .pagination {
+    flex-wrap: wrap;
+    margin-bottom: 0;
+}
+
+/* Small screens */
+
+@media (max-width: 600px) {
+    .catalog-directory {
+        gap: 0.85rem;
+    }
+
+    .catalog-directory > .catalog-nav {
+        justify-self: stretch;
+        overflow-x: auto;
+    }
+
+    .directory-card,
+    .directory-dialog {
+        padding: 0.9rem;
+    }
+
+    .directory-heading-icon {
+        flex-basis: 2.6rem;
+        height: 2.6rem;
+        font-size: 1.15rem;
+    }
+
+    .directory-controls {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .directory-controls .form-control {
+        grid-column: 1 / -1;
+    }
+
+    .directory-table th,
+    .directory-table td {
+        padding: 0.65rem 0.5rem;
+    }
+
+    .directory-actions {
+        flex-wrap: wrap;
+        gap: 0.35rem;
+    }
+}

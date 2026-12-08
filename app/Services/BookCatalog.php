@@ -21,9 +21,37 @@ class BookCatalog
             ->orderBy('book_title')->orderBy('book_id')->paginate(20)->withQueryString();
     }
 
-    public function searchForMembers(array $filters): LengthAwarePaginator
+    public function searchCollection(array $filters, int $perPage = 5): LengthAwarePaginator
+    {
+        $matches = $this->filter(Book::query(), $filters);
+
+        // Paginate titles first so their physical copies stay on the same page.
+        $titles = (clone $matches)
+            ->select('book_title', 'isbn')
+            ->groupBy('book_title', 'isbn')
+            ->orderBy('book_title')
+            ->orderBy('isbn')
+            ->paginate($perPage)
+            ->withQueryString();
+
+        // Keep the same filters when opening a title's copy list.
+        foreach ($titles as $title) {
+            $copies = (clone $matches)
+                ->where('book_title', $title->book_title)
+                ->where('isbn', $title->isbn)
+                ->orderBy('book_id')
+                ->get();
+
+            $title->setRelation('matchingCopies', $copies);
+        }
+
+        return $titles;
+    }
+
+    public function searchForMembers(array $filters, int $perPage = 20): LengthAwarePaginator
     {
         $availableCopies = 'MAX(CASE WHEN book_status = ? THEN 1 ELSE 0 END)';
+
         $query = $this->filter(Book::query(), Arr::only($filters, ['title', 'isbn', 'genre_id']))
             ->with(['genre', 'authors'])
             ->select('book_title', 'isbn', 'genre_id')
@@ -47,7 +75,11 @@ class BookCatalog
             );
         }
 
-        return $query->orderBy('book_title')->orderBy('isbn')->orderBy('genre_id')->paginate(20)->withQueryString();
+        return $query->orderBy('book_title')
+            ->orderBy('isbn')
+            ->orderBy('genre_id')
+            ->paginate($perPage)
+            ->withQueryString();
     }
 
     private function filter(Builder $query, array $filters): Builder
