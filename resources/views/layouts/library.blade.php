@@ -716,7 +716,7 @@
                 <!-- SUCCESS MESSAGE -->
 
                 <p id="login-feedback"
-                   class="alert alert-success d-print-none"
+                   class="alert {{ session('status') === 'Already timed in. Your original time was kept.' ? 'alert-warning' : 'alert-success' }} d-print-none"
                    role="status"
                    hidden></p>
 

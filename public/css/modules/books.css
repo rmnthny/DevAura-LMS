@@ -658,3 +658,164 @@ html[data-theme="dark"] .books-filter-indicator {
         transform: none !important;
     }
 }
+/* ==================================================
+   BOOK MANAGEMENT — Expandable book collection
+   ================================================== */
+
+.edition-list {
+    --edition-columns: 1rem minmax(0, 1.8fr) minmax(0, 1fr) minmax(8rem, 0.7fr);
+
+    display: grid;
+    gap: 0.45rem;
+    padding: 0.85rem 1rem 1rem;
+    color: var(--ws-text);
+}
+
+/* Keep the headings aligned with each book row. */
+.edition-head,
+.edition > summary {
+    display: grid;
+    grid-template-columns: var(--edition-columns);
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.75rem 1rem;
+}
+
+.edition-head {
+    border: 1px solid var(--ws-border);
+    border-radius: 0.7rem;
+    background: var(--ws-surface-active, #dceafa);
+    color: var(--ws-heading, #193665);
+    font-size: 0.875rem;
+    font-weight: 700;
+}
+
+/* Reserve the same space as the disclosure arrow. */
+.edition-head::before {
+    content: "";
+}
+
+/* One expandable row per title. */
+.edition {
+    min-width: 0;
+    border: 1px solid var(--ws-border);
+    border-radius: 0.8rem;
+    background: linear-gradient(
+        110deg,
+        var(--ws-surface),
+        var(--ws-surface-secondary, var(--ws-surface))
+    );
+    box-shadow: 0 2px 6px rgb(25 54 98 / 5%);
+}
+
+.edition > summary {
+    min-height: 2.75rem;
+    border-radius: inherit;
+    list-style: none;
+    cursor: pointer;
+    font-size: 0.9375rem;
+    overflow-wrap: anywhere;
+}
+
+.edition > summary::-webkit-details-marker {
+    display: none;
+}
+
+.edition > summary::before {
+    content: "";
+    justify-self: center;
+    width: 0.5rem;
+    height: 0.5rem;
+    border: solid var(--ws-blue, #2468b6);
+    border-width: 0 2px 2px 0;
+    transform: rotate(-45deg);
+}
+
+.edition[open] {
+    background: var(--ws-info-soft, #e9f3ff);
+}
+
+.edition[open] > summary::before {
+    transform: rotate(45deg);
+}
+
+.edition > summary:focus-visible {
+    outline: 2px solid var(--ws-blue, #2468b6);
+    outline-offset: -3px;
+}
+
+.edition-count {
+    color: var(--ws-blue, #2468b6);
+    font-weight: 650;
+}
+
+/* Full-width panel for individual copies. */
+.edition-copies {
+    margin: 0 0.8rem 0.8rem;
+    padding: 0 1rem;
+    list-style: none;
+    border: 1px solid var(--ws-border);
+    border-radius: 0.7rem;
+    background: var(--ws-surface, #fff);
+}
+
+.edition-copies > li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    padding: 0.8rem 0;
+}
+
+.edition-copies > li + li {
+    border-top: 1px solid var(--ws-border);
+}
+
+.edition-copies > li.is-selected {
+    background: var(--ws-info-soft, #e9f3ff);
+}
+
+.edition-copies .books-row-actions {
+    flex-wrap: wrap;
+    margin-inline-start: auto;
+}
+
+/* Small screens: ISBN below the title, copy count on the right. */
+@media (max-width: 640px) {
+    .edition-list {
+        padding: 0.6rem;
+    }
+
+    .edition-head {
+        display: flex;
+        justify-content: space-between;
+    }
+
+    .edition-head::before,
+    .edition-head > :nth-child(2) {
+        display: none;
+    }
+
+    .edition > summary {
+        grid-template-columns: 0.75rem minmax(0, 1fr) auto;
+        gap: 0.35rem 0.65rem;
+        padding: 0.7rem;
+    }
+
+    .edition > summary > span:nth-child(2) {
+        grid-column: 2;
+        grid-row: 2;
+        color: var(--ws-muted);
+        font-size: 0.8125rem;
+    }
+
+    .edition-count {
+        grid-column: 3;
+        grid-row: 1;
+    }
+
+    .edition-copies .books-row-actions {
+        flex-basis: 100%;
+        margin-inline-start: 0;
+    }
+}

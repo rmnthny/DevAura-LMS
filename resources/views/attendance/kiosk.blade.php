@@ -18,6 +18,7 @@
 <body class="kiosk-body">
 @php
     $kioskFeedback = session('kiosk_status');
+    $alreadyInside = $kioskFeedback === 'Already timed in. Your original time was kept.';
     $kioskUnavailable = $unavailable ?? false;
     $kioskIsOpen = $open ?? false;
 @endphp
@@ -187,24 +188,28 @@
                     </section>
 
                 @elseif($kioskFeedback)
-
                     <section class="kiosk-state-card">
-                        <div class="kiosk-state-icon kiosk-success">
-                            <i class="bi bi-check-circle"
-                               aria-hidden="true"></i>
+                        <div class="kiosk-state-icon {{ $alreadyInside ? 'kiosk-warning' : 'kiosk-success' }}">
+                            <i
+                                class="bi {{ $alreadyInside ? 'bi-exclamation-triangle' : 'bi-check-circle' }}"
+                                aria-hidden="true"
+                            ></i>
                         </div>
 
-                        <h3>Attendance recorded</h3>
+                        <h3>{{ $alreadyInside ? 'Already timed in' : 'Attendance recorded' }}</h3>
 
                         <p role="status">
-                            {{ $kioskFeedback }}
+                            {{ $alreadyInside
+                                ? 'Your visit is still open. Your original Time In was kept. Choose Time Out when you leave.'
+                                : $kioskFeedback }}
                         </p>
 
-                        <a class="btn btn-primary kiosk-state-button"
-                           href="{{ route('kiosk.index') }}">
-                            <i class="bi bi-arrow-repeat"
-                               aria-hidden="true"></i>
-                            Resume
+                        <a
+                            class="btn btn-primary kiosk-state-button"
+                            href="{{ route('kiosk.index') }}"
+                        >
+                            <i class="bi bi-arrow-repeat" aria-hidden="true"></i>
+                            {{ $alreadyInside ? 'Back to attendance' : 'Resume' }}
                         </a>
                     </section>
 

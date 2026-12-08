@@ -1,409 +1,449 @@
-
-/* ==========================================
-   UBNHS LMS — Book Borrowing
-   Modern Academic Glass 2.1
-   Scoped module stylesheet
-   ========================================== */
+/* UBNHS LMS — Book Borrowing */
 
 .borrowing-page {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
+    --borrow-heading: var(--ws-heading, #172d63);
+    --borrow-text: var(--ws-text, #21344e);
+    --borrow-muted: var(--ws-muted, #586b82);
+    --borrow-surface: var(--ws-surface, #fff);
+    --borrow-soft: var(--ws-surface-secondary, #f1f6fd);
+    --borrow-info: var(--ws-info-soft, #e8f1fc);
+    --borrow-line: var(--ws-border, #d5e1ef);
+    --borrow-hover: var(--ws-surface-hover, #e9f2fd);
+    --borrow-focus: var(--bs-primary, #2468b6);
+
+    container: borrowing / inline-size;
+    display: grid;
+    gap: 18px;
+    width: 100%;
     min-width: 0;
-    color: var(--ws-text, #1b2941);
+    color: var(--borrow-text);
 }
 
-.borrowing-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    flex-wrap: wrap;
+.borrowing-page [hidden] {
+    display: none !important;
 }
+
+/* Page heading */
 
 .borrowing-heading {
     display: flex;
     align-items: center;
-    gap: 15px;
-}
-
-.borrowing-heading-icon {
-    display: grid;
-    place-items: center;
-    flex: none;
-    width: 58px;
-    height: 58px;
-    border-radius: 16px;
-    background: #dceafa;
-    color: #2468b6;
-    font-size: 26px;
+    gap: 14px;
 }
 
 .borrowing-eyebrow {
-    color: #2468b6;
+    display: block;
+    margin-bottom: 4px;
+    color: var(--borrow-heading);
     font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 1.4px;
+    font-weight: 750;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
 }
 
 .borrowing-heading h1 {
-    margin: 3px 0 4px;
-    font-size: clamp(25px, 2.5vw, 32px);
-    font-weight: 800;
-    color: var(--ws-heading, #172d63);
-}
-
-.borrowing-heading p {
     margin: 0;
-    color: var(--ws-muted, #64748b);
-    font-size: 14px;
+    color: var(--borrow-heading);
+    font-size: clamp(26px, 3vw, 34px);
+    font-weight: 800;
+    line-height: 1.15;
 }
 
-.borrowing-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1.3fr) minmax(320px, .9fr);
-    gap: 18px;
-    align-items: start;
-}
-
-.borrowing-side {
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-    min-width: 0;
-}
-
-.borrowing-card {
-    min-width: 0;
-    padding: clamp(20px, 2vw, 28px);
-    background: var(--ws-surface, #fff);
-    border: 1px solid var(--ws-border, #dce5f0);
-    border-radius: 18px;
-    box-shadow: var(--ws-shadow, 0 8px 25px rgba(23,45,99,.07));
-}
-
-.borrowing-card-heading {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 24px;
-}
-
-.borrowing-section-icon {
-    display: grid;
-    place-items: center;
-    flex: none;
-    width: 45px;
-    height: 45px;
-    color: #2468b6;
-    background: #eaf2fb;
-    border-radius: 12px;
-    font-size: 21px;
-}
-
-.borrowing-card-heading h2 {
-    margin: 0 0 4px;
-    color: var(--ws-heading, #172d63);
-    font-size: 19px;
-    font-weight: 750;
-}
-
+.borrowing-heading p,
 .borrowing-card-heading p {
-    margin: 0;
-    color: var(--ws-muted, #64748b);
-    font-size: 12px;
-}
-
-.borrowing-form,
-.borrowing-search-form {
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-}
-
-.borrowing-field-block {
-    padding: 18px;
-    border: 1px solid var(--ws-border, #dce5f0);
-    border-radius: 13px;
-    background: var(--ws-surface-secondary, #f7faff);
-}
-
-.borrowing-field-heading {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 14px;
-    color: var(--ws-heading, #172d63);
-    font-size: 15px;
-}
-
-.borrowing-step {
-    display: grid;
-    place-items: center;
-    width: 29px;
-    height: 29px;
-    flex: none;
-    background: #dceafa;
-    color: #2468b6;
-    border-radius: 9px;
-    font-size: 11px;
-    font-weight: 800;
-}
-
-.borrowing-page .form-label {
-    display: block;
-    margin-bottom: 8px;
-    color: var(--ws-text, #1b2941);
-    font-size: 13px;
-    font-weight: 650;
-}
-
-.borrowing-page .form-control {
-    min-height: 48px;
-    border-radius: 10px;
-    border: 1px solid var(--ws-border-hover, #c3d6ec);
-    background: var(--ws-surface, #fff);
-    color: var(--ws-text, #1b2941);
-    font-size: 14px;
-}
-
-.borrowing-page .form-control:focus {
-    border-color: #2468b6;
-    box-shadow: 0 0 0 4px rgba(36,104,182,.12);
-}
-
-.borrowing-field-hint {
-    margin: 8px 0 0;
-    color: var(--ws-muted, #64748b);
-    font-size: 12px;
-    line-height: 1.6;
-}
-
-.borrowing-selection {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    min-width: 0;
-    flex-wrap: wrap;
-    padding: 12px;
-    border: 1px solid #cfe3f6;
-    background: var(--ws-info-soft, #eaf2fb);
-    border-radius: 11px;
-}
-
-.borrowing-selection-icon {
-    display: grid;
-    place-items: center;
-    width: 37px;
-    height: 37px;
-    flex: none;
-    border-radius: 10px;
-    background: var(--ws-surface, #fff);
-    color: #2468b6;
-    font-size: 18px;
-}
-
-.borrowing-selection-content {
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-    flex: 1;
-    min-width: 0;
-}
-
-.borrowing-selection-content small {
-    font-size: 11px;
-    color: var(--ws-muted, #64748b);
-}
-
-.borrowing-selection-content strong {
-    font-size: 13px;
-    color: var(--ws-text, #1b2941);
-    overflow-wrap: anywhere;
-}
-
-.borrowing-selection > a {
-    color: #2468b6;
-    font-size: 12px;
-    font-weight: 700;
-}
-
-.borrowing-due {
-    display: flex;
-    gap: 12px;
-    align-items: flex-start;
-    padding: 17px;
-    border: 1px solid #d0e2f5;
-    border-radius: 12px;
-    background: var(--ws-info-soft, #eaf2fb);
-}
-
-.borrowing-due > i {
-    color: #2468b6;
-    font-size: 22px;
-}
-
-.borrowing-due strong {
-    display: block;
-    font-size: 14px;
-    color: var(--ws-heading, #172d63);
-}
-
-.borrowing-due p {
     margin: 5px 0 0;
-    font-size: 13px;
-    line-height: 1.65;
-    color: var(--ws-text, #1b2941);
-}
-
-.borrowing-page .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    min-height: 46px;
-    padding: 10px 18px;
-    border-radius: 10px;
-    font-weight: 650;
-}
-
-.borrowing-submit .btn {
-    min-width: 200px;
-}
-
-.borrowing-search-form .btn {
-    align-self: flex-start;
-}
-
-.borrowing-results {
-    margin-top: 22px;
-    border-top: 1px solid var(--ws-border, #dce5f0);
-    padding-top: 17px;
-}
-
-.borrowing-results h3 {
+    color: var(--borrow-muted);
     font-size: 14px;
-    font-weight: 750;
-    color: var(--ws-heading, #172d63);
-    margin: 0 0 12px;
-}
-
-.borrowing-results ul {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-
-.borrowing-results li a {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 12px;
-    border-radius: 10px;
-    border: 1px solid var(--ws-border, #dce5f0);
-    text-decoration: none;
-    color: var(--ws-text, #1b2941);
-    overflow-wrap: anywhere;
-}
-
-.borrowing-results li a:hover {
-    background: var(--ws-surface-hover, #eef5ff);
-    border-color: var(--ws-border-hover, #b6cdeb);
-}
-
-.borrowing-results li a span {
-    flex: 1;
-    min-width: 0;
-    font-size: 13px;
-    font-weight: 650;
-}
-
-.borrowing-results li a small {
-    display: block;
-    margin-top: 3px;
-    color: var(--ws-muted, #64748b);
-    font-weight: 400;
-}
-
-.borrowing-no-results {
-    padding: 13px;
-    border: 1px dashed var(--ws-border, #dce5f0);
-    border-radius: 10px;
-    color: var(--ws-muted, #64748b);
-    font-size: 13px;
-}
-
-.borrowing-guideline {
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
-    padding: 13px 0;
-    border-top: 1px solid var(--ws-border, #dce5f0);
-}
-
-.borrowing-guideline span {
-    display: grid;
-    place-items: center;
-    flex: none;
-    width: 29px;
-    height: 29px;
-    border-radius: 9px;
-    background: var(--ws-info-soft, #eaf2fb);
-    color: #2468b6;
-    font-size: 11px;
-    font-weight: 750;
-}
-
-.borrowing-guideline p {
-    margin: 2px 0 0;
-    color: var(--ws-text, #1b2941);
-    font-size: 13px;
-    line-height: 1.6;
+    line-height: 1.5;
 }
 
 .borrowing-alert {
     display: flex;
     align-items: flex-start;
-    gap: 11px;
+    gap: 10px;
+    margin: 0;
     border-radius: 12px;
 }
 
-@media (max-width: 1050px) {
-    .borrowing-grid {
-        grid-template-columns: minmax(0, 1fr);
-    }
+/* Use the available panel width, including when the sidebar is expanded. */
 
-    .borrowing-side {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+.borrowing-grid,
+.borrowing-side {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    align-items: start;
+    gap: 16px;
+    min-width: 0;
+}
+
+@container borrowing (min-width: 880px) {
+    .borrowing-grid {
+        grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
     }
 }
 
-@media (max-width: 700px) {
-    .borrowing-side {
-        grid-template-columns: 1fr;
-    }
+.borrowing-card {
+    min-width: 0;
+    padding: clamp(18px, 2cqi, 26px);
+    border: 1px solid var(--borrow-line);
+    border-radius: 16px;
+    background: var(--borrow-surface);
+    background: linear-gradient(
+        135deg,
+        var(--borrow-surface) 40%,
+        color-mix(in srgb, var(--borrow-soft) 88%, transparent)
+    );
+    box-shadow: var(--ws-shadow, 0 6px 20px rgb(25 55 96 / 8%));
+}
 
-    .borrowing-heading-icon {
-        width: 47px;
-        height: 47px;
-        font-size: 22px;
+.borrowing-card-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.borrowing-card-heading h2 {
+    margin: 0;
+    color: var(--borrow-heading);
+    font-size: 19px;
+    font-weight: 750;
+    line-height: 1.3;
+}
+
+.borrowing-side .borrowing-card-heading {
+    margin-bottom: 12px;
+}
+
+/* Checkout and fallback search forms */
+
+.borrowing-form,
+.borrowing-search-form {
+    display: grid;
+    gap: 14px;
+    min-width: 0;
+}
+
+.borrowing-field-block,
+.borrowing-due {
+    min-width: 0;
+    padding: 16px 18px;
+    border: 1px solid var(--borrow-line);
+    border-radius: 12px;
+    background: var(--borrow-soft);
+}
+
+.borrowing-field-heading {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+    color: var(--borrow-heading);
+    font-size: 16px;
+    line-height: 1.35;
+}
+
+.borrowing-page .form-label {
+    display: block;
+    margin: 0 0 6px;
+    color: var(--borrow-text);
+    font-size: 14px;
+    font-weight: 650;
+}
+
+.borrowing-page .form-control {
+    width: 100%;
+    min-width: 0;
+    min-height: 42px;
+    padding: 9px 12px;
+    color: var(--borrow-text);
+    background: var(--borrow-surface);
+    border: 1px solid var(--ws-border-hover, var(--borrow-line));
+    border-radius: 9px;
+    font: inherit;
+    font-size: 14px;
+}
+
+.borrowing-page .form-control::placeholder {
+    color: var(--borrow-muted);
+    opacity: 1;
+}
+
+.borrowing-page .form-control:focus {
+    border-color: var(--borrow-focus);
+    box-shadow: 0 0 0 3px rgb(50 119 202 / 17%);
+}
+
+.borrowing-page :is(button, a):focus-visible {
+    outline: 3px solid var(--borrow-focus);
+    outline-offset: 2px;
+}
+
+.borrowing-field-hint,
+.borrowing-field-block [role="status"] {
+    margin: 8px 0 0;
+    color: var(--borrow-muted);
+    font-size: 13px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.borrowing-field-block [role="status"]:empty {
+    margin: 0;
+}
+
+.borrowing-page .btn {
+    min-height: 40px;
+    padding: 8px 15px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 650;
+}
+
+.borrowing-search-form > .btn {
+    justify-self: start;
+}
+
+.borrowing-submit .btn {
+    width: 100%;
+    min-height: 46px;
+}
+
+/* Choices inserted by borrowing-search.js */
+
+.borrowing-field-block > .d-grid:not(:empty) {
+    margin-top: 8px;
+    gap: 6px !important;
+}
+
+.borrowing-field-block .d-grid > button,
+.borrowing-results li > a {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+    width: 100%;
+    min-width: 0;
+    min-height: 42px;
+    padding: 10px 12px;
+    border: 1px solid var(--borrow-line);
+    border-radius: 9px;
+    color: var(--borrow-text);
+    background: var(--borrow-surface);
+    box-shadow: none;
+    text-align: left;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.borrowing-field-block .d-grid > button:hover,
+.borrowing-results li > a:hover {
+    color: var(--borrow-heading);
+    background: var(--borrow-hover);
+    border-color: var(--ws-border-hover, #9dbbe0);
+}
+
+/* Selected records and server-rendered search results */
+
+.borrowing-selection {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px;
+    border: 1px solid var(--borrow-line);
+    border-radius: 10px;
+    background: var(--borrow-surface);
+}
+
+.borrowing-selection-content {
+    display: grid;
+    gap: 3px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.borrowing-selection-content small,
+.borrowing-results li small {
+    display: block;
+    color: var(--borrow-muted);
+    font-size: 13px;
+    font-weight: 400;
+}
+
+.borrowing-selection > a {
+    font-size: 14px;
+    font-weight: 650;
+}
+
+.borrowing-results {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--borrow-line);
+}
+
+.borrowing-results h3 {
+    margin: 0 0 8px;
+    color: var(--borrow-heading);
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.borrowing-results ul {
+    display: grid;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.borrowing-results li > a > span {
+    flex: 1;
+    min-width: 0;
+}
+
+.borrowing-no-results {
+    padding: 10px 12px;
+    border: 1px dashed var(--borrow-line);
+    border-radius: 9px;
+    color: var(--borrow-muted);
+    font-size: 14px;
+}
+
+/* Borrower, book copy, and due date summaries */
+
+.borrowing-summary-list {
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid var(--borrow-line);
+    border-radius: 10px;
+    background: var(--borrow-surface);
+}
+
+.borrowing-summary-row {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    align-items: baseline;
+    gap: 12px;
+    padding: 9px 12px;
+    font-size: 14px;
+    line-height: 1.45;
+}
+
+.borrowing-summary-row + .borrowing-summary-row {
+    border-top: 1px solid var(--borrow-line);
+}
+
+.borrowing-summary-row dt {
+    margin: 0;
+    color: var(--borrow-muted);
+    font-weight: 500;
+}
+
+.borrowing-summary-row dd {
+    min-width: 0;
+    margin: 0;
+    color: var(--borrow-heading);
+    font-weight: 650;
+    overflow-wrap: anywhere;
+}
+
+#copy-summary-code,
+#borrower-summary-reference,
+.borrowing-summary-row time {
+    font-variant-numeric: tabular-nums;
+}
+
+.borrowing-summary > .borrowing-field-hint {
+    margin: 0;
+}
+
+/* Borrowing period and circulation guidelines */
+
+.borrowing-due {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    background: var(--borrow-info);
+}
+
+.borrowing-due > i {
+    flex: none;
+    color: var(--borrow-heading);
+    font-size: 18px;
+}
+
+.borrowing-due strong {
+    color: var(--borrow-heading);
+    font-size: 15px;
+}
+
+.borrowing-due p,
+.borrowing-guideline p {
+    margin: 0;
+    color: var(--borrow-text);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.borrowing-due p {
+    margin-top: 4px;
+}
+
+.borrowing-guideline {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    padding: 10px 0;
+    border-top: 1px solid var(--borrow-line);
+}
+
+.borrowing-guideline:last-child {
+    padding-bottom: 0;
+}
+
+.borrowing-guideline > span {
+    flex: none;
+    padding: 3px 7px;
+    border-radius: 6px;
+    color: var(--borrow-heading);
+    background: var(--borrow-info);
+    font-size: 12px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Narrow panels and mobile */
+
+@container borrowing (max-width: 480px) {
+    .borrowing-grid,
+    .borrowing-side {
+        gap: 12px;
     }
 
     .borrowing-card {
-        padding: 18px;
+        padding: 15px;
+        border-radius: 13px;
     }
 
-    .borrowing-field-block {
-        padding: 14px;
+    .borrowing-field-block,
+    .borrowing-due {
+        padding: 13px;
     }
 
-    .borrowing-submit .btn,
-    .borrowing-search-form .btn {
-        width: 100%;
+    .borrowing-summary-row {
+        gap: 8px;
+        padding: 9px 10px;
+    }
+
+    .borrowing-page .form-control {
+        font-size: 16px;
     }
 }
 
@@ -411,143 +451,7 @@
     .borrowing-page *,
     .borrowing-page *::before,
     .borrowing-page *::after {
-        transition: none !important;
         animation: none !important;
-    }
-}
-
-/* ==========================================
-   BOOK BORROWING — BALANCED CARD LAYOUT
-   Sprint 3–4 UI/UX
-   ========================================== */
-
-/* Main columns share the same bottom edge */
-.borrowing-grid {
-    display: grid;
-    grid-template-columns:
-        minmax(0, 1.35fr)
-        minmax(340px, 1fr);
-    gap: 18px;
-    align-items: stretch;
-}
-
-/* Left card occupies its full column height */
-.borrowing-checkout {
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-    min-width: 0;
-}
-
-/* Distribute content naturally inside checkout */
-.borrowing-checkout .borrowing-form {
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-    gap: 15px;
-}
-
-/* Consistent field block spacing */
-.borrowing-field-block {
-    padding: 17px 19px;
-}
-
-/* Due-date card stays near the submit action */
-.borrowing-due {
-    margin-top: auto;
-}
-
-/* Full-width checkout action */
-.borrowing-submit {
-    display: flex;
-    width: 100%;
-}
-
-.borrowing-submit .btn {
-    width: 100%;
-    min-height: 48px;
-}
-
-/* Right side fills the same height as checkout */
-.borrowing-side {
-    display: grid;
-    grid-template-rows: auto minmax(0, 1fr);
-    gap: 18px;
-    height: 100%;
-    min-width: 0;
-}
-
-/* Search card remains content-sized */
-.borrowing-search {
-    min-height: 0;
-}
-
-/* Guidelines expand to fill remaining space */
-.borrowing-guidelines {
-    display: flex;
-    flex-direction: column;
-    min-height: 0;
-}
-
-/* Equal distribution of guideline rows */
-.borrowing-guideline {
-    display: flex;
-    flex: 1 1 auto;
-    align-items: center;
-    min-height: 48px;
-    padding: 10px 0;
-}
-
-/* Prevent heading from stretching */
-.borrowing-guidelines .borrowing-card-heading {
-    flex-shrink: 0;
-    margin-bottom: 15px;
-}
-
-/* Unified card dimensions */
-.borrowing-card {
-    border-radius: 17px;
-    padding: 24px;
-}
-
-/* TABLET */
-@media (max-width: 1050px) {
-    .borrowing-grid {
-        grid-template-columns: minmax(0, 1fr);
-        align-items: start;
-    }
-
-    .borrowing-checkout {
-        height: auto;
-    }
-
-    .borrowing-due {
-        margin-top: 0;
-    }
-
-    .borrowing-side {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        grid-template-rows: auto;
-        height: auto;
-        align-items: stretch;
-    }
-}
-
-/* MOBILE */
-@media (max-width: 700px) {
-    .borrowing-side {
-        grid-template-columns: minmax(0, 1fr);
-    }
-
-    .borrowing-card {
-        padding: 18px;
-    }
-
-    .borrowing-field-block {
-        padding: 15px;
-    }
-
-    .borrowing-guideline {
-        min-height: 0;
+        transition: none !important;
     }
 }

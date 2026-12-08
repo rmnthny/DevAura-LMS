@@ -1,4 +1,3 @@
-
 @extends('layouts.library')
 
 @section('title', 'Personnel Management')
@@ -12,7 +11,7 @@
 @php
     $canManageSchedules = auth()->user()?->canAny([
         'schedules.manage-admin',
-        'schedules.manage-staff'
+        'schedules.manage-staff',
     ]);
 
     $hasFilters = filled($personnelFilter ?? null)
@@ -22,7 +21,6 @@
 <section class="personnel-page schedules-page">
 
     <!-- PAGE HEADING -->
-
     <header class="personnel-header">
         <div class="personnel-heading">
             <span class="personnel-heading-icon" aria-hidden="true">
@@ -37,30 +35,30 @@
     </header>
 
     <!-- SHARED MODULE NAVIGATION -->
-
     <nav class="personnel-tabs" aria-label="Personnel sections">
         @can('roles.manage')
-            <a class="personnel-tab"
-               href="{{ route('accounts.index') }}">
+            <a class="personnel-tab" href="{{ route('accounts.index') }}">
                 <i class="bi bi-people" aria-hidden="true"></i>
                 Role Assignments
             </a>
         @endcan
 
-        <a class="personnel-tab is-active"
-           href="{{ route('schedules.index') }}"
-           aria-current="page">
+        <a
+            class="personnel-tab is-active"
+            href="{{ route('schedules.index') }}"
+            aria-current="page"
+        >
             <i class="bi bi-calendar3" aria-hidden="true"></i>
             Duty Schedules
         </a>
     </nav>
 
     <!-- ASSIGN SCHEDULE -->
-
     @if($canManageSchedules)
-        <section class="schedules-create-card"
-                 aria-labelledby="schedules-create-title">
-
+        <section
+            class="schedules-create-card"
+            aria-labelledby="schedules-create-title"
+        >
             <div class="schedules-card-heading">
                 <div>
                     <h2 id="schedules-create-title">Assign duty schedule</h2>
@@ -76,15 +74,18 @@
                     </span>
                 </div>
             @else
-                <form method="POST"
-                      action="{{ route('schedules.store') }}"
-                      class="schedules-create-form" data-confirm="Add this duty schedule?">
-
+                <form
+                    method="POST"
+                    action="{{ route('schedules.store') }}"
+                    class="schedules-create-form"
+                    data-confirm="Add this duty schedule?"
+                    data-confirm-button="Add Schedule"
+                >
                     @csrf
 
                     @include('schedules.fields', [
                         'schedule' => null,
-                        'prefix' => 'new'
+                        'prefix' => 'new',
                     ])
 
                     <div class="schedules-create-actions">
@@ -99,10 +100,10 @@
     @endif
 
     <!-- SCHEDULE DIRECTORY -->
-
-    <section class="schedules-directory"
-             aria-labelledby="schedules-directory-title">
-
+    <section
+        class="schedules-directory"
+        aria-labelledby="schedules-directory-title"
+    >
         <header class="schedules-directory-header">
             <div>
                 <h2 id="schedules-directory-title">Duty schedule directory</h2>
@@ -111,22 +112,23 @@
         </header>
 
         <!-- EXISTING FILTERS -->
-
         @if($personnel->isNotEmpty() || $schedules->isNotEmpty())
-            <form method="GET"
-                  action="{{ route('schedules.index') }}"
-                  class="schedules-filter-form">
-
+            <form
+                method="GET"
+                action="{{ route('schedules.index') }}"
+                class="schedules-filter-form"
+            >
                 @if($personnel->isNotEmpty())
                     <div class="schedules-field">
-                        <label for="schedule-personnel-filter"
-                               class="form-label">
+                        <label for="schedule-personnel-filter" class="form-label">
                             Personnel
                         </label>
 
-                        <select id="schedule-personnel-filter"
-                                class="form-select"
-                                name="personnel_id">
+                        <select
+                            id="schedule-personnel-filter"
+                            class="form-select"
+                            name="personnel_id"
+                        >
                             <option value="">All personnel</option>
 
                             @foreach($personnel as $person)
@@ -142,14 +144,15 @@
                 @endif
 
                 <div class="schedules-field">
-                    <label for="schedule-day-filter"
-                           class="form-label">
+                    <label for="schedule-day-filter" class="form-label">
                         Day
                     </label>
 
-                    <select id="schedule-day-filter"
-                            class="form-select"
-                            name="day_id">
+                    <select
+                        id="schedule-day-filter"
+                        class="form-select"
+                        name="day_id"
+                    >
                         <option value="">All days</option>
 
                         @foreach($days as $day)
@@ -169,8 +172,10 @@
                     </button>
 
                     @if($hasFilters)
-                        <a href="{{ route('schedules.index') }}"
-                           class="btn btn-outline-secondary">
+                        <a
+                            href="{{ route('schedules.index') }}"
+                            class="btn btn-outline-secondary"
+                        >
                             Clear
                         </a>
                     @endif
@@ -179,7 +184,6 @@
         @endif
 
         <!-- RESULTS SUMMARY -->
-
         <div class="schedules-results">
             @if($schedules->total() > 0)
                 Showing
@@ -191,21 +195,18 @@
             @endif
 
             @if($hasFilters)
-                <span class="schedules-filter-chip">
-                    Filters applied
-                </span>
+                <span class="schedules-filter-chip">Filters applied</span>
             @endif
         </div>
 
         <!-- COMPACT SCHEDULE ROWS -->
-
         <div class="schedules-list">
             @forelse($schedules as $schedule)
                 @php
                     $key = [
                         $schedule->personnel_id,
                         $schedule->day_id,
-                        $schedule->period_id
+                        $schedule->period_id,
                     ];
 
                     $canEditThisSchedule = $personnel->contains(
@@ -215,12 +216,9 @@
                 @endphp
 
                 <article class="schedules-record">
-
                     <div class="schedules-record-main">
-
                         <div class="schedules-person">
-                            <span class="schedules-record-icon"
-                                  aria-hidden="true">
+                            <span class="schedules-record-icon" aria-hidden="true">
                                 <i class="bi bi-person"></i>
                             </span>
 
@@ -239,71 +237,65 @@
                             <span class="schedules-detail-label">Duty period</span>
                             <strong>{{ $schedule->period->period_name }}</strong>
                         </div>
-
-
-
                     </div>
 
                     <!-- ORIGINAL UPDATE AND DELETE ACTIONS -->
-
                     @if($canEditThisSchedule)
-                        <details class="schedules-record-details"
-                                 id="schedule-edit-{{ $loop->index }}">
+                        <details
+                            class="schedules-record-details"
+                            id="schedule-edit-{{ $loop->index }}"
+                        >
                             <summary>
                                 <span>Edit this schedule</span>
-                                <i class="bi bi-chevron-down"
-                                   aria-hidden="true"></i>
+                                <i class="bi bi-chevron-down" aria-hidden="true"></i>
                             </summary>
 
                             <div class="schedules-edit-content">
-
-                                <form method="POST"
-                                      action="{{ route('schedules.update', $key) }}"
-                                      class="schedules-edit-form" data-confirm="Update this duty schedule?">
-
+                                <form
+                                    method="POST"
+                                    action="{{ route('schedules.update', $key) }}"
+                                    class="schedules-edit-form"
+                                    data-confirm="Update this duty schedule?"
+                                    data-confirm-button="Update Schedule"
+                                >
                                     @csrf
                                     @method('PUT')
 
                                     @include('schedules.fields', [
-                                        'prefix' => implode('-', $key)
+                                        'prefix' => implode('-', $key),
                                     ])
 
                                     <div class="schedules-edit-actions">
-                                        <button type="submit"
-                                                class="btn btn-primary">
+                                        <button type="submit" class="btn btn-primary">
                                             Update Schedule
                                         </button>
                                     </div>
                                 </form>
 
                                 <div class="schedules-remove-row">
-                                    <span>
-                                        Remove this duty assignment
-                                    </span>
+                                    <span>Remove this duty assignment</span>
 
-                                    <form method="POST"
-                                          action="{{ route('schedules.destroy', $key) }}"
-                                          onsubmit="return confirm('Remove this schedule?')">
+                                    <form
+                                        method="POST"
+                                        action="{{ route('schedules.destroy', $key) }}"
+                                        data-confirm="Remove this schedule?"
+                                        data-confirm-button="Remove Schedule"
+                                    >
                                         @csrf
                                         @method('DELETE')
 
-                                        <button type="submit"
-                                                class="btn btn-outline-danger">
+                                        <button type="submit" class="btn btn-outline-danger">
                                             Remove schedule
                                         </button>
                                     </form>
                                 </div>
-
                             </div>
                         </details>
                     @endif
-
                 </article>
-
             @empty
                 <div class="schedules-empty">
-                    <span class="schedules-empty-icon"
-                          aria-hidden="true">
+                    <span class="schedules-empty-icon" aria-hidden="true">
                         <i class="bi bi-calendar-x"></i>
                     </span>
 
@@ -318,8 +310,10 @@
                     </p>
 
                     @if($hasFilters)
-                        <a href="{{ route('schedules.index') }}"
-                           class="btn btn-outline-primary">
+                        <a
+                            href="{{ route('schedules.index') }}"
+                            class="btn btn-outline-primary"
+                        >
                             Clear filters
                         </a>
                     @endif
@@ -332,7 +326,6 @@
                 {{ $schedules->links('pagination::bootstrap-5') }}
             </div>
         @endif
-
     </section>
 </section>
 @endsection

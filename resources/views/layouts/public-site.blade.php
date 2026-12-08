@@ -21,7 +21,6 @@
     <script src="{{ asset('js/public-home.js') }}?v=2" defer></script>
     @if (($activePage ?? 'home') === 'about')
     <link rel="stylesheet" href="{{ asset('css/public-about.css') }}">
-    <script src="{{ asset('js/public-about.js') }}" defer></script>
     @endif
 </head>
 <body class="public-site">

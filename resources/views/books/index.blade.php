@@ -514,124 +514,129 @@
         <div class="table-responsive books-table-wrapper">
 
             @if(!$memberLookup)
-                <table class="table align-middle books-table">
-                    <thead>
-                        <tr>
-                            <th scope="col">Title</th>
-                            <th scope="col">ISBN</th>
-                            <th scope="col">
-                                @if($canPrintQr)
-                                    <input
-                                        id="books-select-all"
-                                        class="form-check-input me-2"
-                                        type="checkbox"
-                                        aria-label="Select all matching copies on this page"
-                                        @disabled($books->isEmpty())
-                                    >
-                                @endif
-                                Copies
-                            </th>
-                        </tr>
-                    </thead>
+                <div class="edition-list">
 
-                    <tbody>
-                        @forelse($books as $entry)
-                            <tr>
-                                <td class="books-title-cell">
-                                    <span class="books-record-title">
-                                        {{ $entry->book_title }}
-                                    </span>
-                                </td>
+    {{-- Column headings --}}
+    <div class="edition-head">
+        <span>Title</span>
+        <span>ISBN</span>
 
-                                <td class="books-isbn">{{ $entry->isbn ?? '—' }}</td>
+        <span>
+            @if($canPrintQr)
+                <input
+                    id="books-select-all"
+                    class="form-check-input me-1"
+                    type="checkbox"
+                    aria-label="Select all matching copies on this page"
+                    @disabled($books->isEmpty())
+                >
+            @endif
 
-                                <td>
-                                    @php
-                                        $copies = $entry->matchingCopies;
-                                        $copyLabel = $hasFilters ? 'matching copy' : 'copy';
-                                    @endphp
+            Copies
+        </span>
+    </div>
 
-                                    <details>
-                                        <summary class="text-primary">
-                                            {{ $copies->count() }}
-                                            {{ Str::plural($copyLabel, $copies->count()) }}
-                                        </summary>
+    {{-- One expandable row per book title and ISBN --}}
+    @forelse($books as $entry)
+        @php
+            $copies = $entry->matchingCopies;
+            $count = $copies->count();
+            $copyLabel = $hasFilters ? 'matching copy' : 'copy';
+        @endphp
 
-                                        <ul class="list-unstyled mb-0 mt-2">
-                                            @foreach($copies as $book)
-                                                <li class="d-flex flex-wrap align-items-center gap-2 border-top py-2">
-                                                    @if($canPrintQr)
-                                                        <input
-                                                            class="form-check-input book-qr-check"
-                                                            type="checkbox"
-                                                            name="book_ids[]"
-                                                            value="{{ $book->getKey() }}"
-                                                            form="books-qr-sheet-form"
-                                                            aria-label="Select copy #{{ $book->getKey() }}"
-                                                        >
-                                                    @endif
+        <details class="edition">
+            <summary>
+                <strong>{{ $entry->book_title }}</strong>
 
-                                                    <strong>Copy #{{ $book->getKey() }}</strong>
-                                                    <code class="books-qr-code">{{ $book->book_qr_value }}</code>
+                <span>
+                    <span class="visually-hidden">ISBN </span>
+                    {{ $entry->isbn ?? '—' }}
+                </span>
 
-                                                    @php
-                                                        $statusClass = match ($book->book_status) {
-                                                            'Available' => 'text-bg-success',
-                                                            'Borrowed' => 'text-bg-warning',
-                                                            'Lost', 'Damaged' => 'text-bg-danger',
-                                                            default => 'text-bg-secondary',
-                                                        };
-                                                    @endphp
+                <span class="edition-count">
+                    {{ $count }} {{ Str::plural($copyLabel, $count) }}
+                </span>
+            </summary>
 
-                                                    <span class="badge books-status {{ $statusClass }}">
-                                                        {{ $book->book_status }}
-                                                    </span>
+            {{-- Individual copies and their available actions --}}
+            <ul class="edition-copies" aria-label="Copies of {{ $entry->book_title }}">
+                @foreach($copies as $book)
+                    @php
+                        $statusClass = match ($book->book_status) {
+                            'Available' => 'text-bg-success',
+                            'Borrowed' => 'text-bg-warning',
+                            'Lost', 'Damaged' => 'text-bg-danger',
+                            default => 'text-bg-secondary',
+                        };
+                    @endphp
 
-                                                    <div class="books-row-actions">
-                                                        @can('books.update')
-                                                            <a class="btn btn-sm btn-outline-primary"
-                                                               href="{{ route('books.edit', $book) }}">
-                                                                Edit
-                                                            </a>
-                                                        @endcan
+                    <li>
+                        @if($canPrintQr)
+                            <input
+                                class="form-check-input book-qr-check"
+                                type="checkbox"
+                                name="book_ids[]"
+                                value="{{ $book->getKey() }}"
+                                form="books-qr-sheet-form"
+                                aria-label="Select copy #{{ $book->getKey() }}"
+                            >
+                        @endif
 
-                                                        @can('books.qr')
-                                                            <a class="btn btn-sm btn-outline-secondary"
-                                                               href="{{ route('books.label', $book) }}"
-                                                               data-qr-preview="{{ route('books.png', $book) }}"
-                                                               data-copy-title="{{ $book->book_title }}"
-                                                               data-copy-code="{{ $book->book_qr_value }}">
-                                                                Print QR
-                                                            </a>
-                                                        @endcan
+                        <strong>Copy #{{ $book->getKey() }}</strong>
 
-                                                        @can('books.delete')
-                                                            <form method="POST"
-                                                                  action="{{ route('books.destroy', $book) }}"
-                                                                  data-confirm="Archive {{ $book->book_title }} ({{ $book->book_qr_value }})?">
-                                                                @csrf
-                                                                @method('DELETE')
-                                                                <button type="submit" class="btn btn-sm btn-outline-danger">
-                                                                    Archive
-                                                                </button>
-                                                            </form>
-                                                        @endcan
-                                                    </div>
-                                                </li>
-                                            @endforeach
-                                        </ul>
-                                    </details>
-                                </td>
-                            </tr>
-                        @empty
-                            <tr>
-                                <td colspan="3" class="text-center py-4">
-                                    No matching book titles.
-                                </td>
-                            </tr>
-                        @endforelse
-                    </tbody>
-                </table>
+                        <code class="books-qr-code">
+                            {{ $book->book_qr_value }}
+                        </code>
+
+                        <span class="badge books-status {{ $statusClass }}">
+                            {{ $book->book_status }}
+                        </span>
+
+                        <div class="books-row-actions">
+                            @can('books.update')
+                                <a
+                                    class="btn btn-sm btn-outline-primary"
+                                    href="{{ route('books.edit', $book) }}"
+                                >
+                                    Edit
+                                </a>
+                            @endcan
+
+                            @can('books.qr')
+                                <a
+                                    class="btn btn-sm btn-outline-secondary"
+                                    href="{{ route('books.label', $book) }}"
+                                    data-qr-preview="{{ route('books.png', $book) }}"
+                                    data-copy-title="{{ $book->book_title }}"
+                                    data-copy-code="{{ $book->book_qr_value }}"
+                                >
+                                    Print QR
+                                </a>
+                            @endcan
+
+                            @can('books.delete')
+                                <form
+                                    method="POST"
+                                    action="{{ route('books.destroy', $book) }}"
+                                    data-confirm="Archive {{ $book->book_title }} ({{ $book->book_qr_value }})?"
+                                >
+                                    @csrf
+                                    @method('DELETE')
+
+                                    <button type="submit" class="btn btn-sm btn-outline-danger">
+                                        Archive
+                                    </button>
+                                </form>
+                            @endcan
+                        </div>
+                    </li>
+                @endforeach
+            </ul>
+        </details>
+    @empty
+        <p class="text-center py-4">No matching book titles.</p>
+    @endforelse
+</div>
             @else
                 <table class="table align-middle books-table">
 
