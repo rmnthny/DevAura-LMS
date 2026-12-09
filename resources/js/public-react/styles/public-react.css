@@ -1,0 +1,3277 @@
+
+/* ============================================================
+   UBNHS LIBRARY — MODERN ACADEMIC GLASS 3D
+   Public React Website
+   Phase 1: Interactive Hero Carousel
+   ============================================================ */
+
+.react-home {
+    --react-navy: #172D63;
+    --react-blue: #2468B6;
+    --react-light-blue: #EAF2FB;
+    --react-text: #1B2941;
+    --react-border: #DCE5F0;
+    --react-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+}
+
+/* ============================================================
+   HERO — IMMERSIVE CAMPUS PHOTOGRAPHY
+   ============================================================ */
+
+.react-home .react-hero {
+    position: relative;
+    isolation: isolate;
+
+    min-height: clamp(480px, 54vw, 680px);
+
+    display: flex;
+    align-items: center;
+
+    overflow: hidden;
+    background: #0C2347;
+    color: #FFFFFF;
+}
+
+/* Campus image layers */
+
+.react-home .react-hero .landing-slides {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    overflow: hidden;
+}
+
+.react-home .react-hero .landing-slide {
+    position: absolute;
+    inset: 0;
+
+    display: block;
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center 48%;
+
+    opacity: 0;
+    transform: scale(1.035);
+
+    transition:
+        opacity 750ms ease,
+        transform 850ms var(--react-ease);
+
+    will-change: opacity;
+}
+
+.react-home .react-hero .landing-slide.is-active {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* Layered navy overlay */
+
+.react-home .react-hero::after {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(7, 22, 48, 0.91) 0%,
+            rgba(11, 32, 66, 0.77) 34%,
+            rgba(12, 35, 69, 0.36) 67%,
+            rgba(12, 35, 69, 0.10) 100%
+        ),
+        linear-gradient(
+            0deg,
+            rgba(8, 25, 54, 0.40) 0%,
+            transparent 38%
+        );
+
+    pointer-events: none;
+    content: "";
+}
+
+/* ============================================================
+   HERO CONTENT
+   ============================================================ */
+
+.react-home .react-hero .landing-hero-inner {
+    position: relative;
+    z-index: 2;
+
+    width: min(1200px, calc(100% - 96px));
+    margin-inline: auto;
+
+    padding: 90px 0 125px;
+
+    display: flex;
+    align-items: center;
+}
+
+.react-hero-copy {
+    max-width: 760px;
+
+    animation: react-hero-reveal 650ms var(--react-ease) both;
+}
+
+.react-home .react-hero .react-hero-eyebrow {
+    margin: 0 0 20px;
+
+    font-family: Inter, sans-serif;
+    font-size: 12px;
+    font-weight: 750;
+    line-height: 1.5;
+    letter-spacing: 0.19em;
+    text-transform: uppercase;
+
+    color: #C5E4FF;
+}
+
+.react-home .react-hero h1 {
+    margin: 0;
+
+    font-family:
+        "Plus Jakarta Sans",
+        Inter,
+        sans-serif;
+
+    font-size: clamp(48px, 6.1vw, 88px);
+    font-weight: 800;
+    line-height: 1.055;
+    letter-spacing: -0.055em;
+
+    color: #FFFFFF;
+    text-wrap: balance;
+
+    text-shadow: 0 6px 28px rgba(0, 15, 42, 0.18);
+}
+
+.react-home .react-hero h1 span {
+    color: #B8DFFF;
+}
+
+.react-home .react-hero-copy > p:last-child {
+    margin: 24px 0 0;
+
+    max-width: 510px;
+
+    font-family: Inter, sans-serif;
+    font-size: clamp(15px, 1.3vw, 18px);
+    font-weight: 400;
+    line-height: 1.8;
+
+    color: rgba(255, 255, 255, 0.92);
+}
+
+/* ============================================================
+   PREMIUM FLOATING CAROUSEL CONTROLS
+   ============================================================ */
+
+.react-hero-controls {
+    position: absolute;
+    z-index: 5;
+
+    left: max(48px, calc((100% - 1200px) / 2));
+    bottom: 34px;
+
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    padding: 9px 12px;
+
+    border: 1px solid rgba(255, 255, 255, 0.27);
+    border-radius: 16px;
+
+    background: rgba(15, 40, 78, 0.55);
+
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+
+    box-shadow:
+        0 12px 30px rgba(0, 15, 40, 0.20),
+        inset 0 1px 0 rgba(255, 255, 255, 0.17);
+}
+
+.react-hero-dots {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.react-home .react-hero .landing-dot {
+    display: grid;
+    place-items: center;
+
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+
+    padding: 0;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+
+    cursor: pointer;
+
+    transition:
+        background-color 180ms ease,
+        transform 180ms ease;
+}
+
+.react-home .react-hero .landing-dot::after {
+    width: 10px;
+    height: 10px;
+
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, 0.32);
+
+    content: "";
+
+    transition:
+        width 220ms var(--react-ease),
+        background-color 220ms ease,
+        box-shadow 220ms ease;
+}
+
+.react-home .react-hero .landing-dot[aria-pressed="true"]::after {
+    width: 23px;
+
+    border-radius: 20px;
+    background: #B8DFFF;
+
+    box-shadow: 0 0 12px rgba(184, 223, 255, 0.28);
+}
+
+.react-home .react-hero .landing-dot:hover {
+    background: rgba(255, 255, 255, 0.10);
+    transform: none;
+}
+
+/* Pause / Play */
+
+.react-hero-pause {
+    min-width: 72px;
+    min-height: 44px;
+
+    padding: 9px 15px;
+
+    border: 1px solid rgba(255, 255, 255, 0.26);
+    border-radius: 10px;
+
+    background: rgba(255, 255, 255, 0.13);
+    color: #FFFFFF;
+
+    font-family: Inter, sans-serif;
+    font-size: 13px;
+    font-weight: 650;
+
+    cursor: pointer;
+
+    transition:
+        background-color 180ms ease,
+        border-color 180ms ease;
+}
+
+.react-hero-pause:hover {
+    background: rgba(255, 255, 255, 0.24);
+    border-color: rgba(255, 255, 255, 0.48);
+}
+
+/* Accessible focus */
+
+.react-home .react-hero button:focus-visible {
+    outline: 3px solid #B8DFFF;
+    outline-offset: 3px;
+}
+
+/* ============================================================
+   SCROLL CONTENT FOUNDATION
+   ============================================================ */
+
+.react-home-content {
+    position: relative;
+    display: grid;
+    gap: 26px;
+
+    padding-block: 42px 60px;
+}
+
+/* ============================================================
+   ANIMATION
+   ============================================================ */
+
+@keyframes react-hero-reveal {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ============================================================
+   DARK MODE
+   ============================================================ */
+
+html[data-theme="dark"] .react-home {
+    --react-light-blue: #10263E;
+    --react-text: #E8F3FF;
+    --react-border: #365676;
+}
+
+html[data-theme="dark"] .react-hero-controls {
+    background: rgba(7, 20, 39, 0.75);
+    border-color: rgba(184, 223, 255, 0.24);
+}
+
+/* ============================================================
+   RESPONSIVENESS
+   ============================================================ */
+
+@media (max-width: 1024px) {
+    .react-home .react-hero {
+        min-height: 560px;
+    }
+
+    .react-home .react-hero .landing-hero-inner {
+        width: calc(100% - 72px);
+    }
+
+    .react-hero-controls {
+        left: 36px;
+    }
+}
+
+@media (max-width: 768px) {
+    .react-home .react-hero {
+        min-height: 500px;
+    }
+
+    .react-home .react-hero .landing-hero-inner {
+        width: calc(100% - 48px);
+        padding-block: 70px 120px;
+    }
+
+    .react-home .react-hero h1 {
+        font-size: clamp(42px, 8vw, 64px);
+    }
+
+    .react-hero-controls {
+        left: 24px;
+        bottom: 24px;
+    }
+}
+
+@media (max-width: 480px) {
+    .react-home .react-hero {
+        min-height: 460px;
+    }
+
+    .react-home .react-hero .landing-hero-inner {
+        width: calc(100% - 36px);
+        padding-block: 56px 112px;
+    }
+
+    .react-home .react-hero h1 {
+        font-size: clamp(36px, 10vw, 48px);
+    }
+
+    .react-home .react-hero-copy > p:last-child {
+        font-size: 15px;
+        line-height: 1.6;
+    }
+
+    .react-hero-controls {
+        left: 18px;
+        bottom: 20px;
+        gap: 8px;
+        padding: 6px;
+    }
+
+    .react-home .react-hero .landing-dot {
+        width: 40px;
+        height: 44px;
+        min-width: 40px;
+    }
+
+    .react-hero-pause {
+        min-height: 44px;
+        padding-inline: 12px;
+    }
+}
+
+/* ============================================================
+   REDUCED MOTION
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+    .react-home *,
+    .react-home *::before,
+    .react-home *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .react-hero-copy {
+        animation: none;
+    }
+
+    .react-home .react-hero .landing-slide {
+        transform: none;
+        will-change: auto;
+    }
+}
+
+/* ============================================================
+   FEATURED BOOKS — PREMIUM ACADEMIC GLASS
+   ============================================================ */
+
+.react-featured {
+    --book-ink: #172D63;
+    --book-muted: #516581;
+    --book-line: #DCE5F0;
+    --book-surface: rgba(255, 255, 255, 0.78);
+    --book-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+    position: relative;
+    min-width: 0;
+    padding: clamp(24px, 4vw, 44px);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 24px;
+    background:
+        radial-gradient(
+            ellipse at 85% 10%,
+            rgba(121, 183, 255, 0.28),
+            transparent 52%
+        ),
+        linear-gradient(
+            135deg,
+            rgba(255, 255, 255, 0.94),
+            rgba(226, 239, 255, 0.83)
+        );
+    box-shadow:
+        0 18px 48px rgba(23, 45, 99, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    color: var(--book-ink);
+}
+
+.react-featured-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 24px;
+    margin-bottom: 30px;
+}
+
+.react-featured-intro {
+    max-width: 650px;
+}
+
+.react-section-eyebrow {
+    display: inline-block;
+    margin-bottom: 10px;
+    color: #2468B6;
+    font-family: Inter, sans-serif;
+    font-size: 12px;
+    font-weight: 750;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+}
+
+.react-featured h2 {
+    margin: 0;
+    font-family: "Plus Jakarta Sans", Inter, sans-serif;
+    font-size: clamp(26px, 3vw, 38px);
+    line-height: 1.18;
+    letter-spacing: -0.04em;
+}
+
+.react-featured-intro p {
+    max-width: 600px;
+    margin: 14px 0 0;
+    color: var(--book-muted);
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.react-shuffle-button {
+    min-height: 46px;
+    padding: 11px 22px;
+    border: 1px solid #B7D0EB;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.78);
+    color: #172D63;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 5px 14px rgba(23, 45, 99, 0.08);
+    transition:
+        transform 220ms var(--book-ease),
+        background 220ms ease,
+        box-shadow 220ms ease;
+}
+
+.react-shuffle-button:hover {
+    transform: translateY(-3px);
+    background: #FFFFFF;
+    box-shadow: 0 10px 22px rgba(23, 45, 99, 0.16);
+}
+
+/* Book gallery */
+
+.react-books-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: clamp(12px, 1.6vw, 22px);
+    perspective: 1100px;
+}
+
+.react-book-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 14px;
+    border: 1px solid rgba(201, 219, 239, 0.92);
+    border-radius: 18px;
+    background: var(--book-surface);
+    color: var(--book-ink);
+    text-align: left;
+    font: inherit;
+    cursor: pointer;
+    transform: translateY(0) rotateX(0);
+    transform-style: preserve-3d;
+    box-shadow:
+        0 7px 18px rgba(23, 45, 99, 0.09),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    transition:
+        transform 260ms var(--book-ease),
+        box-shadow 260ms var(--book-ease),
+        border-color 220ms ease;
+}
+
+.react-book-cover {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    overflow: hidden;
+    border-radius: 10px;
+    background: #E3EBF5;
+    box-shadow: 0 8px 18px rgba(15, 39, 77, 0.12);
+    transition: transform 260ms var(--book-ease);
+}
+
+.react-book-cover img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.react-book-info {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    padding-top: 16px;
+}
+
+.react-book-info strong {
+    font-size: 15px;
+    font-weight: 750;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+
+.react-book-author {
+    color: var(--book-muted);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.react-book-link {
+    margin-top: auto;
+    padding-top: 14px;
+    color: #2468B6;
+    font-size: 13px;
+    font-weight: 750;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .react-book-card:hover {
+        transform: translateY(-7px) rotateX(3deg);
+        border-color: #9BC5F3;
+        box-shadow:
+            0 22px 36px rgba(23, 45, 99, 0.19),
+            inset 0 1px 0 #FFFFFF;
+    }
+
+    .react-book-card:hover .react-book-cover {
+        transform: translateZ(9px) scale(1.025);
+    }
+
+    .react-book-card:hover .react-book-link {
+        text-decoration: underline;
+    }
+}
+
+.react-featured button:focus-visible {
+    outline: 3px solid #2468B6;
+    outline-offset: 4px;
+}
+
+/* Book details popup */
+
+.react-book-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: rgba(8, 23, 49, 0.48);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+}
+
+.react-book-modal {
+    position: relative;
+    width: min(100%, 720px);
+    max-height: min(90vh, 800px);
+    overflow-y: auto;
+    padding: clamp(24px, 4vw, 42px);
+    border: 1px solid rgba(255, 255, 255, 0.82);
+    border-radius: 24px;
+    background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.97),
+        rgba(231, 242, 255, 0.97)
+    );
+    color: #172D63;
+    box-shadow: 0 30px 90px rgba(5, 22, 51, 0.32);
+    animation: react-book-enter 280ms var(--book-ease) both;
+}
+
+.react-book-modal-close {
+    display: block;
+    min-height: 44px;
+    margin-left: auto;
+    margin-bottom: 12px;
+    padding: 8px 18px;
+    border: 1px solid #C4D6EB;
+    border-radius: 10px;
+    background: #FFFFFF;
+    color: #172D63;
+    font: inherit;
+    font-weight: 650;
+    cursor: pointer;
+}
+
+.react-book-modal-content {
+    display: grid;
+    grid-template-columns: minmax(0, 190px) minmax(0, 1fr);
+    gap: 32px;
+    align-items: start;
+}
+
+.react-book-modal-content > img {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: contain;
+    border-radius: 12px;
+    background: #E3EBF5;
+    box-shadow: 0 12px 30px rgba(23, 45, 99, 0.16);
+}
+
+.react-book-modal-content h3 {
+    margin: 0;
+    font-family: "Plus Jakarta Sans", Inter, sans-serif;
+    font-size: clamp(24px, 3vw, 34px);
+    line-height: 1.2;
+}
+
+.react-book-modal-content p {
+    color: #435B7D;
+    line-height: 1.8;
+}
+
+.react-book-modal-author {
+    font-weight: 700;
+}
+
+.react-book-external {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    margin-top: 10px;
+    padding: 12px 20px;
+    border-radius: 12px;
+    background: #2468B6;
+    color: #FFFFFF;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background 180ms ease;
+}
+
+.react-book-external:hover {
+    background: #172D63;
+    color: #FFFFFF;
+}
+
+.react-screen-reader {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+@keyframes react-book-enter {
+    from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Dark Glass */
+
+html[data-theme="dark"] .react-featured {
+    --book-ink: #EAF2FB;
+    --book-muted: #C0D1E5;
+    --book-line: #365676;
+    --book-surface: rgba(25, 52, 82, 0.8);
+
+    border-color: rgba(164, 204, 247, 0.2);
+    background: linear-gradient(
+        145deg,
+        #1B3653,
+        #11243A
+    );
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.25);
+}
+
+html[data-theme="dark"] .react-featured .react-section-eyebrow,
+html[data-theme="dark"] .react-book-link {
+    color: #A9D8FF;
+}
+
+html[data-theme="dark"] .react-book-card {
+    border-color: #365676;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+html[data-theme="dark"] .react-shuffle-button {
+    background: #193652;
+    color: #EAF2FB;
+    border-color: #365676;
+}
+
+html[data-theme="dark"] .react-book-modal {
+    background: linear-gradient(145deg, #1B3653, #11243A);
+    border-color: #365676;
+    color: #EAF2FB;
+}
+
+html[data-theme="dark"] .react-book-modal-content p {
+    color: #C0D1E5;
+}
+
+/* Responsive */
+
+@media (max-width: 1100px) {
+    .react-books-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 640px) {
+    .react-featured {
+        padding: 22px 16px;
+        border-radius: 18px;
+    }
+
+    .react-featured-heading {
+        align-items: stretch;
+    }
+
+    .react-shuffle-button {
+        width: 100%;
+    }
+
+    .react-books-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .react-book-card {
+        padding: 10px;
+    }
+
+    .react-book-info strong {
+        font-size: 13px;
+    }
+
+    .react-book-modal-content {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .react-book-modal-content > img {
+        width: min(180px, 65%);
+        margin-inline: auto;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .react-book-card,
+    .react-book-cover,
+    .react-shuffle-button,
+    .react-book-modal {
+        animation: none !important;
+        transition: none !important;
+        transform: none !important;
+    }
+}
+
+/* ============================================================
+   UBNHS LIBRARY
+   RESPONSIVE ALIGNMENT REFINEMENT
+   Desktop / Tablet / Mobile
+   ============================================================ */
+
+/* One consistent content width across the public website */
+
+:root {
+    --ubnhs-content-width: 80rem;
+    --ubnhs-gutter: clamp(1rem, 3vw, 2rem);
+    --ubnhs-section-gap: clamp(0.875rem, 1.5vw, 1.25rem);
+}
+
+.public-site {
+    overflow-x: clip;
+}
+
+.public-site .public-header-inner,
+.public-site .public-footer-grid,
+.immersive-home .immersive-container {
+    width: min(
+        calc(100% - var(--ubnhs-gutter) * 2),
+        var(--ubnhs-content-width)
+    );
+    max-width: none;
+    margin-inline: auto;
+}
+
+/* Header alignment */
+
+.public-site .public-header-inner {
+    min-height: 4.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+}
+
+.public-site .public-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-width: 0;
+}
+
+.public-site .public-brand img {
+    width: 2.5rem;
+    height: 2.5rem;
+    flex: 0 0 auto;
+    object-fit: contain;
+}
+
+.public-site .public-nav {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: clamp(0.75rem, 1.6vw, 1.75rem);
+    margin-left: auto;
+}
+
+.public-site .public-nav a {
+    white-space: nowrap;
+    font-size: 0.875rem;
+}
+
+/* Hero content alignment */
+
+.immersive-home .immersive-hero-layout {
+    width: min(
+        calc(100% - var(--ubnhs-gutter) * 2),
+        var(--ubnhs-content-width)
+    );
+
+    grid-template-columns:
+        minmax(0, 1.15fr)
+        minmax(0, 0.85fr);
+
+    gap: clamp(1.5rem, 3vw, 3.5rem);
+
+    padding-block:
+        clamp(3.5rem, 5vw, 5rem)
+        clamp(4.5rem, 6vw, 6rem);
+}
+
+.immersive-home .immersive-hero-copy {
+    max-width: 43rem;
+}
+
+.immersive-home .immersive-hero h1 {
+    font-size: clamp(2.5rem, 4vw, 4.25rem);
+    line-height: 1.12;
+    letter-spacing: -0.045em;
+}
+
+.immersive-home .immersive-hero-copy > p {
+    max-width: 34rem;
+    font-size: clamp(0.875rem, 1.1vw, 1rem);
+    line-height: 1.75;
+}
+
+.immersive-home .immersive-book-art {
+    max-width: 26rem;
+    justify-self: center;
+}
+
+/* Shortcuts and content */
+
+.immersive-home .immersive-shortcuts {
+    gap: var(--ubnhs-section-gap);
+}
+
+.immersive-home .immersive-sections {
+    gap: var(--ubnhs-section-gap);
+    padding-top: var(--ubnhs-section-gap);
+}
+
+.immersive-home .immersive-shortcut {
+    padding: clamp(0.875rem, 1.5vw, 1.25rem);
+}
+
+.immersive-home .immersive-featured {
+    grid-template-columns:
+        minmax(11rem, 0.24fr)
+        minmax(0, 1fr);
+
+    gap: clamp(1rem, 2vw, 2rem);
+    padding: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.immersive-home .immersive-featured-gallery {
+    width: 100%;
+    min-width: 0;
+}
+
+.immersive-home .immersive-book-row {
+    min-width: 0;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: clamp(0.5rem, 1vw, 1rem);
+}
+
+.immersive-home .immersive-featured-cover {
+    height: clamp(8rem, 13vw, 13rem);
+}
+
+.immersive-home .immersive-featured-book strong {
+    font-size: 0.75rem;
+}
+
+.immersive-home .immersive-featured-book small {
+    font-size: 0.6875rem;
+}
+
+/* Library spaces */
+
+.immersive-home .immersive-spaces {
+    grid-template-columns:
+        minmax(15rem, 0.7fr)
+        minmax(0, 1.3fr);
+
+    gap: clamp(1.5rem, 3vw, 3rem);
+
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+/* Calendar and hours */
+
+.immersive-home .immersive-info-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--ubnhs-section-gap);
+}
+
+.immersive-home .immersive-calendar-intro,
+.immersive-home .immersive-calendar-panel,
+.immersive-home .immersive-hours {
+    min-width: 0;
+    padding: clamp(1.25rem, 2vw, 1.75rem);
+}
+
+.immersive-home .immersive-hours-time {
+    font-size: clamp(1.35rem, 2.1vw, 2rem);
+    white-space: normal;
+}
+
+/* Footer consistency */
+
+.public-site .public-footer-grid {
+    gap: clamp(1.5rem, 3vw, 3rem);
+    align-items: start;
+}
+
+.public-site .public-footer-grid > div {
+    min-width: 0;
+}
+
+/* ============================================================
+   TABLET
+   ============================================================ */
+
+@media (max-width: 64rem) {
+
+    .immersive-home .immersive-hero-layout {
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    }
+
+    .immersive-home .immersive-hero h1 {
+        font-size: clamp(2.25rem, 4.5vw, 3.5rem);
+    }
+
+    .immersive-home .immersive-shortcuts {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .immersive-home .immersive-featured {
+        grid-template-columns: 1fr;
+    }
+
+    .immersive-home .immersive-featured-intro {
+        max-width: 38rem;
+    }
+
+    .immersive-home .immersive-book-row {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+
+    .immersive-home .immersive-spaces {
+        grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    }
+
+    .immersive-home .immersive-info-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .immersive-home .immersive-hours {
+        grid-column: 1 / -1;
+    }
+}
+
+/* ============================================================
+   SMALL TABLET
+   ============================================================ */
+
+@media (max-width: 48rem) {
+
+    .public-site .public-header-inner {
+        gap: 0.75rem;
+    }
+
+    .immersive-home .immersive-hero-layout {
+        grid-template-columns: 1fr;
+        padding-block: 3.5rem 5rem;
+    }
+
+    .immersive-home .immersive-hero-copy {
+        max-width: 36rem;
+    }
+
+    .immersive-home .immersive-hero h1 {
+        font-size: clamp(2.25rem, 6vw, 3.5rem);
+    }
+
+    .immersive-home .immersive-book-art {
+        position: absolute;
+        width: 12rem;
+        height: 9rem;
+        right: 0;
+        bottom: 1rem;
+        opacity: 0.35;
+        pointer-events: none;
+    }
+
+    .immersive-home .immersive-book-row {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .immersive-home .immersive-featured-book:nth-child(n + 4) {
+        display: none;
+    }
+
+    .immersive-home .immersive-featured-cover {
+        height: 11rem;
+    }
+
+    .immersive-home .immersive-spaces {
+        grid-template-columns: 1fr;
+    }
+
+    .immersive-home .immersive-info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .immersive-home .immersive-hours {
+        grid-column: auto;
+    }
+}
+
+/* ============================================================
+   MOBILE
+   ============================================================ */
+
+@media (max-width: 35rem) {
+
+    :root {
+        --ubnhs-gutter: 1rem;
+    }
+
+    .public-site .public-header-inner {
+        min-height: 4rem;
+        gap: 0.5rem;
+    }
+
+    .public-site .public-brand {
+        gap: 0.4rem;
+        font-size: 0.75rem;
+    }
+
+    .public-site .public-brand img {
+        width: 2rem;
+        height: 2rem;
+    }
+
+    .public-site .public-nav {
+        gap: 0.65rem;
+        margin-left: auto;
+    }
+
+    .public-site .public-nav a {
+        font-size: 0.75rem;
+    }
+
+    .public-site .public-theme {
+        flex: 0 0 auto;
+        width: 2.5rem;
+        height: 2.5rem;
+    }
+
+    .immersive-home .immersive-hero {
+        min-height: 29rem;
+    }
+
+    .immersive-home .immersive-hero-layout {
+        padding-block: 3rem 5rem;
+    }
+
+    .immersive-home .immersive-hero h1 {
+        font-size: clamp(2rem, 8.5vw, 2.75rem);
+    }
+
+    .immersive-home .immersive-hero-copy > p {
+        font-size: 0.875rem;
+        max-width: 20rem;
+    }
+
+    .immersive-home .immersive-hero-actions {
+        gap: 0.625rem;
+    }
+
+    .immersive-home .immersive-shortcuts {
+        grid-template-columns: 1fr;
+    }
+
+    .immersive-home .immersive-shortcut {
+        min-height: 4.5rem;
+    }
+
+    .immersive-home .immersive-featured {
+        grid-template-columns: 1fr;
+        padding: 1.25rem;
+    }
+
+    .immersive-home .immersive-book-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.625rem;
+    }
+
+    .immersive-home .immersive-featured-book:nth-child(n + 4) {
+        display: none;
+    }
+
+    .immersive-home .immersive-featured-book:nth-child(3) {
+        display: none;
+    }
+
+    .immersive-home .immersive-featured-cover {
+        height: 10rem;
+    }
+
+    .immersive-home .immersive-slider-arrow {
+        flex-basis: 1.75rem;
+        width: 1.75rem;
+    }
+
+    .immersive-home .immersive-spaces {
+        padding: 1.25rem;
+    }
+
+    .immersive-home .immersive-gallery-stack {
+        min-height: 12rem;
+    }
+
+    .immersive-home .immersive-info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .immersive-home .immersive-calendar-intro,
+    .immersive-home .immersive-calendar-panel,
+    .immersive-home .immersive-hours {
+        padding: 1.25rem;
+    }
+}
+
+/* Compact screens */
+@media (max-width: 22rem) {
+    .public-site .public-header-inner {
+        flex-wrap: wrap;
+        justify-content: center;
+        padding-block: 0.5rem;
+    }
+
+    .public-site .public-nav {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        margin: 0;
+    }
+}
+
+/* ============================================================
+   UBNHS LIBRARY — CLEAN ACADEMIC GLASS
+   White background and responsive layout corrections
+   ============================================================ */
+
+.immersive-home {
+    --clean-ink: #172D63;
+    --clean-muted: #506783;
+    --clean-border: #DCE5F0;
+    --clean-shadow:
+        0 0.75rem 2.25rem rgba(23, 45, 99, 0.08),
+        0 0.125rem 0.5rem rgba(23, 45, 99, 0.035);
+}
+
+.immersive-home h1,
+.immersive-home h2,
+.immersive-home h3,
+.immersive-home p {
+    overflow-wrap: normal;
+    word-break: normal;
+}
+
+.immersive-home .immersive-container {
+    width: min(80rem, calc(100% - 2.5rem));
+    margin-inline: auto;
+}
+
+/* PAGE BACKGROUND */
+
+.immersive-home .immersive-body {
+    background:
+        radial-gradient(
+            ellipse at 85% 12%,
+            rgba(180, 214, 249, 0.20),
+            transparent 32%
+        ),
+        linear-gradient(
+            180deg,
+            #F7FAFE 0%,
+            #FFFFFF 50%,
+            #F4F8FE 100%
+        );
+    padding-bottom: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+/* HERO TEXT AND ART */
+
+.immersive-home .immersive-hero {
+    min-height: clamp(28rem, 40vw, 35rem);
+}
+
+.immersive-home .immersive-hero-layout {
+    grid-template-columns:
+        minmax(0, 1.3fr)
+        minmax(0, 0.7fr);
+    gap: clamp(1.5rem, 3vw, 3rem);
+}
+
+.immersive-home .immersive-hero h1 {
+    font-size: clamp(2.45rem, 4.1vw, 4.25rem);
+    line-height: 1.13;
+    letter-spacing: -0.045em;
+    text-wrap: balance;
+}
+
+.immersive-home .immersive-hero-copy > p {
+    max-width: 32rem;
+    font-size: clamp(0.925rem, 1.1vw, 1.075rem);
+    line-height: 1.75;
+}
+
+.immersive-home .immersive-book-art {
+    width: min(100%, 24rem);
+}
+
+/* FOUR QUICK LINKS */
+
+.immersive-home .immersive-shortcuts {
+    padding-top: clamp(1.25rem, 3vw, 2.25rem);
+    gap: 0.875rem;
+}
+
+.immersive-home .immersive-shortcut {
+    min-height: 6rem;
+    border: 1px solid #D6E4F5;
+    border-radius: 1rem;
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,0.98),
+            rgba(235,244,255,0.94)
+        );
+    color: var(--clean-ink);
+    box-shadow: var(--clean-shadow);
+    backdrop-filter: blur(0.75rem);
+}
+
+.immersive-home .immersive-shortcut-number {
+    background: #E6F1FF;
+    color: #2468B6;
+}
+
+.immersive-home .immersive-shortcut strong {
+    color: var(--clean-ink);
+    font-size: 0.9rem;
+}
+
+.immersive-home .immersive-shortcut small {
+    color: var(--clean-muted);
+    font-size: 0.75rem;
+    line-height: 1.55;
+}
+
+.immersive-home .immersive-shortcut-arrow {
+    color: #2468B6;
+}
+
+/* SHARED CONTENT CARDS */
+
+.immersive-home .immersive-sections {
+    gap: 1.125rem;
+    padding-top: 1.125rem;
+}
+
+.immersive-home .immersive-panel {
+    min-width: 0;
+    border: 1px solid #DCE7F4;
+    border-radius: 1.25rem;
+    background:
+        linear-gradient(
+            130deg,
+            rgba(255,255,255,0.98),
+            rgba(240,247,255,0.92)
+        );
+    color: var(--clean-ink);
+    box-shadow: var(--clean-shadow);
+}
+
+/* HEADINGS AND DESCRIPTIONS */
+
+.immersive-home .immersive-eyebrow {
+    font-size: 0.6875rem;
+    letter-spacing: 0.14em;
+    color: #2468B6;
+}
+
+.immersive-home .immersive-featured-intro h2,
+.immersive-home .immersive-spaces-copy h2 {
+    font-size: clamp(1.6rem, 2.5vw, 2.3rem);
+    line-height: 1.2;
+    letter-spacing: -0.035em;
+    margin-block: 0.625rem 0.875rem;
+}
+
+.immersive-home .immersive-featured-intro p,
+.immersive-home .immersive-spaces-copy p,
+.immersive-home .immersive-calendar-intro p,
+.immersive-home .immersive-hours p {
+    color: var(--clean-muted);
+    font-size: clamp(0.875rem, 1vw, 0.975rem);
+    line-height: 1.7;
+}
+
+/* FEATURED BOOKS: PREVENT COVER AND TEXT OVERLAP */
+
+.immersive-home .immersive-featured {
+    grid-template-columns: minmax(12rem, 0.28fr) minmax(0, 1fr);
+    gap: clamp(1rem, 2vw, 2rem);
+    padding: clamp(1.25rem, 2.6vw, 2rem);
+    align-items: center;
+}
+
+.immersive-home .immersive-featured-gallery,
+.immersive-home .immersive-book-row {
+    min-width: 0;
+}
+
+.immersive-home .immersive-book-row {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    align-items: stretch;
+    gap: clamp(0.5rem, 1vw, 0.875rem);
+}
+
+.immersive-home .immersive-featured-book {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    min-width: 0;
+    padding: 0.375rem;
+    border: 0;
+    background: transparent;
+    text-align: left;
+    transform: none;
+}
+
+.immersive-home .immersive-featured-cover {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 2 / 3;
+    min-height: 0;
+    overflow: visible;
+}
+
+.immersive-home .immersive-featured-cover img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-height: 13rem;
+    object-fit: contain;
+    transform: none;
+    filter: drop-shadow(
+        0.25rem 0.5rem 0.3rem rgba(22, 52, 95, 0.19)
+    );
+}
+
+.immersive-home .immersive-featured-book strong {
+    display: block;
+    margin-top: 0.75rem;
+    font-size: 0.775rem;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+
+.immersive-home .immersive-featured-book small {
+    display: block;
+    margin-top: 0.25rem;
+    font-size: 0.725rem;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+
+.immersive-home .immersive-book-more {
+    display: block;
+    margin-top: auto;
+    padding-top: 0.75rem;
+    font-size: 0.725rem;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .immersive-home .immersive-featured-book:hover
+    .immersive-featured-cover img {
+        transform: translateY(-0.3rem) rotateY(-3deg);
+    }
+}
+
+/* SPACES GALLERY */
+
+.immersive-home .immersive-spaces {
+    grid-template-columns:
+        minmax(14rem, 0.7fr)
+        minmax(0, 1.3fr);
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+    gap: clamp(1rem, 3vw, 2.5rem);
+}
+
+.immersive-home .immersive-gallery-stack {
+    min-width: 0;
+}
+
+/* CALENDAR AND HOURS */
+
+.immersive-home .immersive-info-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.125rem;
+}
+
+.immersive-home .immersive-calendar-intro,
+.immersive-home .immersive-calendar-panel,
+.immersive-home .immersive-hours {
+    min-width: 0;
+    padding: clamp(1.25rem, 2vw, 1.75rem);
+}
+
+.immersive-home .immersive-calendar-intro h2,
+.immersive-home .immersive-hours h2 {
+    font-size: clamp(1.15rem, 1.8vw, 1.5rem);
+    line-height: 1.35;
+}
+
+.immersive-home .immersive-hours-time {
+    font-size: clamp(1.5rem, 2.3vw, 2rem);
+    line-height: 1.3;
+    white-space: normal;
+}
+
+/* DARK GLASS */
+
+html[data-theme="dark"] .immersive-home .immersive-body {
+    background: linear-gradient(180deg, #0B1D35, #10263E);
+}
+
+html[data-theme="dark"] .immersive-home .immersive-panel,
+html[data-theme="dark"] .immersive-home .immersive-shortcut {
+    background: linear-gradient(
+        135deg,
+        rgba(25, 52, 82, 0.97),
+        rgba(17, 36, 58, 0.97)
+    );
+    border-color: #365676;
+    color: #EAF2FB;
+}
+
+html[data-theme="dark"] .immersive-home
+.immersive-shortcut strong {
+    color: #EAF2FB;
+}
+
+html[data-theme="dark"] .immersive-home
+.immersive-shortcut small {
+    color: #BDD4EA;
+}
+
+/* TABLET: GIVE BOOKS ROOM TO BREATHE */
+
+@media (max-width: 64rem) {
+    .immersive-home .immersive-featured {
+        grid-template-columns: 1fr;
+    }
+
+    .immersive-home .immersive-featured-intro {
+        max-width: 39rem;
+    }
+
+    .immersive-home .immersive-featured-intro h2 br {
+        display: initial;
+    }
+
+    .immersive-home .immersive-spaces {
+        grid-template-columns: 1fr;
+    }
+
+    .immersive-home .immersive-info-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .immersive-home .immersive-hours {
+        grid-column: 1 / -1;
+    }
+}
+
+/* SMALL TABLET */
+
+@media (max-width: 48rem) {
+    .immersive-home .immersive-container {
+        width: min(100% - 2rem, 40rem);
+    }
+
+    .immersive-home .immersive-hero-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .immersive-home .immersive-hero-copy {
+        position: relative;
+        z-index: 2;
+        max-width: 37rem;
+    }
+
+    .immersive-home .immersive-hero h1 {
+        font-size: clamp(2.125rem, 5.5vw, 3.25rem);
+    }
+
+    /* Hide decorative artwork so it cannot cover hero copy */
+    .immersive-home .immersive-book-art {
+        display: none;
+    }
+
+    .immersive-home .immersive-shortcuts {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .immersive-home .immersive-book-row {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .immersive-home .immersive-featured-book:nth-child(n + 4) {
+        display: none;
+    }
+
+    .immersive-home .immersive-featured-book:nth-child(-n + 3) {
+        display: flex;
+    }
+
+    .immersive-home .immersive-info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .immersive-home .immersive-hours {
+        grid-column: auto;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 35rem) {
+    .immersive-home .immersive-container {
+        width: calc(100% - 2rem);
+    }
+
+    .immersive-home .immersive-hero {
+        min-height: 27rem;
+    }
+
+    .immersive-home .immersive-hero-layout {
+        padding-block: 3rem 5rem;
+    }
+
+    .immersive-home .immersive-hero h1 {
+        font-size: clamp(2rem, 8vw, 2.65rem);
+        line-height: 1.18;
+        text-wrap: pretty;
+    }
+
+    .immersive-home .immersive-hero h1 br {
+        display: none;
+    }
+
+    .immersive-home .immersive-hero-copy > p {
+        max-width: 22rem;
+        font-size: 0.875rem;
+    }
+
+    .immersive-home .immersive-shortcuts {
+        grid-template-columns: 1fr;
+    }
+
+    .immersive-home .immersive-shortcut {
+        min-height: 4.5rem;
+    }
+
+    .immersive-home .immersive-featured {
+        padding: 1.25rem 0.875rem;
+    }
+
+    .immersive-home .immersive-featured-gallery {
+        gap: 0.25rem;
+    }
+
+    .immersive-home .immersive-book-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.75rem;
+    }
+
+    .immersive-home .immersive-featured-book:nth-child(n + 3) {
+        display: none;
+    }
+
+    .immersive-home .immersive-featured-book:nth-child(-n + 2) {
+        display: flex;
+    }
+
+    .immersive-home .immersive-featured-cover {
+        aspect-ratio: 2 / 3;
+    }
+
+    .immersive-home .immersive-featured-cover img {
+        max-height: 11rem;
+    }
+
+    .immersive-home .immersive-featured-book strong {
+        font-size: 0.8rem;
+    }
+
+    .immersive-home .immersive-slider-arrow {
+        flex: 0 0 2rem;
+        width: 2rem;
+    }
+
+    .immersive-home .immersive-spaces {
+        padding: 1.25rem;
+        grid-template-columns: 1fr;
+    }
+
+    .immersive-home .immersive-gallery-stack {
+        min-height: 12rem;
+    }
+
+    .immersive-home .immersive-calendar-intro,
+    .immersive-home .immersive-calendar-panel,
+    .immersive-home .immersive-hours {
+        min-height: 0;
+        padding: 1.25rem;
+    }
+}
+
+/* =========================================================
+   UBNHS LIBRARY — ABOUT PAGE
+   Modern Academic Glass
+   Scoped React styles
+   ========================================================= */
+
+.ub-about-page {
+  --ab-navy: #172d63;
+  --ab-deep: #102a50;
+  --ab-blue: #2468b6;
+  --ab-bright: #087ad0;
+  --ab-sky: #a9dfff;
+  --ab-pale: #eaf2fb;
+  --ab-text: #1b2941;
+  --ab-muted: #51647b;
+  --ab-border: #dce5f0;
+  --ab-surface: #ffffff;
+  --ab-panel: #f8fbff;
+  --ab-shadow: 0 8px 25px rgba(31, 70, 120, .085);
+  --ab-radius: 18px;
+
+  min-height: 100vh;
+  background: #f9fcff;
+  color: var(--ab-text);
+  font-family: "Inter", sans-serif;
+  font-size: 14px;
+  line-height: 1.55;
+  overflow-x: clip;
+  color-scheme: light;
+}
+
+.ub-about-page *,
+.ub-about-page *::before,
+.ub-about-page *::after {
+  box-sizing: border-box;
+}
+
+.ub-about-page h1,
+.ub-about-page h2,
+.ub-about-page h3,
+.ub-about-page p,
+.ub-about-page figure {
+  margin: 0;
+}
+
+.ub-about-page h1,
+.ub-about-page h2,
+.ub-about-page h3 {
+  font-family: "Plus Jakarta Sans", sans-serif;
+}
+
+.ub-about-page a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.ub-about-page button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.ub-about-page button:focus-visible,
+.ub-about-page a:focus-visible {
+  outline: 3px solid #68b9ff;
+  outline-offset: 3px;
+}
+
+.ub-about-page img {
+  display: block;
+  max-width: 100%;
+}
+
+.ub-about-container {
+  width: min(100% - 64px, 1360px);
+  margin-inline: auto;
+}
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+.ub-about-header {
+  position: relative;
+  z-index: 50;
+  background: #102a50;
+  border-bottom: 1px solid rgba(255, 255, 255, .25);
+  color: white;
+}
+
+.ub-about-header-inner {
+  min-height: 72px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.ub-about-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+  margin-right: auto;
+}
+
+.ub-about-brand img {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.ub-about-brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.ub-about-brand-text small {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .025em;
+}
+
+.ub-about-brand-text strong {
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -.035em;
+}
+
+.ub-about-nav {
+  height: 72px;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.ub-about-nav a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: rgba(255, 255, 255, .85);
+  font-size: 14px;
+  font-weight: 500;
+  transition: color .2s ease;
+}
+
+.ub-about-nav a:hover,
+.ub-about-nav a.is-active {
+  color: #fff;
+}
+
+.ub-about-nav a.is-active::after {
+  content: "";
+  position: absolute;
+  height: 3px;
+  background: #d8ecff;
+  border-radius: 5px;
+  left: 0;
+  right: 0;
+  bottom: 6px;
+}
+
+.ub-about-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-left: 18px;
+  border-left: 1px solid rgba(255, 255, 255, .3);
+}
+
+.ub-about-theme-button,
+.ub-about-mobile-toggle {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, .28);
+  background: rgba(255, 255, 255, .10);
+  color: #fff;
+  border-radius: 11px;
+  transition: background .2s ease, transform .2s ease;
+}
+
+.ub-about-theme-button:hover,
+.ub-about-mobile-toggle:hover {
+  background: rgba(255, 255, 255, .22);
+  transform: translateY(-1px);
+}
+
+.ub-about-mobile-toggle {
+  display: none;
+}
+
+/* =========================================================
+   HERO
+   ========================================================= */
+
+.ub-about-hero {
+  position: relative;
+  min-height: clamp(355px, 34vw, 510px);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  isolation: isolate;
+  color: #fff;
+  background: #102a50;
+}
+
+.ub-about-hero-image,
+.ub-about-hero-shade {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.ub-about-hero-image {
+  object-fit: cover;
+  object-position: center 49%;
+  z-index: -2;
+}
+
+.ub-about-hero-shade {
+  z-index: -1;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(8, 29, 62, .96) 0%,
+      rgba(9, 35, 75, .92) 26%,
+      rgba(12, 42, 79, .65) 46%,
+      rgba(6, 25, 51, .04) 83%
+    );
+}
+
+.ub-about-hero-content {
+  padding-block: 48px 52px;
+}
+
+.ub-about-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+  color: #eaf5ff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .18em;
+}
+
+.ub-about-eyebrow i {
+  display: block;
+  width: 56px;
+  height: 1px;
+  background: #9ccfff;
+  opacity: .8;
+}
+
+.ub-about-hero h1 {
+  max-width: 710px;
+  font-size: clamp(34px, 4.3vw, 62px);
+  font-weight: 800;
+  line-height: 1.11;
+  letter-spacing: -.045em;
+}
+
+.ub-about-hero h1 span {
+  display: block;
+  color: #c1e5ff;
+}
+
+.ub-about-hero-content > p {
+  max-width: 420px;
+  margin-top: 20px;
+  color: #f3f8ff;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.ub-about-hero-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 26px;
+}
+
+.ub-about-button {
+  min-height: 46px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 22px;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 13px;
+  transition:
+    transform .22s ease,
+    box-shadow .22s ease,
+    background .22s ease;
+}
+
+.ub-about-button:hover {
+  transform: translateY(-2px);
+}
+
+.ub-about-button.primary {
+  background: linear-gradient(120deg, #c6eaff, #77c6fa);
+  color: #0b2a55;
+  box-shadow: 0 7px 20px rgba(50, 149, 235, .25);
+}
+
+.ub-about-button.outline {
+  border: 1.5px solid #eaf6ff;
+  color: white;
+  background: rgba(0, 20, 51, .13);
+}
+
+.ub-about-button.outline:hover {
+  background: rgba(255, 255, 255, .15);
+}
+
+/* =========================================================
+   MAIN BACKGROUND + GLASS PANELS
+   ========================================================= */
+
+.ub-about-main-background {
+  position: relative;
+  padding: 28px 0 44px;
+  background:
+    radial-gradient(
+      ellipse at 100% 100%,
+      rgba(167, 220, 255, .35),
+      transparent 45%
+    ),
+    linear-gradient(180deg, #ffffff, #f1f8ff);
+}
+
+.ub-about-main-background::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  inset: auto 0 0;
+  height: 130px;
+  background: linear-gradient(
+    165deg,
+    transparent 30%,
+    rgba(127, 203, 255, .16) 31%,
+    rgba(127, 203, 255, .16) 55%,
+    transparent 56%
+  );
+}
+
+.ub-about-section-stack {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.ub-about-panel {
+  min-width: 0;
+  display: grid;
+  gap: 34px;
+  padding: clamp(22px, 2.4vw, 36px);
+  border-radius: var(--ab-radius);
+  border: 1px solid rgba(207, 224, 243, .75);
+  background:
+    linear-gradient(
+      110deg,
+      rgba(249, 252, 255, .97),
+      rgba(239, 247, 255, .91)
+    );
+  box-shadow:
+    0 3px 5px rgba(35, 78, 126, .035),
+    0 12px 25px rgba(35, 78, 126, .075);
+}
+
+/* =========================================================
+   SHARED SECTION HEADING
+   ========================================================= */
+
+.ub-about-section-heading {
+  min-width: 0;
+  align-self: start;
+}
+
+.ub-about-section-kicker {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 12px;
+}
+
+.ub-about-section-number {
+  color: #b3d7f3;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: clamp(35px, 4vw, 52px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -.065em;
+}
+
+.ub-about-kicker-line {
+  width: 1px;
+  height: 34px;
+  transform: rotate(24deg);
+  background: #399ce5;
+  margin-inline: 2px;
+}
+
+.ub-about-kicker-label {
+  color: #102a50;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .065em;
+  line-height: 1.4;
+}
+
+.ub-about-section-heading h2 {
+  color: #102a50;
+  font-size: clamp(27px, 3.15vw, 44px);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -.052em;
+}
+
+.ub-about-section-heading h2 span {
+  color: #077acb;
+}
+
+.ub-about-section-heading > p {
+  margin-top: 12px;
+  color: #273b53;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.ub-about-heading-underline {
+  display: block;
+  width: 53px;
+  height: 3px;
+  border-radius: 10px;
+  background: #087bd0;
+  margin-top: 16px;
+}
+
+/* =========================================================
+   01 — LIBRARY OVERVIEW
+   ========================================================= */
+
+.ub-about-overview {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1.12fr);
+  align-items: center;
+  gap: clamp(20px, 2.5vw, 36px);
+}
+
+.ub-about-overview-photo {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  height: 275px;
+  background: #dcecf7;
+  border: 4px solid white;
+  box-shadow: 0 7px 22px rgba(35, 87, 140, .13);
+}
+
+.ub-about-overview-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .55s ease;
+}
+
+.ub-about-overview-photo:hover img {
+  transform: scale(1.045);
+}
+
+.ub-about-services {
+  display: flex;
+  flex-direction: column;
+  scroll-margin-top: 100px;
+}
+
+.ub-about-service {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  gap: 14px;
+  padding-block: 11px;
+  align-items: center;
+  border-bottom: 1px solid #d3e0ed;
+}
+
+.ub-about-service:first-child {
+  padding-top: 0;
+}
+
+.ub-about-service:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.ub-about-service-icon,
+.ub-about-achievement-icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #0879cd;
+  background: linear-gradient(145deg, #f3faff, #c8e7fd);
+  box-shadow: 0 4px 12px rgba(26, 121, 203, .10);
+}
+
+.ub-about-service-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 13px;
+}
+
+.ub-about-service h3 {
+  color: #102a50;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.ub-about-service p {
+  color: #354a60;
+  font-size: 12px;
+  line-height: 1.5;
+  margin-top: 3px;
+}
+
+/* =========================================================
+   02 — INTERACTIVE SCHOOL HISTORY
+   ========================================================= */
+
+.ub-about-history {
+  grid-template-columns: minmax(210px, .31fr) minmax(0, .69fr);
+  align-items: start;
+  scroll-margin-top: 24px;
+}
+
+.ub-about-history-content {
+  min-width: 0;
+}
+
+.ub-about-year-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-bottom: 16px;
+}
+
+.ub-about-year-tab {
+  flex: 1 1 auto;
+  min-width: 82px;
+  min-height: 44px;
+  padding: 9px 14px;
+  border: 1px solid #dce8f3;
+  border-radius: 50px;
+  background: #fff;
+  color: #102a50;
+  box-shadow: 0 3px 9px rgba(19, 57, 100, .07);
+  font-size: 12px;
+  font-weight: 800;
+  transition:
+    background .2s ease,
+    color .2s ease,
+    transform .2s ease,
+    box-shadow .2s ease;
+}
+
+.ub-about-year-tab:hover {
+  transform: translateY(-2px);
+  background: #e1f3ff;
+}
+
+.ub-about-year-tab.is-active {
+  color: white;
+  background: linear-gradient(130deg, #0788dc, #1269bd);
+  border-color: #0879cd;
+  box-shadow: 0 5px 13px rgba(18, 118, 204, .22);
+}
+
+.ub-about-history-card {
+  display: grid;
+  grid-template-columns: minmax(140px, .36fr) minmax(0, .64fr) auto;
+  align-items: center;
+  gap: 20px;
+  min-height: 215px;
+  padding: 18px;
+  border-radius: 17px;
+  background: linear-gradient(115deg, #f8fcff, #e9f4ff);
+  border: 1px solid rgba(255, 255, 255, .9);
+  box-shadow: 0 7px 18px rgba(31, 84, 136, .12);
+}
+
+.ub-about-history-photo {
+  height: 175px;
+  overflow: hidden;
+  border-radius: 13px;
+  background: #d8eafa;
+}
+
+.ub-about-history-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ub-about-history-info {
+  padding-left: 23px;
+  border-left: 1px solid #5089b6;
+  min-width: 0;
+}
+
+.ub-about-history-date {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 50px;
+  background: #d5ecff;
+  color: #153c6d;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.ub-about-history-info h3 {
+  margin-top: 7px;
+  color: #102a50;
+  font-size: clamp(17px, 1.8vw, 22px);
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -.025em;
+}
+
+.ub-about-history-info p {
+  margin-top: 8px;
+  color: #24374c;
+  font-size: 12px;
+  line-height: 1.65;
+  max-height: 190px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.ub-about-history-controls {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.ub-about-history-controls button {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: white;
+  color: #173f72;
+  box-shadow: 0 3px 10px rgba(31, 84, 136, .14);
+  transition: transform .2s ease, background .2s ease;
+}
+
+.ub-about-history-controls button:hover {
+  transform: translateY(-2px);
+  background: #dcefff;
+}
+
+.ub-about-history-controls button.is-primary {
+  background: #0879cf;
+  color: white;
+}
+
+.ub-about-history-controls button.is-primary:hover {
+  background: #075fa9;
+}
+
+.ub-about-history-progress {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 13px;
+  color: #57728d;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.ub-about-progress-track {
+  height: 4px;
+  flex: 1;
+  background: #dceaf6;
+  overflow: hidden;
+  border-radius: 50px;
+}
+
+.ub-about-progress-track span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #1384d8;
+  transition: width .28s ease;
+}
+
+/* =========================================================
+   03 — SCHOOL ACHIEVEMENTS
+   ========================================================= */
+
+.ub-about-achievements {
+  grid-template-columns: minmax(210px, .30fr) minmax(0, .70fr);
+  align-items: start;
+}
+
+.ub-about-achievements-content {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ub-about-featured-achievement {
+  display: grid;
+  grid-template-columns: .35fr .65fr;
+  align-items: center;
+  gap: 24px;
+  padding: 22px 26px;
+  color: white;
+  background: linear-gradient(115deg, #102b55, #0962ac);
+  border-radius: 15px;
+  box-shadow: 0 6px 18px rgba(11, 57, 114, .14);
+}
+
+.ub-about-featured-achievement > div {
+  padding-right: 20px;
+  border-right: 1px solid rgba(255, 255, 255, .45);
+}
+
+.ub-about-featured-achievement span {
+  display: block;
+  margin-bottom: 5px;
+  color: #aedbfa;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .1em;
+}
+
+.ub-about-featured-achievement h3 {
+  color: white;
+  font-size: clamp(17px, 2vw, 25px);
+  font-weight: 800;
+  line-height: 1.22;
+  letter-spacing: -.035em;
+}
+
+.ub-about-featured-achievement p {
+  color: #f0f8ff;
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.ub-about-achievements-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.ub-about-achievement-card {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 43px minmax(0, 1fr);
+  align-items: start;
+  gap: 12px;
+  padding: 17px;
+  background: linear-gradient(140deg, #fff, #f1f8ff);
+  border: 1px solid #dce9f5;
+  border-radius: 13px;
+  box-shadow: 0 4px 11px rgba(39, 78, 125, .085);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.ub-about-achievement-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 21px rgba(39, 78, 125, .13);
+}
+
+.ub-about-achievement-icon {
+  width: 41px;
+  height: 41px;
+  border-radius: 11px;
+}
+
+.ub-about-achievement-card h3 {
+  color: #102a50;
+  font-size: 13px;
+  line-height: 1.35;
+  font-weight: 800;
+}
+
+.ub-about-achievement-card p {
+  margin-top: 5px;
+  color: #3c4e62;
+  font-size: 11.5px;
+  line-height: 1.6;
+}
+
+/* =========================================================
+   04 — FAQ
+   ========================================================= */
+
+.ub-about-faq {
+  grid-template-columns: minmax(210px, .37fr) minmax(0, .63fr);
+  align-items: start;
+}
+
+.ub-about-faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.ub-about-faq-item {
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 13px;
+  background: #fff;
+  border: 1px solid #e0eaf5;
+  box-shadow: 0 4px 10px rgba(32, 80, 128, .085);
+}
+
+.ub-about-faq-item h3 {
+  font: inherit;
+}
+
+.ub-about-faq-item h3 button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 20px;
+  background: transparent;
+  color: #102a50;
+  border: 0;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.ub-about-faq-item h3 button svg {
+  flex-shrink: 0;
+  transition: transform .22s ease;
+}
+
+.ub-about-faq-item.is-open h3 button svg {
+  transform: rotate(180deg);
+}
+
+.ub-about-faq-item.is-open {
+  border-color: #b4d9f7;
+  box-shadow: 0 5px 16px rgba(32, 104, 171, .12);
+}
+
+.ub-about-faq-answer {
+  padding: 0 20px 18px;
+  color: #3c5068;
+  font-size: 13px;
+  line-height: 1.75;
+  animation: ub-about-faq-reveal .22s ease both;
+}
+
+.ub-about-faq-answer a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #0876c7;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+@keyframes ub-about-faq-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+.ub-about-footer {
+  position: relative;
+  background: #102a50;
+  color: white;
+  padding: 34px 0 42px;
+}
+
+.ub-about-footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr .65fr 1fr 1.15fr;
+  gap: clamp(20px, 3vw, 50px);
+}
+
+.ub-about-footer-grid > div + div {
+  border-left: 1px solid rgba(198, 225, 250, .35);
+  padding-left: clamp(18px, 3vw, 40px);
+}
+
+.ub-about-footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 12px;
+}
+
+.ub-about-footer-brand img {
+  width: 37px;
+  height: 37px;
+  object-fit: contain;
+}
+
+.ub-about-footer-brand strong {
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.ub-about-footer-brand-column > p {
+  max-width: 320px;
+  color: #e3edfa;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.ub-about-footer-column {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+  min-width: 0;
+}
+
+.ub-about-footer-column h2 {
+  margin-bottom: 5px;
+  color: white;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.ub-about-footer-column a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 100%;
+  min-height: 24px;
+  color: #e3edfa;
+  font-size: 12px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color .2s ease;
+  overflow-wrap: anywhere;
+}
+
+.ub-about-footer-column a:hover {
+  color: #a9dfff;
+}
+
+.ub-about-footer-address {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: #e3edfa;
+  font-size: 12px;
+}
+
+.ub-about-footer-address svg {
+  flex-shrink: 0;
+}
+
+/* =========================================================
+   RESPONSIVE — LAPTOP / SMALL DESKTOP
+   ========================================================= */
+
+@media (max-width: 1200px) {
+  .ub-about-container {
+    width: min(100% - 48px, 1100px);
+  }
+
+  .ub-about-overview {
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  }
+
+  .ub-about-overview .ub-about-section-heading {
+    grid-column: 1;
+  }
+
+  .ub-about-overview-photo {
+    grid-column: 2;
+    height: 255px;
+  }
+
+  .ub-about-services {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 24px;
+    row-gap: 0;
+  }
+
+  .ub-about-service:nth-last-child(2) {
+    border-bottom: 0;
+  }
+
+  .ub-about-history,
+  .ub-about-achievements,
+  .ub-about-faq {
+    grid-template-columns: minmax(200px, .34fr) minmax(0, .66fr);
+  }
+
+  .ub-about-history-card {
+    grid-template-columns: minmax(130px, .4fr) minmax(0, .6fr);
+  }
+
+  .ub-about-history-controls {
+    grid-column: 2;
+    justify-content: flex-end;
+  }
+}
+
+/* =========================================================
+   RESPONSIVE — TABLET
+   ========================================================= */
+
+@media (max-width: 900px) {
+  .ub-about-container {
+    width: min(100% - 40px, 800px);
+  }
+
+  .ub-about-header-inner {
+    min-height: 68px;
+  }
+
+  .ub-about-brand-text small {
+    font-size: 10px;
+  }
+
+  .ub-about-brand-text strong {
+    font-size: 16px;
+  }
+
+  .ub-about-mobile-toggle {
+    display: grid;
+  }
+
+  .ub-about-nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    height: auto;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    padding: 14px 20px 18px;
+    background: #102a50;
+    border-top: 1px solid rgba(255, 255, 255, .12);
+    box-shadow: 0 13px 22px rgba(0, 0, 0, .14);
+  }
+
+  .ub-about-nav.is-open {
+    display: flex;
+  }
+
+  .ub-about-nav a {
+    padding: 8px 12px;
+    border-radius: 8px;
+  }
+
+  .ub-about-nav a.is-active {
+    background: rgba(255, 255, 255, .12);
+  }
+
+  .ub-about-nav a.is-active::after {
+    display: none;
+  }
+
+  .ub-about-header-actions {
+    border-left: 0;
+    padding-left: 0;
+  }
+
+  .ub-about-hero {
+    min-height: 400px;
+  }
+
+  .ub-about-hero-shade {
+    background: linear-gradient(
+      90deg,
+      rgba(8, 29, 62, .96),
+      rgba(9, 35, 75, .82) 55%,
+      rgba(6, 25, 51, .18)
+    );
+  }
+
+  .ub-about-panel {
+    gap: 22px;
+  }
+
+  .ub-about-history,
+  .ub-about-achievements,
+  .ub-about-faq {
+    grid-template-columns: 1fr;
+  }
+
+  .ub-about-section-heading h2 {
+    max-width: 550px;
+  }
+
+  .ub-about-section-heading > p {
+    max-width: 620px;
+  }
+
+  .ub-about-footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 30px;
+  }
+
+  .ub-about-footer-grid > div + div {
+    border: 0;
+    padding-left: 0;
+  }
+}
+
+/* =========================================================
+   RESPONSIVE — MOBILE
+   ========================================================= */
+
+@media (max-width: 600px) {
+  .ub-about-container {
+    width: calc(100% - 30px);
+  }
+
+  .ub-about-header-inner {
+    gap: 10px;
+  }
+
+  .ub-about-brand {
+    gap: 8px;
+  }
+
+  .ub-about-brand img {
+    width: 35px;
+    height: 35px;
+  }
+
+  .ub-about-brand-text small {
+    font-size: 8px;
+    line-height: 1.3;
+  }
+
+  .ub-about-brand-text strong {
+    font-size: 13px;
+  }
+
+  .ub-about-header-actions {
+    gap: 6px;
+  }
+
+  .ub-about-theme-button,
+  .ub-about-mobile-toggle {
+    width: 44px;
+    height: 44px;
+  }
+
+  .ub-about-hero {
+    min-height: 480px;
+    align-items: flex-end;
+  }
+
+  .ub-about-hero-content {
+    padding-block: 45px;
+  }
+
+  .ub-about-hero-image {
+    object-position: 60% center;
+  }
+
+  .ub-about-hero-shade {
+    background: linear-gradient(
+      0deg,
+      rgba(7, 29, 60, .97) 0%,
+      rgba(7, 29, 60, .84) 55%,
+      rgba(7, 29, 60, .3)
+    );
+  }
+
+  .ub-about-eyebrow {
+    font-size: 10px;
+  }
+
+  .ub-about-hero h1 {
+    font-size: clamp(33px, 8vw, 44px);
+  }
+
+  .ub-about-hero-content > p {
+    font-size: 13px;
+    line-height: 1.75;
+  }
+
+  .ub-about-hero-actions {
+    gap: 10px;
+  }
+
+  .ub-about-button {
+    font-size: 12px;
+    padding-inline: 16px;
+  }
+
+  .ub-about-main-background {
+    padding-top: 16px;
+  }
+
+  .ub-about-section-stack {
+    gap: 16px;
+  }
+
+  .ub-about-panel {
+    padding: 20px 17px;
+    border-radius: 15px;
+    gap: 20px;
+  }
+
+  .ub-about-section-number {
+    font-size: 37px;
+  }
+
+  .ub-about-kicker-label {
+    font-size: 10px;
+  }
+
+  .ub-about-section-heading h2 {
+    font-size: clamp(27px, 7vw, 35px);
+  }
+
+  .ub-about-section-heading > p {
+    font-size: 12.5px;
+  }
+
+  .ub-about-overview {
+    grid-template-columns: 1fr;
+  }
+
+  .ub-about-overview .ub-about-section-heading,
+  .ub-about-overview-photo,
+  .ub-about-services {
+    grid-column: 1;
+  }
+
+  .ub-about-overview-photo {
+    height: 230px;
+  }
+
+  .ub-about-services {
+    grid-template-columns: 1fr;
+  }
+
+  .ub-about-service {
+    grid-template-columns: 48px minmax(0, 1fr);
+  }
+
+  .ub-about-service:nth-last-child(2) {
+    border-bottom: 1px solid #d3e0ed;
+  }
+
+  .ub-about-year-tabs {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 9px;
+    scrollbar-width: thin;
+    scroll-snap-type: x proximity;
+  }
+
+  .ub-about-year-tab {
+    flex: 0 0 auto;
+    min-width: 88px;
+    scroll-snap-align: start;
+  }
+
+  .ub-about-history-card {
+    grid-template-columns: 1fr;
+    gap: 15px;
+    padding: 13px;
+  }
+
+  .ub-about-history-photo {
+    height: 190px;
+  }
+
+  .ub-about-history-info {
+    padding-left: 0;
+    border-left: 0;
+    border-top: 1px solid #c9dfef;
+    padding-top: 15px;
+  }
+
+  .ub-about-history-info p {
+    max-height: none;
+    overflow: visible;
+  }
+
+  .ub-about-history-controls {
+    grid-column: 1;
+    justify-content: flex-end;
+  }
+
+  .ub-about-featured-achievement {
+    grid-template-columns: 1fr;
+    gap: 13px;
+    padding: 21px;
+  }
+
+  .ub-about-featured-achievement > div {
+    border-right: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, .35);
+    padding-right: 0;
+    padding-bottom: 14px;
+  }
+
+  .ub-about-achievements-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ub-about-faq-item h3 button {
+    font-size: 12px;
+    padding-inline: 15px;
+  }
+
+  .ub-about-faq-answer {
+    padding-inline: 15px;
+  }
+
+  .ub-about-footer {
+    padding-block: 30px 36px;
+  }
+
+  .ub-about-footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 28px 18px;
+  }
+
+  .ub-about-footer-brand-column {
+    grid-column: 1 / -1;
+  }
+
+  .ub-about-footer-brand-column > p {
+    max-width: 420px;
+  }
+
+  .ub-about-footer-column:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 380px) {
+  .ub-about-brand-text small {
+    max-width: 148px;
+    font-size: 7px;
+  }
+
+  .ub-about-brand-text strong {
+    font-size: 12px;
+  }
+
+  .ub-about-hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .ub-about-button {
+    width: 100%;
+  }
+
+  .ub-about-section-kicker {
+    gap: 10px;
+  }
+}
+
+/* =========================================================
+   DARK THEME
+   Scoped to this React page
+   ========================================================= */
+
+html[data-theme="dark"] .ub-about-page {
+  --ab-text: #e9f2ff;
+  --ab-muted: #adc4df;
+  --ab-border: #2b486d;
+  --ab-panel: #142843;
+  --ab-surface: #182e4a;
+  background: #091b31;
+  color: #e9f2ff;
+  color-scheme: dark;
+}
+
+html[data-theme="dark"] .ub-about-main-background {
+  background: linear-gradient(180deg, #0c2039, #091b31);
+}
+
+html[data-theme="dark"] .ub-about-panel {
+  background: linear-gradient(135deg, #172f4d, #10253d);
+  border-color: #2c496c;
+}
+
+html[data-theme="dark"] .ub-about-section-heading h2,
+html[data-theme="dark"] .ub-about-kicker-label,
+html[data-theme="dark"] .ub-about-service h3,
+html[data-theme="dark"] .ub-about-history-info h3,
+html[data-theme="dark"] .ub-about-achievement-card h3 {
+  color: #f3f8ff;
+}
+
+html[data-theme="dark"] .ub-about-section-heading > p,
+html[data-theme="dark"] .ub-about-service p,
+html[data-theme="dark"] .ub-about-history-info p,
+html[data-theme="dark"] .ub-about-achievement-card p {
+  color: #d5e4f4;
+}
+
+html[data-theme="dark"] .ub-about-history-card,
+html[data-theme="dark"] .ub-about-achievement-card {
+  background: #1b3655;
+  border-color: #345579;
+}
+
+html[data-theme="dark"] .ub-about-year-tab {
+  background: #1b3655;
+  color: #eaf5ff;
+  border-color: #385978;
+}
+
+html[data-theme="dark"] .ub-about-year-tab.is-active {
+  background: #126ec1;
+  color: white;
+}
+
+html[data-theme="dark"] .ub-about-faq-item {
+  background: #1b3655;
+  border-color: #345579;
+}
+
+html[data-theme="dark"] .ub-about-faq-item h3 button {
+  color: #f1f7ff;
+}
+
+html[data-theme="dark"] .ub-about-faq-answer {
+  color: #d7e7f7;
+}
+
+html[data-theme="dark"] .ub-about-faq-answer a {
+  color: #8ad1ff;
+}
+
+html[data-theme="dark"] .ub-about-history-date {
+  background: #285276;
+  color: #ecf7ff;
+}
+
+html[data-theme="dark"] .ub-about-service {
+  border-color: #345579;
+}
+
+/* =========================================================
+   ACCESSIBILITY
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .ub-about-page *,
+  .ub-about-page *::before,
+  .ub-about-page *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (hover: none) {
+  .ub-about-achievement-card:hover,
+  .ub-about-button:hover,
+  .ub-about-year-tab:hover {
+    transform: none;
+  }
+}

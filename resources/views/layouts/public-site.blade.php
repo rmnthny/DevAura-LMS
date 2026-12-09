@@ -22,6 +22,12 @@
     @if (($activePage ?? 'home') === 'about')
     <link rel="stylesheet" href="{{ asset('css/public-about.css') }}">
     @endif
+
+    @if (($activePage ?? 'home') === 'home')
+        @viteReactRefresh
+        @vite('resources/js/public-react/main.jsx')
+    @endif
+
 </head>
 <body class="public-site">
     @php
